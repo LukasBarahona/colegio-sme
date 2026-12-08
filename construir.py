@@ -16,6 +16,8 @@ Uso (desde esta carpeta):
       h1: Conócenos
       bajada: Historia, identidad institucional, equipo e infraestructura.
       foto: assets/img/comunidad-escolar.jpg   (foto de fondo del encabezado; opcional)
+      acciones: Descargar ficha=https://…/ficha.pdf > Ver mi fecha=#calendario
+                                 (botones bajo la bajada; el primero va dorado; opcional)
       buscar: no                 (no incluir esta página en el buscador)
 
 - El resultado son archivos .html normales en esta carpeta. No editar esos
@@ -44,8 +46,8 @@ RUTA_PUBLICA = "/colegio-sme/"
 
 AVISO = """    <div class="announcement" id="announcement">
       <span class="announcement__spacer" aria-hidden="true"></span>
-      <a class="announcement__link" href="matricula-2026.html">
-        <span>Admisión 2027 abierta · Revisa fechas y Requisitos</span>
+      <a class="announcement__link" href="matricula-2027.html">
+        <span>Admisión <span class="num">2027</span> abierta · Revisa fechas y Requisitos</span>
         <img class="announcement__arrow" src="assets/img/link-indicator.svg" width="48" height="7" alt="">
       </a>
       <button class="announcement__close" type="button" id="announcement-close" aria-label="Cerrar aviso de admisión">X</button>
@@ -76,6 +78,11 @@ def separar(texto):
     return datos, texto[m.end():]
 
 
+def cifras(texto):
+    """Las cifras van en la fuente sin cero tachado (clase .num)."""
+    return re.sub(r"\d[\d.:°]*", lambda m: f'<span class="num">{m.group(0)}</span>', texto)
+
+
 def migas(texto):
     if not texto:
         return ""
@@ -83,9 +90,9 @@ def migas(texto):
     for parte in [p.strip() for p in texto.split(">")]:
         if "=" in parte:
             nombre, href = parte.split("=", 1)
-            items.append(f'<li><a href="{href.strip()}">{html.escape(nombre.strip())}</a></li>')
+            items.append(f'<li><a href="{href.strip()}"><span>{cifras(html.escape(nombre.strip()))}</span></a></li>')
         else:
-            items.append(f'<li aria-current="page">{html.escape(parte)}</li>')
+            items.append(f'<li aria-current="page"><span>{cifras(html.escape(parte))}</span></li>')
     filas = "\n            ".join(items)
     return (
         '        <nav class="breadcrumb" aria-label="Ruta de navegación">\n'
@@ -99,8 +106,25 @@ def migas(texto):
 FOTO_ENCABEZADO = "assets/img/hero-fachada.jpg"
 
 
-def encabezado(h1, bajada, rutas, foto):
-    """Encabezado de las páginas internas: foto de fondo, ruta de navegación y título."""
+def botones(texto):
+    """Botones del encabezado: «Texto=enlace > Texto=enlace». El primero es el principal."""
+    if not texto:
+        return ""
+    items = []
+    for n, parte in enumerate(p.strip() for p in texto.split(" > ")):
+        nombre, href = [x.strip() for x in parte.split("=", 1)]
+        clase = "btn btn--gold" if n == 0 else "btn btn--ghost"
+        externo = href.startswith("http")
+        extra = ' target="_blank" rel="noopener"' if externo else ""
+        aviso = ('<span class="sr-only"> (PDF, se abre en otra pestaña)</span>' if href.lower().endswith(".pdf")
+                 else '<span class="sr-only"> (se abre en otra pestaña)</span>') if externo else ""
+        items.append(f'<a class="{clase}" href="{href}"{extra}>{html.escape(nombre)}{aviso}</a>')
+    return ('        <div class="hero__actions page-header__actions">\n          '
+            + "\n          ".join(items) + "\n        </div>\n")
+
+
+def encabezado(h1, bajada, rutas, foto, acciones=""):
+    """Encabezado de las páginas internas: foto de fondo, ruta de navegación, título y botones."""
     if not h1:
         return ""
     return (
@@ -110,6 +134,7 @@ def encabezado(h1, bajada, rutas, foto):
         f"{rutas}"
         f'        <h1 class="page-header__title">{h1}</h1>\n'
         f'        <p class="page-header__lead">{bajada}</p>\n'
+        f"{botones(acciones)}"
         "      </div>\n"
         "    </section>\n"
     )
@@ -221,7 +246,8 @@ def construir():
             "{{aviso}}": AVISO if datos.get("aviso") == "si" else "",
             "{{migas}}": "",
             "{{encabezado_pagina}}": encabezado(datos.get("h1", ""), datos.get("bajada", ""),
-                                                migas(datos.get("migas", "")), datos.get("foto", "")),
+                                                migas(datos.get("migas", "")), datos.get("foto", ""),
+                                                datos.get("acciones", "")),
             "{{clase_body}}": "is-home" if es_inicio else "is-inner",
             "{{contenido}}": contenido.rstrip("\n"),
             "{{scripts}}": '  <script src="assets/js/indice-busqueda.js" defer></script>\n'

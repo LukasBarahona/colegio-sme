@@ -175,6 +175,110 @@
   });
 
   /* =======================================================
+     Matrícula: barra de secciones, buscador de curso y copiar datos
+     ======================================================= */
+  // Barra de anclas: marca la sección que se está leyendo
+  var subnav = document.querySelector("[data-subnav]");
+  if (subnav) {
+    var navLinks = Array.prototype.slice.call(subnav.querySelectorAll("a[href^='#']"));
+    var navSecs = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    var navActive = null, navTick = false;
+    var spy = function () {
+      navTick = false;
+      var line = header.offsetHeight + subnav.offsetHeight + 40, current = null;
+      navSecs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) current = navLinks[i]; });
+      if (current === navActive) return;
+      if (navActive) { navActive.classList.remove("is-active"); navActive.removeAttribute("aria-current"); }
+      navActive = current;
+      if (current) {
+        current.classList.add("is-active");
+        current.setAttribute("aria-current", "true");
+        // En el teléfono la barra se desliza para que el enlace activo quede a la vista
+        var box = subnav.firstElementChild;
+        if (box.scrollWidth > box.clientWidth) {
+          box.scrollTo({ left: current.offsetLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      }
+    };
+    window.addEventListener("scroll", function () {
+      if (!navTick) { navTick = true; requestAnimationFrame(spy); }
+    }, { passive: true });
+    spy();
+  }
+
+  // «¿En qué curso está tu hijo/a?»: resalta el día del curso y lleva a esa fila
+  var calSelect = document.querySelector("[data-cal-select]");
+  if (calSelect) {
+    var calResult = document.querySelector("[data-cal-result]");
+    var calTable = document.querySelector(".cal-table");
+    calSelect.addEventListener("change", function () {
+      calTable.querySelectorAll(".is-match").forEach(function (el) { el.classList.remove("is-match"); });
+      var cell = calSelect.value && calTable.querySelector('[data-curso="' + calSelect.value + '"]');
+      if (!cell) { calResult.textContent = ""; return; }
+      var row = cell.parentNode;
+      row.classList.add("is-match");
+      cell.classList.add("is-match");
+      var texto = calSelect.options[calSelect.selectedIndex].text + ": " + row.getAttribute("data-dia") +
+        ", de 10:00 a 13:45 hrs, en secretaría.";
+      // Las cifras van en la fuente sin cero tachado
+      calResult.innerHTML = texto.replace(/\d[\d:°]*/g, '<span class="num">$&</span>');
+      row.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  }
+
+  // Copiar datos para transferencia
+  var bank = document.querySelector("[data-bank]");
+  if (bank) {
+    var copyStatus = bank.querySelector("[data-copy-status]");
+    var copiarRespaldo = function (texto) {
+      // Sin HTTPS o sin permiso: textarea temporal + execCommand
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, texto.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject();
+    };
+    var copiar = function (texto) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(texto).catch(function () { return copiarRespaldo(texto); });
+      }
+      return copiarRespaldo(texto);
+    };
+    var avisar = function (btn, mensaje) {
+      copyStatus.textContent = mensaje;
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copiado);
+      btn._copiado = setTimeout(function () { btn.classList.remove("is-copied"); }, 1800);
+    };
+    var fallo = function () {
+      copyStatus.textContent = "No se pudo copiar. Selecciona el dato y cópialo a mano.";
+    };
+
+    var copyBtns = Array.prototype.slice.call(bank.querySelectorAll("[data-copy]"));
+    copyBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nombre = btn.getAttribute("data-copy-label");
+        copiar(btn.getAttribute("data-copy")).then(function () { avisar(btn, nombre + " copiado"); }, fallo);
+      });
+    });
+    var allBtn = bank.querySelector("[data-copy-all]");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        var texto = copyBtns.map(function (b) {
+          return b.getAttribute("data-copy-label") + ": " + b.getAttribute("data-copy");
+        }).join("\n");
+        copiar(texto).then(function () { avisar(allBtn, "Datos de transferencia copiados"); }, fallo);
+      });
+    }
+  }
+
+  /* =======================================================
      Selector de nivel (Básica y Media)
      ======================================================= */
   document.querySelectorAll("[data-level-hub]").forEach(function (hub) {
@@ -519,7 +623,8 @@
   var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
     ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
-    ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single";
+    ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single, " +
+    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-finder, .cal-table, .bank, .pay__side";
 
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);

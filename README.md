@@ -71,7 +71,7 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 | P14 Página no encontrada | 404.html | Se muestra sola en Firebase, Netlify o Cloudflare Pages |
 | P15 Sin resultados | busqueda.html | Aparece cuando la búsqueda no encuentra nada |
 | P16 Misión y visión | mision-y-vision.html | — |
-| P17 Matrícula 2026 | matricula-2026.html | Tablas que en teléfono pasan a fichas |
+| P17 Matrícula 2027 | matricula-2027.html | Rediseñada el 08-12-2026 (ver abajo). `matricula-2026.html` redirige aquí |
 | P18 Estudiantes · Reglamentos y Becas | estudiantes.html | — |
 | Estados del encabezado | todas | Menú Conócenos, panel Accesos, búsqueda abierta y menú del teléfono |
 
@@ -103,7 +103,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 - **Fotos:** `assets/img/hero-fachada.jpg` (horizontal, computador) y `assets/img/hero-fachada-vertical.jpg` (teléfono y tablet en vertical), editadas por Lukas. Las versiones sin comprimir quedan en `originales/`, que no se sube a GitHub.
 - **Textos:** «Educación integral, cercana y con propósito» y «Enseñanza Básica y Media · Formación científico-humanista · Integración de estudiantes con NEE».
-- **Botón principal:** «Matrícula 2027», que lleva a `matricula-2026.html`, la única página de matrícula. [PENDIENTE] El contenido de esa página sigue siendo el de 2026.
+- **Botón principal:** «Matrícula 2027», que lleva a `matricula-2027.html`.
 - **Alto (actualizado 08-12):** la portada ocupa la pantalla completa, con el texto centrado en alto y sin pasar del 40 % del ancho (la zona oscura de la foto). La foto queda anclada a la izquierda para no recortar esa zona.
 - **Teléfono y tablet vertical:** la portada llega hasta detrás de la barra de Chrome o Safari (`100lvh`), y su borde inferior se difumina a azul marino. Además, `theme-color` pinta la barra del navegador en azul marino donde el navegador lo permite (por ejemplo, Chrome en Android). [PENDIENTE] Confirmar en el iPhone de Lukas cómo se ve la barra de Safari.
 - **Encabezado sobre la foto:** más cubierto (62 %) para que el menú se lea también sobre el cielo claro.
@@ -148,9 +148,14 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
 - Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
 - Documentos destacados del Inicio: «Ficha de inscripción y contrato 2027» y «Ficha de postulación a becas 2027», en `assets/docs/`. Para cambiarlos, reemplazar el PDF con el mismo nombre o editar los enlaces en `_fuente/paginas/index.html`.
-- Encabezado (08-12-2026): al bajar queda azul marino semitransparente con desenfoque de 12 px y sombra suave. Menú: Conócenos, Básica y Media y Comunidad (se quitaron «Nuestro proyecto» y «Admisión»; sus páginas se borraron y las direcciones antiguas redirigen). Sin lupa. Botón dorado «Matrícula 2027» → `matricula-2026.html`, con anillo claro cuando es la página actual. En el teléfono: ícono de teléfono (`tel:+56225382564`) y panel lateral que entra desde la derecha.
+- Encabezado (08-12-2026): al bajar queda azul marino semitransparente con desenfoque de 12 px y sombra suave. Menú: Conócenos, Básica y Media y Comunidad (se quitaron «Nuestro proyecto» y «Admisión»; sus páginas se borraron y las direcciones antiguas redirigen). Sin lupa. Botón dorado «Matrícula 2027» → `matricula-2027.html`, con anillo claro cuando es la página actual. En el teléfono: ícono de teléfono (`tel:+56225382564`) y panel lateral que entra desde la derecha.
 - Accesos: colegiosme.cl no publica plataformas, calendario ni enlaces para Estudiantes o Docentes, así que se quitaron. Quedan tres PDF que sí están en colegiosme.cl: Proyecto Educativo 2026, Reglamento interno 2026 y Manual de convivencia 2026.
-- [PENDIENTE] El botón dice «Matrícula 2027», pero `matricula-2026.html` todavía tiene el proceso y las fechas de 2026 (diciembre de 2025). colegiosme.cl indica matrícula 2027 del 9 al 17 de diciembre, de 10:00 a 13:45. Hay que actualizar esa página.
+- Matrícula 2027 (08-12-2026): página `matricula-2027.html` con datos de colegiosme.cl y de la Ficha de Inscripción y Contrato 2027 (verificados el 08-12-2026). `matricula-2026.html` y `admision.html` redirigen a ella. Contiene: botones en el encabezado (ficha en PDF y «Ver mi fecha»), barra de secciones fija bajo el encabezado, pasos, 3 descargas en PDF, calendario por curso con buscador «¿En qué curso está tu hijo/a?», valores 2027 en dos tarjetas, «Qué llevar» y datos para transferencia con botones de copiar (el RUT se copia sin puntos: `65154806-3`).
+  - [POR VALIDAR] Plazo de postulación a becas.
+  - [POR VALIDAR] Si los estudiantes nuevos deben llevar certificado de nacimiento, informe de notas e informe de personalidad (la ficha los lista como entregados, pero no dice que sean obligatorios).
+  - [POR VALIDAR] Que el comprobante de transferencia deba indicar nombre y curso del estudiante (marcado en un comentario del HTML).
+  - colegiosme.cl nombra a quién atiende cada columna del calendario; en el sitio solo dice «Atención en paralelo en secretaría».
+- Cifras: Atkinson Hyperlegible dibuja el cero con barra. Las cifras van con la clase `.num` (fuente sans del sistema, dígitos de ancho fijo); dentro de títulos en Merriweather conservan la fuente del título. `construir.py` aplica `.num` solo a las cifras de la ruta de navegación.
 - Textos: sin guiones de corte en todo el sitio. Misión y Visión: justificados en computador, alineados a la izquierda en teléfono.
 
 ## Decisiones de la programación
