@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=556378c2">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=d19bc939">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=97ac5c1d">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -98,8 +98,8 @@
 
   <main id="contenido">
 <!-- ===== Conócenos: misión y visión =====
-         La foto queda fija con un leve giro en 3D (scroll y mouse) y las tarjetas suben sobre ella -->
-    <section class="mv-scene" data-mv-scene>
+         La foto queda fija como una tarjeta en 3D (quieta) y las tarjetas suben al bajar -->
+    <section class="mv-scene">
       <div class="mv-scene__intro">
         <p class="eyebrow">Conócenos</p>
         <h1 class="mv-scene__title">Misión y visión</h1>
@@ -108,11 +108,13 @@
       </div>
 
       <div class="mv-scene__stage">
-        <div class="mv-scene__frame" data-mv-frame>
+        <div class="mv-scene__frame">
           <span class="mv-scene__slab" aria-hidden="true"></span>
           <span class="mv-scene__ring" aria-hidden="true"></span>
-          <img class="mv-scene__img" src="assets/img/comunidad-estudiantil.jpg" width="522" height="573" alt="Estudiantes del colegio durante una actividad escolar">
-          <span class="mv-scene__badge" aria-hidden="true"><img src="assets/img/logo-sme.png" width="210" height="276" alt=""></span>
+          <span class="mv-scene__photo">
+            <img class="mv-scene__img" src="assets/img/mision-vision.jpg" width="1122" height="1402" alt="Dos estudiantes del colegio, con uniforme, trabajando juntos en la sala de clases">
+            <img class="mv-scene__mark" src="assets/img/isologo-tiza.png" width="210" height="276" alt="" aria-hidden="true">
+          </span>
         </div>
       </div>
 
@@ -181,6 +183,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=bdfcfd53" defer></script>
+  <script src="assets/js/main.js?v=028ca1e5" defer></script>
 </body>
 </html>

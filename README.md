@@ -56,7 +56,7 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 | Figma | Archivo | Funciones |
 |---|---|---|
 | P01 Inicio | index.html | Barra de admisión que se puede cerrar |
-| P02 Conócenos | conocenos.html | — |
+| P02 Conócenos | (eliminada: Historia) | — |
 | P03 Nuestro Proyecto | nuestro-proyecto.html | Diagrama de 4 etapas (vertical en teléfono) |
 | P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Los horarios abren los PDF reales de colegiosme.cl |
 | P05 Admisión | admision.html | Barra de admisión visible, como en Figma |
@@ -142,8 +142,8 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Banda azul (clase `section--blue`): Noticias, Vida escolar y Documentos comparten un degradado continuo de azul medio (#1b2759) a azul profundo, con tarjetas azul translúcido y acentos dorados. La pizarra (arriba) y Contacto (abajo) quedan en blanco.
 - Pie de página (en `_fuente/base.html`, todas las páginas): grilla de 4 columnas (marca + contacto | Institución | Comunidad | Ayuda), filas con ícono para dirección (Google Maps), teléfono y correo, «Matrícula» en Ayuda y línea fina antes del ©. Se quitaron «Privacidad» y «Accesibilidad» porque esas páginas no existen. El año lo pone main.js solo.
 - Pizarra vacía: lleva el isologo del colegio en color tiza (`assets/img/isologo-tiza.png`, hecho desde `logo-sme.png`: lo blanco queda en tiza y el azul transparente).
-- Encabezado: CONÓCENOS ya no despliega un menú; lleva directo a Misión y visión (igual en el menú del teléfono, el pie y el botón «Conoce el colegio»). La página `conocenos.html` (Historia, con textos por validar) sigue existiendo, pero ya no está en el menú.
-- Misión y visión: sin encabezado de foto. A la izquierda la foto queda fija con una placa azul, un marco dorado y el isologo delante (efecto 3D); gira un poco con el scroll y con el mouse. A la derecha, Misión y Visión en tarjetas azules que suben al bajar. En teléfono la foto queda fija arriba y las tarjetas pasan por encima. Sin movimiento si la persona pidió reducirlo.
+- Encabezado: CONÓCENOS ya no despliega un menú; lleva directo a Misión y visión (igual en el menú del teléfono, el pie y el botón «Conoce el colegio»). La página de Historia (`conocenos.html`) se eliminó.
+- Misión y visión: sin encabezado de foto. A la izquierda, la foto de dos estudiantes (`assets/img/mision-vision.jpg`; original en `originales/`) como tarjeta 3D fija: inclinada, con placa azul y marco dorado detrás, sin movimiento con el scroll ni con el mouse. El isologo blanco va translúcido sobre la foto, abajo a la derecha. A la derecha, Misión y Visión en tarjetas azules con texto justificado que suben al bajar. En teléfono la foto queda fija arriba y las tarjetas pasan por encima.
 - En páginas sin foto de portada el encabezado es sólido desde el inicio.
 - Pizarra: sin el rótulo «Información del mes», solo la estrella (sin destellos), marco azul fino con filo dorado y sin bandeja de tizas.
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).

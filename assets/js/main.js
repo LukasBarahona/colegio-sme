@@ -562,36 +562,4 @@
     }
   }
 
-  /* =======================================================
-     Misión y visión: la foto queda fija y gira un poco en 3D
-     según el avance del scroll y la posición del mouse
-     ======================================================= */
-  var mvScene = document.querySelector("[data-mv-scene]");
-  var mvFrame = mvScene && mvScene.querySelector("[data-mv-frame]");
-  if (mvFrame && !reduceMotion) {
-    var mvX = 0, mvY = 0, mvQueued = false;
-    var mvUpdate = function () {
-      mvQueued = false;
-      var r = mvScene.getBoundingClientRect();
-      var total = r.height - window.innerHeight;
-      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      var ry = -12 + 24 * p + mvX * 8;
-      var rx = 5 - 9 * p - mvY * 6;
-      mvFrame.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
-    };
-    var mvQueue = function () {
-      if (!mvQueued) { mvQueued = true; requestAnimationFrame(mvUpdate); }
-    };
-    window.addEventListener("scroll", mvQueue, { passive: true });
-    window.addEventListener("resize", mvQueue);
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      mvScene.addEventListener("pointermove", function (ev) {
-        mvX = ev.clientX / window.innerWidth - 0.5;
-        mvY = ev.clientY / window.innerHeight - 0.5;
-        mvQueue();
-      });
-      mvScene.addEventListener("pointerleave", function () { mvX = 0; mvY = 0; mvQueue(); });
-    }
-    mvUpdate();
-  }
 })();

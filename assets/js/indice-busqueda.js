@@ -25,12 +25,6 @@ window.SME_INDICE = [
   "texto": "Comunidad Noticias, actividades, calendario, comunicados y convivencia. Noticias recientes [FECHA POR CONFIRMAR] [TÍTULO POR VALIDAR] Resumen breve del contenido institucional pendiente de validación. [FECHA POR CONFIRMAR] [TÍTULO POR VALIDAR] Resumen breve del contenido institucional pendiente de validación. [FECHA POR CONFIRMAR] [TÍTULO POR VALIDAR] Resumen breve del contenido institucional pendiente de validación. Próximas actividades [DÍA] [MES] [EVENTO POR VALIDAR] [HORARIO Y LUGAR POR CONFIRMAR] [DÍA] [MES] [EVENTO POR VALIDAR] [HORARIO Y LUGAR POR CONFIRMAR] [DÍA] [MES] [EVENTO POR VALIDAR] [HORARIO Y LUGAR POR CONFIRMAR] Galería Momentos que construyen nuestra comunidad escolar. Celebración comunitaria Identidad estudiantil Salida pedagógica Cultura y patrimonio"
  },
  {
-  "titulo": "Conócenos",
-  "url": "conocenos.html",
-  "descripcion": "Conoce la historia e identidad del Colegio Santa Margarita de Escocia, en Ñuñoa.",
-  "texto": "Conócenos Historia, identidad institucional, equipo e infraestructura. Historia e identidad [CONTENIDO POR VALIDAR] Historia Síntesis institucional pendiente de validación. Colegio en datos Usar solo cifras institucionales validadas. [DATO POR VALIDAR] Indicador institucional [DATO POR VALIDAR] Indicador institucional"
- },
- {
   "titulo": "Contacto",
   "url": "contacto.html",
   "descripcion": "Contacto del Colegio Santa Margarita de Escocia, Ñuñoa: formulario para consultas generales y de admisión.",
