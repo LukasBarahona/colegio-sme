@@ -1,12 +1,6 @@
 /* Generado por construir.py: no editar a mano. */
 window.SME_INDICE = [
  {
-  "titulo": "Admisión",
-  "url": "admision.html",
-  "descripcion": "Admisión al Colegio Santa Margarita de Escocia: Sistema de Admisión Escolar, requisitos, matrícula y formularios.",
-  "texto": "Admisión Sistema de Admisión Escolar, requisitos, matrícula y formularios. Requisitos y formularios PDF [DOCUMENTO VIGENTE PENDIENTE] Categoría · [AÑO POR CONFIRMAR] ↓ PDF [DOCUMENTO VIGENTE PENDIENTE] Categoría · [AÑO POR CONFIRMAR] ↓ Preguntas frecuentes Información para familias Vacantes, becas, matrícula y requisitos deben validarse antes de publicar."
- },
- {
   "titulo": "Básica y Media",
   "url": "basica-y-media.html",
   "descripcion": "Horarios semanales 2026, listas de útiles y asignaturas electivas de enseñanza básica y media del Colegio Santa Margarita de Escocia.",
@@ -77,11 +71,5 @@ window.SME_INDICE = [
   "url": "noticias.html",
   "descripcion": "Noticias de educación seleccionadas por el Colegio Santa Margarita de Escocia, filtradas por año y categoría.",
   "texto": "Noticias Actualidad que afecta a estudiantes, familias y colegios. Filtrar noticias Filtrar por año Filtrar por año Filtrar por categoría Filtrar por categoría Últimas publicaciones Seguridad escolar · Alerta Noticias Temuco Capacitación nacional ante incendios forestales (se abre en otra pestaña) El 17 de diciembre habrá una jornada nacional remota sobre prevención, mitigación y respuesta ante incendios forestales, abierta a las comunidades escolares de todo el país. Tecnología · Cooperativa.cl Rama: inteligencia artificial para aprender matemáticas (se abre en otra pestaña) Plataforma chilena basada en el método Singapur, con más de 9.000 ejercicios alineados con el currículum, ensayos Simce y PAES, y reportes para docentes y apoderados. Matrícula · Chilevisión Cierre sorpresivo de un colegio en Quilpué (se abre en otra pestaña) El cierre de un establecimiento dejó a 156 estudiantes sin matrícula, y sus familias buscan apoyo del Ministerio de Educación. Educación superior · 24 Horas Dudas sobre el ingreso a la educación superior (se abre en otra pestaña) Un reporte de Formando Chile advierte que 3 de cada 10 estudiantes de 4° medio no conocen el puntaje mínimo para entrar a la educación superior. Matrícula · BioBioChile Baja sostenida de la matrícula escolar (se abre en otra pestaña) La menor natalidad y la migración reducen la cantidad de estudiantes. En Magallanes, la caída llega a unos 3.000 alumnos en una década. Políticas públicas · Comunidad Escolar · Mineduc Calendarios escolares y Presupuesto 2027 (se abre en otra pestaña) Se publicaron los calendarios escolares regionales 2027 y el Congreso despachó el Presupuesto 2027, con foco en primera infancia, aprendizajes, alimentación, textos escolares y educación pública. No hay publicaciones para los filtros elegidos."
- },
- {
-  "titulo": "Nuestro Proyecto",
-  "url": "nuestro-proyecto.html",
-  "descripcion": "Proyecto Educativo del Colegio Santa Margarita de Escocia: formación integral, científico-humanista, Programa de Integración Escolar y convivencia escolar.",
-  "texto": "Nuestro Proyecto Proyecto Educativo, inclusión, convivencia y sellos institucionales. Cómo acompañamos Diagrama editable para explicar el proceso institucional. 01 Necesidad identificada 02 Orientación y evaluación 03 Plan de acompañamiento 04 Seguimiento y mejora Pilares del proyecto Formación integral [CONTENIDO POR VALIDAR] Formación científico-humanista [CONTENIDO POR VALIDAR] Programa de Integración Escolar Inclusión educativa y apoyos institucionales, sin datos personales. Convivencia escolar Protocolos, orientaciones y comunidad educativa."
  }
 ];

@@ -57,9 +57,9 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 |---|---|---|
 | P01 Inicio | index.html | Barra de admisión que se puede cerrar |
 | P02 Conócenos | (eliminada: Historia) | — |
-| P03 Nuestro Proyecto | nuestro-proyecto.html | Diagrama de 4 etapas (vertical en teléfono) |
+| P03 Nuestro Proyecto | (eliminada; nuestro-proyecto.html redirige a Misión y visión) | — |
 | P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Los horarios abren los PDF reales de colegiosme.cl |
-| P05 Admisión | admision.html | Barra de admisión visible, como en Figma |
+| P05 Admisión | (eliminada; admision.html redirige a Matrícula) | — |
 | P06 Comunidad | comunidad.html | Galería con giro automático |
 | P07 Noticias | noticias.html | Filtros por año y categoría |
 | P08 Detalle de noticia | noticia.html | — |
@@ -79,7 +79,6 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 
 - [PENDIENTE] Textos marcados como `[CONTENIDO POR VALIDAR]`, `[TÍTULO POR VALIDAR]`, `[FECHA POR CONFIRMAR]`, `[DATO POR VALIDAR]`, `[EVENTO POR VALIDAR]`, `[ACTIVIDAD POR VALIDAR]`, `[DOCUMENTO VIGENTE PENDIENTE]`, `[FECHAS POR CONFIRMAR]` y `[DIRECCIÓN, HORARIO, TELÉFONO Y CORREO POR VALIDAR]`. Figma indica que no se publiquen así.
 - [PENDIENTE] Algunas frases de Figma parecen notas internas y no textos para el público. Hay que decidir si se borran: «Usar solo cifras institucionales validadas», «Diagrama editable para explicar el proceso institucional», «Los campos incluyen estados de error y éxito en el sistema» y «Vacantes, becas, matrícula y requisitos deben validarse antes de publicar».
-- [PENDIENTE] Admisión usa el mismo diagrama que Nuestro Proyecto («Necesidad identificada → … → Seguimiento y mejora»), igual que en Figma. Probablemente falta escribir las etapas reales de admisión.
 - [PENDIENTE] Faltan los enlaces de todos los PDF, salvo los horarios: útiles, electivos, ficha de matrícula, reglamentos, becas y documentos. Mientras tanto se ven, pero no se pueden abrir, y al pasar el mouse dicen «por confirmar».
 - [PENDIENTE] El acceso «Docentes» y las páginas «Privacidad» y «Accesibilidad» no tienen destino.
 - [PENDIENTE] Las noticias usan la foto de la fachada como imagen de relleno.
@@ -149,16 +148,20 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
 - Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
 - Documentos destacados del Inicio: «Ficha de inscripción y contrato 2027» y «Ficha de postulación a becas 2027», en `assets/docs/`. Para cambiarlos, reemplazar el PDF con el mismo nombre o editar los enlaces en `_fuente/paginas/index.html`.
+- Encabezado (08-12-2026): al bajar queda azul marino semitransparente con desenfoque de 12 px y sombra suave. Menú: Conócenos, Básica y Media y Comunidad (se quitaron «Nuestro proyecto» y «Admisión»; sus páginas se borraron y las direcciones antiguas redirigen). Sin lupa. Botón dorado «Matrícula 2027» → `matricula-2026.html`, con anillo claro cuando es la página actual. En el teléfono: ícono de teléfono (`tel:+56225382564`) y panel lateral que entra desde la derecha.
+- Accesos: colegiosme.cl no publica plataformas, calendario ni enlaces para Estudiantes o Docentes, así que se quitaron. Quedan tres PDF que sí están en colegiosme.cl: Proyecto Educativo 2026, Reglamento interno 2026 y Manual de convivencia 2026.
+- [PENDIENTE] El botón dice «Matrícula 2027», pero `matricula-2026.html` todavía tiene el proceso y las fechas de 2026 (diciembre de 2025). colegiosme.cl indica matrícula 2027 del 9 al 17 de diciembre, de 10:00 a 13:45. Hay que actualizar esa página.
+- Textos: sin guiones de corte en todo el sitio. Misión y Visión: justificados en computador, alineados a la izquierda en teléfono.
 
 ## Decisiones de la programación
 
 - **Formulario de contacto:** no hay servidor. Al enviar, revisa los campos y abre el programa de correo de la persona con el mensaje listo para info@colegiosme.cl. [PROPUESTA] Más adelante se puede conectar a un servicio de formularios o a Firebase.
 - **Filtros de Noticias y Documentos:** las opciones salen de los datos de cada tarjeta (`data-anio` y `data-categoria`). Hoy están vacíos, así que solo aparece «Filtrar por…». Al cargar noticias reales, completa esos datos y los filtros se llenan solos.
-- **Buscador:** busca en el texto de todas las páginas, sin servidor. [INFERENCIA] Figma muestra el estado «Búsqueda abierta», pero el encabezado no tiene botón de búsqueda. Se agregó una lupa junto a ACCESOS.
+- **Buscador:** busca en el texto de todas las páginas, sin servidor. La lupa del encabezado se quitó (08-12-2026); la página `busqueda.html` sigue funcionando, pero solo se llega desde la página 404.
 - **Galería:** las cuatro fotos giran en cascada cada 5 segundos, así nunca se repite una. Se detiene al pasar el mouse y no gira si la persona pidió reducir el movimiento.
 - **Barra de admisión:** se muestra en Inicio y en Admisión, como en Figma. En las demás páginas aparece cerrada.
 - **Rutas de navegación:** Figma dice «Inicio › Sección › …». Se usaron rutas reales, por ejemplo «Inicio › Admisión › Matrícula 2026».
-- **Menú completo:** se muestra desde 1360 px de ancho. Bajo eso aparece el botón de menú, como en el diseño de teléfono. Con la lupa agregada, el menú completo ya no cabe en 1280 px.
+- **Menú completo:** se muestra desde 1101 px de ancho (Conócenos, Básica y Media, Comunidad, Accesos y el botón «Matrícula 2027»). Bajo eso: botón «Matrícula 2027», ícono de teléfono y menú de hamburguesa con panel lateral.
 - [INFERENCIA] Figma no define los efectos al pasar el mouse, la portada en tablet ni los colores de error y éxito del formulario. Se eligieron valores sobrios, coherentes con el diseño.
 - [INFERENCIA] En Misión y visión, el bloque se alineó a 80 px del borde, como las demás secciones. En Figma estaba a 30 px.
 - El campo «Mensaje» es un recuadro de varias líneas. En Figma es de una línea.

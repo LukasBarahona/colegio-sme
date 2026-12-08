@@ -10,7 +10,7 @@ Uso (desde esta carpeta):
 
       titulo: Conócenos
       descripcion: Texto para Google (1 o 2 frases).
-      menu: conocenos            (conocenos | proyecto | basica | admision | comunidad)
+      menu: conocenos            (conocenos | basica | comunidad | matricula)
       aviso: si                  (muestra la barra de Admisión 2027)
       migas: Inicio=index.html > Conócenos
       h1: Conócenos
@@ -34,7 +34,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(RAIZ, "_fuente")
 PAGINAS = os.path.join(FUENTE, "paginas")
 NOMBRE = "Colegio Santa Margarita de Escocia"
-MENUS = ["conocenos", "proyecto", "basica", "admision", "comunidad"]
+MENUS = ["conocenos", "basica", "comunidad", "matricula"]
 
 # Carpeta donde queda publicado el sitio. La usa la página 404 para encontrar
 # sus estilos e imágenes desde cualquier dirección.
@@ -44,7 +44,7 @@ RUTA_PUBLICA = "/colegio-sme/"
 
 AVISO = """    <div class="announcement" id="announcement">
       <span class="announcement__spacer" aria-hidden="true"></span>
-      <a class="announcement__link" href="admision.html">
+      <a class="announcement__link" href="matricula-2026.html">
         <span>Admisión 2027 abierta · Revisa fechas y Requisitos</span>
         <img class="announcement__arrow" src="assets/img/link-indicator.svg" width="48" height="7" alt="">
       </a>

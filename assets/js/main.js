@@ -86,14 +86,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   /* =======================================================
-     Paneles: Accesos, Buscar y menú móvil
+     Paneles: Accesos y menú del teléfono (panel lateral)
      ======================================================= */
   var panels = [
     { id: "accesos", btn: "accesos-btn", panel: "accesos-panel", focus: "a" },
-    { id: "buscar", btn: "buscar-btn", panel: "buscar-panel", focus: "input" },
-    { id: "menu", btn: "menu-btn", panel: "mobile-menu", focus: "input", lock: true }
+    { id: "menu", btn: "menu-btn", panel: "mobile-menu", focus: "a", slide: true }
   ].map(function (p) {
-    return { id: p.id, btn: document.getElementById(p.btn), panel: document.getElementById(p.panel), focus: p.focus, lock: p.lock };
+    return { id: p.id, btn: document.getElementById(p.btn), panel: document.getElementById(p.panel), focus: p.focus, slide: p.slide };
   }).filter(function (p) { return p.btn && p.panel; });
 
   function find(id) {
@@ -101,25 +100,42 @@
     return null;
   }
 
+  function isOpen(item) {
+    return item.slide ? item.panel.classList.contains("is-open") : !item.panel.hidden;
+  }
+
+  // El panel lateral entra y sale deslizándose: no se usa «hidden» (cortaría la
+  // animación); mientras está cerrado queda invisible e inerte.
   function setOpen(item, open) {
-    item.panel.hidden = !open;
-    item.btn.setAttribute("aria-expanded", String(open));
-    if (item.lock) {
+    if (item.slide) {
+      if (open) { item.panel.hidden = false; void item.panel.offsetWidth; }
+      item.panel.classList.toggle("is-open", open);
+      item.panel.inert = !open;
       document.body.classList.toggle("is-locked", open);
       item.btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    } else {
+      item.panel.hidden = !open;
     }
+    item.btn.setAttribute("aria-expanded", String(open));
   }
 
   function closeAll(except) {
     panels.forEach(function (item) {
-      if (item !== except && !item.panel.hidden) setOpen(item, false);
+      if (item !== except && isOpen(item)) setOpen(item, false);
     });
   }
 
   panels.forEach(function (item) {
+    if (item.slide) {
+      item.panel.inert = true;
+      // Los enlaces entran uno tras otro
+      Array.prototype.forEach.call(item.panel.querySelectorAll(".mobile-menu__panel > *"), function (el, i) {
+        el.style.setProperty("--i", i);
+      });
+    }
     item.btn.addEventListener("click", function (ev) {
       ev.stopPropagation();
-      var willOpen = item.panel.hidden;
+      var willOpen = !isOpen(item);
       closeAll(item);
       setOpen(item, willOpen);
       if (willOpen && item.focus) {
@@ -127,7 +143,10 @@
         if (first) first.focus({ preventScroll: true });
       }
     });
-    item.panel.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    item.panel.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (ev.target.closest("[data-cerrar-menu]")) setOpen(item, false);
+    });
   });
 
 
@@ -136,14 +155,14 @@
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== "Escape") return;
     panels.forEach(function (item) {
-      if (!item.panel.hidden) { setOpen(item, false); item.btn.focus(); }
+      if (isOpen(item)) { setOpen(item, false); item.btn.focus(); }
     });
   });
 
-  // Al pasar a pantalla ancha, cerrar el menú móvil
-  window.matchMedia("(min-width: 1360px)").addEventListener("change", function (mq) {
+  // Al pasar a pantalla ancha (menú completo visible), cerrar el menú del teléfono
+  window.matchMedia("(min-width: 1101px)").addEventListener("change", function (mq) {
     var menu = find("menu");
-    if (mq.matches && menu) setOpen(menu, false);
+    if (mq.matches && menu && isOpen(menu)) setOpen(menu, false);
   });
 
   /* =======================================================

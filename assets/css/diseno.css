@@ -26,6 +26,8 @@
    de página quedan detrás de él y ocupan la pantalla completa. */
 body { padding-top: 0; }
 html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth; }
+/* Sin guiones de corte en todo el sitio */
+html { -webkit-hyphens: none; hyphens: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* =========================================================
@@ -38,12 +40,15 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background-color 0.35s var(--ease);
 }
-.site-header.is-scrolled { background: rgba(12, 18, 44, 0.78); }
-/* Pasada la portada el encabezado es casi opaco: se apaga el desenfoque,
-   que es lo más costoso de pintar mientras la página se mueve. */
+/* Al bajar: azul marino semitransparente con desenfoque y sombra suave,
+   para que el contenido de atrás no se lea a través del encabezado. */
+.site-header { transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.site-header.is-scrolled,
 .site-header.is-solid {
-  background: rgba(9, 14, 34, 0.94);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: rgba(9, 14, 34, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 30px -14px rgba(5, 8, 22, 0.55);
 }
 
 .announcement {
@@ -110,6 +115,8 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth
 }
 .dropdown__trigger { border-radius: 12px; }
 .dropdown__item, .access__item { border-radius: 12px; }
+.access__panel { width: auto; min-width: 290px; }
+.access__item { white-space: nowrap; padding-right: 20px; }
 
 /* Búsqueda abierta */
 .search-panel {
@@ -119,16 +126,97 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth
 }
 .search-panel .search-bar { border: 0; background: #fff; border-radius: 999px; padding-left: 24px; }
 
-/* Menú del teléfono: azul del colegio, texto blanco */
-.mobile-menu { background: var(--navy-deep); padding: 20px; }
-.mobile-menu__search input {
-  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0 20px;
+/* Botón destacado «Matrícula 2027» (dorado del sitio) */
+.cta-matricula {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 20px;
+  border-radius: 999px; background: var(--gold); color: #fff;
+  font-weight: 700; font-size: 13.5px; letter-spacing: 0.04em; white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -10px rgba(197, 125, 0, 0.8);
+  transition: background-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
 }
-.mobile-menu__search input::placeholder { color: rgba(255, 255, 255, 0.75); }
+.cta-matricula:hover { background: #d68a08; transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(197, 125, 0, 0.9); }
+.cta-matricula:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* Página activa: anillo claro alrededor del botón */
+.cta-matricula.is-current { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+
+/* Teléfono en el encabezado (solo con menú de hamburguesa) */
+.header-tel {
+  display: none; width: 44px; height: 44px; border-radius: 999px;
+  place-items: center; color: #fff;
+  transition: background-color 0.25s;
+}
+.header-tel:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Menú del teléfono: panel lateral que entra desde la derecha bajo el encabezado */
+.mobile-menu {
+  position: fixed; inset: var(--header-h) 0 0 0; z-index: 99;
+  height: auto; padding: 0; background: transparent; overflow: hidden;
+  animation: none; visibility: hidden; pointer-events: none;
+  transition: visibility 0s linear 0.45s;
+}
+.mobile-menu[hidden] { display: block; }
+.mobile-menu.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.mobile-menu__scrim {
+  position: absolute; inset: 0; background: rgba(5, 8, 22, 0.55);
+  opacity: 0; transition: opacity 0.4s var(--ease);
+}
+.mobile-menu.is-open .mobile-menu__scrim { opacity: 1; }
+.mobile-menu__panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(86vw, 380px);
+  display: flex; flex-direction: column;
+  padding: 8px 24px calc(28px + env(safe-area-inset-bottom));
+  background: var(--navy-deep);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -24px 0 48px -24px rgba(0, 0, 0, 0.6);
+  overflow-y: auto; overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-menu.is-open .mobile-menu__panel { transform: none; }
+.mobile-menu__panel > * {
+  opacity: 0; transform: translateX(18px);
+  transition: opacity 0.3s var(--ease), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-menu.is-open .mobile-menu__panel > * {
+  opacity: 1; transform: none;
+  transition-delay: calc(0.1s + var(--i, 0) * 0.035s);
+}
 .mobile-menu__item {
+  flex-shrink: 0;
   color: #fff; font-family: var(--font-serif); font-size: 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mobile-menu__item.is-current { color: var(--gold-soft); }
+.mobile-menu__item.is-current > span { color: var(--gold-soft); }
+.mobile-menu__head {
+  margin: 28px 0 6px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft);
+}
+.mobile-menu__link {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  padding: 10px 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.88); text-decoration: none;
+}
+.mobile-menu__link img { filter: brightness(0) invert(1); opacity: 0.8; }
+.mobile-menu__link:hover { color: var(--gold-soft); }
+.mobile-menu__tel {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  margin-top: auto; padding-top: 28px;
+  color: #fff; font-size: 16px; text-decoration: none;
+}
+.mobile-menu__tel svg { color: var(--gold-soft); }
+
+/* Menú completo en pantalla ancha: el panel lateral no existe */
+@media (min-width: 1101px) { .mobile-menu { display: none !important; } }
+@media (max-width: 1100px) {
+  .access { display: none; }
+  .header-tel { display: grid; }
+  .header-actions { gap: 4px; }
+  .cta-matricula { margin-right: 6px; }
+}
+@media (max-width: 420px) {
+  .cta-matricula { height: 36px; padding: 0 14px; font-size: 12.5px; letter-spacing: 0.02em; }
 }
 
 /* =========================================================
@@ -629,9 +717,11 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
    ========================================================= */
 @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
   :root { --hdr-h: 64px; }
-  .site-header, .site-header.is-scrolled, .site-header.is-solid {
-    background: rgba(9, 14, 34, 0.96);
-    -webkit-backdrop-filter: none; backdrop-filter: none;
+  .site-header { background: rgba(9, 14, 34, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.is-scrolled, .site-header.is-solid {
+    background: rgba(9, 14, 34, 0.84);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
   }
   .header-main { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
   /* La foto vertical tiene el cielo azul oscuro arriba: el texto va ahí.
@@ -930,7 +1020,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .mv-card__num { font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.12em; color: var(--gold-soft); }
 .mv-card__title { margin: 12px 0 20px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(32px, 3vw, 46px); line-height: 1.1; }
 .mv-card__title::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 18px; border-radius: 2px; background: var(--gold-soft); }
-.mv-card__body { font-size: 18px; line-height: 1.7; color: rgba(255, 255, 255, 0.86); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.mv-card__body { font-size: 18px; line-height: 1.7; color: rgba(255, 255, 255, 0.86); text-align: justify; hyphens: none; -webkit-hyphens: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .mv-scene__hint span { animation: none; }
@@ -951,5 +1041,5 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .mv-scene__slab { transform: translate3d(-14px, 16px, -40px); }
   .mv-scene__ring { inset: -10px; }
   .mv-scene__cards { position: relative; z-index: 1; gap: 20px; padding: 4vh 0 56px; }
-  .mv-card__body { font-size: 16.5px; }
+  .mv-card__body { font-size: 16.5px; text-align: left; }
 }
