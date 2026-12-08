@@ -806,3 +806,56 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .section--blue .doc-card__file { background: rgba(226, 165, 58, 0.12); border-color: var(--gold-soft); color: var(--gold-soft); }
 .section--blue .doc-card__arrow { color: var(--gold-soft); }
 .section--blue .collage__item { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
+
+/* =========================================================
+   Pie de página: grilla de 4 columnas (marca + contacto | Institución | Comunidad | Ayuda)
+   ========================================================= */
+.footer { gap: 0; padding: clamp(48px, 7vh, 72px) var(--home-gutter) 28px; }
+.footer__content {
+  display: grid; grid-template-columns: minmax(280px, 1.5fr) 3fr; gap: 48px clamp(40px, 5vw, 96px);
+  min-height: 0; padding-bottom: clamp(36px, 5vh, 52px);
+}
+.footer__brand { gap: 24px; }
+.footer__logo { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; }
+.footer__logo img { width: 46px; height: 60px; object-fit: contain; }
+.footer__name { font-family: var(--font-serif); font-size: 20px; line-height: 1.25; max-width: 15ch; }
+.footer__data { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+.footer__row { display: flex; align-items: center; gap: 14px; }
+.footer__icon {
+  flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  background: rgba(226, 165, 58, 0.12); color: var(--gold-soft);
+  transition: background-color 0.3s, color 0.3s;
+}
+.footer__row:hover .footer__icon { background: var(--gold-soft); color: var(--navy-deep); }
+.footer__nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.footer__col { gap: 14px; }
+.footer__col .footer__head {
+  min-height: 0; margin-bottom: 4px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft);
+}
+/* Enlaces: aclaran y se subrayan desde la izquierda */
+.footer__col a, .footer__data a, .footer__logo .footer__name {
+  color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: color 0.25s, background-size 0.35s var(--ease);
+}
+.footer__logo .footer__name { color: #fff; }
+.footer__col a { font-size: 15px; min-height: 0; padding-bottom: 2px; }
+.footer__col a::after { display: none; }
+.footer__col a:hover, .footer__data a:hover, .footer__logo:hover .footer__name { color: var(--gold-soft); background-size: 100% 1px; }
+.footer__data a { overflow-wrap: anywhere; padding-bottom: 1px; }
+/* Línea fina antes de la barra inferior */
+.footer__bottom {
+  justify-content: flex-start; min-height: 0; padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px; color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
+  .footer { padding: 44px 24px 24px; }
+  .footer__content { grid-template-columns: 1fr; gap: 40px; }
+  .footer__nav { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 767px) {
+  .footer { padding: 40px 20px 24px; }
+}

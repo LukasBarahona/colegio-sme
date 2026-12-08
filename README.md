@@ -140,6 +140,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Inicio: se quitaron las secciones «Admisión 2027» y «Colegio en datos».
 - Inicio más minimalista (desde la pizarra hasta Contacto): todo sobre fondo blanco continuo, mismo encabezado (línea dorada + título, sin bajadas), mismas tarjetas (radio `--card-r` 24 px, sin borde, sombra suave). «Vida escolar» pasó de fondo azul a blanco.
 - Banda azul (clase `section--blue`): Noticias, Vida escolar y Documentos comparten un degradado continuo de azul medio (#1b2759) a azul profundo, con tarjetas azul translúcido y acentos dorados. La pizarra (arriba) y Contacto (abajo) quedan en blanco.
+- Pie de página (en `_fuente/base.html`, todas las páginas): grilla de 4 columnas (marca + contacto | Institución | Comunidad | Ayuda), filas con ícono para dirección (Google Maps), teléfono y correo, «Matrícula» en Ayuda y línea fina antes del ©. Se quitaron «Privacidad» y «Accesibilidad» porque esas páginas no existen. El año lo pone main.js solo.
 - Pizarra: sin el rótulo «Información del mes», solo la estrella (sin destellos), marco azul fino con filo dorado y sin bandeja de tizas.
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
 - Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
