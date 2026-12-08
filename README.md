@@ -117,12 +117,25 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Reemplazan las 2 tarjetas de Figma por 5 módulos que, en computador, llenan una pantalla bajo el encabezado: **Matrícula** (destacada, en azul), **Horarios**, **Calendario escolar**, **Documentos** y **Contacto**. Cada módulo lleva solo el ícono y el título, centrados (Lukas quitó las descripciones, los enlaces «Ver…» y el brillo dorado).
 - La foto de la portada es un poco más larga que la pantalla (40 px en computador y 72 px en teléfono), para que nunca asome la sección blanca de abajo.
 
-## Pizarra de la semana (08-12-2026)
+## Pizarra de información del mes (08-12-2026)
 
-- «Información importante de la semana» es una pizarra verde con marco de madera, presentada por un niño con el uniforme del colegio (`assets/img/nino-pizarra.webp`, recortado de la ilustración de Lukas; el original está en `originales/`). En computador ocupa una pantalla.
-- La línea «Semana del … al …» se calcula sola con la semana en curso (lunes a viernes).
+- «Información importante del mes» es una pizarra azul marino con marco de madera, presentada por un niño con el uniforme del colegio (`assets/img/nino-pizarra.webp`, recortado de la ilustración de Lukas; el original está en `originales/`). En computador ocupa una pantalla. En teléfono, el niño va al lado de la pizarra.
+- En la pizarra dice «Información del mes», sin nombrar el mes.
 - **Avisos:** cada aviso es una tarjeta que se abre al tocarla. Para agregar uno, copiar el modelo que está comentado en `_fuente/paginas/index.html`, dentro de `.board__cards`, y construir.
 - **Sin avisos:** se muestra «¡Pizarra despejada!» con una estrella dibujada en tiza. [PROPUESTA] Texto por validar.
+
+## Noticias de educación (08-12-2026)
+
+- Son noticias de otras fuentes que afectan a la educación. Se editan en `_fuente/noticias.json` (título, resumen, categoría, año, medio, enlace, foto e ícono) y se construye.
+- **Inicio:** muestra 3 y rotan solas cada 9 segundos, solo cuando la sección está a la vista y sin el mouse encima. También se puede cambiar de grupo con las rayitas de arriba a la derecha.
+- **noticias.html:** muestra todas, con filtros por año y categoría.
+- **Fotos:** se muestran enlazadas desde el medio (no se copian al sitio), con su nombre y un enlace a la nota original. Si una foto deja de cargar, aparece una ilustración en azul con un ícono. [PENDIENTE] Para uso definitivo, conviene confirmar con cada medio o usar fotos propias.
+- Los resúmenes son propios, basados en las notas que entregó Lukas.
+
+## Otros cambios (08-12-2026)
+
+- Galería de Comunidad: en computador ocupa una pantalla.
+- Admisión: se quitó «Proceso de admisión» (el colegio no hace ese proceso por ahora).
 
 ## Decisiones de la programación
 

@@ -122,6 +122,51 @@ def texto_plano(contenido):
     return re.sub(r"\s+", " ", plano).strip()
 
 
+# ---------- Noticias de educación (_fuente/noticias.json) ----------
+# Cada noticia: titulo, resumen, categoria, anio, fuente, enlace, imagen (puede ir
+# vacía) e icono (seguridad | tecnologia | colegio | superior | matricula | calendario).
+# La foto se muestra enlazada desde el medio, con su nombre y un enlace a la nota.
+# En el Inicio se ven de a 3 y rotan; en noticias.html se ven todas.
+ICONOS_NOTICIA = {
+    "seguridad": '<path d="M12 3c2.5 3 5 5.2 5 9a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-5 .2 1.8 1 3 2.3 3.4C11 8.6 11.3 5.6 12 3Z"/>',
+    "tecnologia": '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M9 9.5h2m2 0h2M9 12.5h6"/>',
+    "colegio": '<path d="M3 10 12 4l9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+    "superior": '<path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5V16c0 1.1 2.2 2.5 5 2.5s5-1.4 5-2.5v-4.5"/>',
+    "matricula": '<path d="M4 19V9M10 19V5M16 19v-7M20 19H3"/>',
+    "calendario": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/>',
+}
+NOTICIAS = os.path.join(FUENTE, "noticias.json")
+
+
+def tarjetas_noticias(visibles=None):
+    """Tarjetas de noticias. Con «visibles», las demás quedan ocultas hasta que rotan."""
+    if not os.path.exists(NOTICIAS):
+        return ""
+    with io.open(NOTICIAS, encoding="utf-8") as f:
+        noticias = json.load(f)
+    filas = []
+    for n, item in enumerate(noticias):
+        e = {k: html.escape(str(v), quote=True) for k, v in item.items()}
+        oculta = ' hidden' if visibles is not None and n >= visibles else ""
+        icono = ICONOS_NOTICIA.get(item.get("icono", ""), ICONOS_NOTICIA["colegio"])
+        arte = (f'<span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" '
+                f'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{icono}</svg></span>')
+        foto = (f'<img class="news-card__img" src="{e["imagen"]}" width="640" height="360" alt="" loading="lazy" '
+                f'referrerpolicy="no-referrer" data-news-img>') if item.get("imagen") else ""
+        filas.append(
+            f'          <a class="news-card news-card--ext" href="{e["enlace"]}" target="_blank" rel="noopener" '
+            f'data-anio="{e["anio"]}" data-categoria="{e["categoria"]}"{oculta}>\n'
+            f'            <span class="news-card__media">{arte}{foto}</span>\n'
+            f'            <span class="news-card__date">{e["categoria"]}</span>\n'
+            f'            <span class="news-card__title">{e["titulo"]}</span>\n'
+            f'            <span class="news-card__summary">{e["resumen"]}</span>\n'
+            f'            <span class="news-card__more">Leer en {e["fuente"]} <span aria-hidden="true">↗</span>'
+            f'<span class="sr-only"> (se abre en otra pestaña)</span></span>\n'
+            f'          </a>'
+        )
+    return "\n".join(filas)
+
+
 INDICE = os.path.join(RAIZ, "assets", "js", "indice-busqueda.js")
 # Archivos que llevan una huella (?v=...) para que el navegador baje la versión
 # nueva apenas cambian, en vez de usar una copia vieja guardada en caché.
@@ -144,6 +189,8 @@ def construir():
         if not archivo.endswith(".html"):
             continue
         datos, contenido = separar(leer(os.path.join(PAGINAS, archivo)))
+        contenido = contenido.replace("{{noticias:inicio}}", tarjetas_noticias(visibles=3))
+        contenido = contenido.replace("{{noticias:todas}}", tarjetas_noticias())
         paginas.append((archivo, datos, contenido))
         if datos.get("buscar") != "no":
             plano = texto_plano(datos.get("h1", "") + " " + datos.get("bajada", "") + " " + contenido)

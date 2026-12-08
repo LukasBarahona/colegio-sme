@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Capacitación nacional ante incendios forestales",
+    "resumen": "El 17 de diciembre habrá una jornada nacional remota sobre prevención, mitigación y respuesta ante incendios forestales, abierta a las comunidades escolares de todo el país.",
+    "categoria": "Seguridad escolar",
+    "anio": "2026",
+    "fuente": "Alerta Noticias Temuco",
+    "enlace": "https://alertanoticiastemuco.cl/escuelas-preparadas-prevencion-incendios-araucania/",
+    "imagen": "https://alertanoticiastemuco.cl/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-11.23.30.webp",
+    "icono": "seguridad"
+  },
+  {
+    "titulo": "Rama: inteligencia artificial para aprender matemáticas",
+    "resumen": "Plataforma chilena basada en el método Singapur, con más de 9.000 ejercicios alineados con el currículum, ensayos Simce y PAES, y reportes para docentes y apoderados.",
+    "categoria": "Tecnología",
+    "anio": "2026",
+    "fuente": "Cooperativa.cl",
+    "enlace": "https://www.cooperativa.cl/noticias/pais/educacion/mediciones/plataforma-chilena-utiliza-ia-para-que-los-escolares-se-enamoren-de-las/2026-12-07/173038.html",
+    "imagen": "https://www.cooperativa.cl/noticias/site/artic/20261207/imag/foto_0000000120261207173038.jpg",
+    "icono": "tecnologia"
+  },
+  {
+    "titulo": "Cierre sorpresivo de un colegio en Quilpué",
+    "resumen": "El cierre de un establecimiento dejó a 156 estudiantes sin matrícula, y sus familias buscan apoyo del Ministerio de Educación.",
+    "categoria": "Matrícula",
+    "anio": "2026",
+    "fuente": "Chilevisión",
+    "enlace": "https://www.youtube.com/watch?v=Lye5ns6XW6I",
+    "imagen": "https://i.ytimg.com/vi/Lye5ns6XW6I/maxresdefault.jpg",
+    "icono": "colegio"
+  },
+  {
+    "titulo": "Dudas sobre el ingreso a la educación superior",
+    "resumen": "Un reporte de Formando Chile advierte que 3 de cada 10 estudiantes de 4° medio no conocen el puntaje mínimo para entrar a la educación superior.",
+    "categoria": "Educación superior",
+    "anio": "2026",
+    "fuente": "24 Horas",
+    "enlace": "https://www.youtube.com/watch?v=9Lm7lZpYFoI",
+    "imagen": "https://i.ytimg.com/vi/9Lm7lZpYFoI/maxresdefault.jpg",
+    "icono": "superior"
+  },
+  {
+    "titulo": "Baja sostenida de la matrícula escolar",
+    "resumen": "La menor natalidad y la migración reducen la cantidad de estudiantes. En Magallanes, la caída llega a unos 3.000 alumnos en una década.",
+    "categoria": "Matrícula",
+    "anio": "2026",
+    "fuente": "BioBioChile",
+    "enlace": "https://www.youtube.com/watch?v=hvsYYImpVpc",
+    "imagen": "https://i.ytimg.com/vi/hvsYYImpVpc/maxresdefault.jpg",
+    "icono": "matricula"
+  },
+  {
+    "titulo": "Calendarios escolares y Presupuesto 2027",
+    "resumen": "Se publicaron los calendarios escolares regionales 2027 y el Congreso despachó el Presupuesto 2027, con foco en primera infancia, aprendizajes, alimentación, textos escolares y educación pública.",
+    "categoria": "Políticas públicas",
+    "anio": "2026",
+    "fuente": "Comunidad Escolar · Mineduc",
+    "enlace": "https://www.comunidadescolar.cl/",
+    "imagen": "",
+    "icono": "calendario"
+  }
+]

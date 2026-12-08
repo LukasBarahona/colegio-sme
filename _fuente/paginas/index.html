@@ -54,11 +54,11 @@ aviso: si
       </div>
     </section>
 
-    <!-- ===== Información importante de la semana: pizarra ===== -->
-    <section class="section section--soft section--board" id="semana">
+    <!-- ===== Información importante del mes: pizarra ===== -->
+    <section class="section section--soft section--board" id="avisos">
       <div class="container">
         <div class="board-intro">
-          <h2 class="section__title">Información importante de la semana</h2>
+          <h2 class="section__title">Información importante del mes</h2>
           <p class="section__lead">Avisos vigentes, cambios de horario y comunicaciones prioritarias.</p>
         </div>
 
@@ -66,7 +66,7 @@ aviso: si
           <img class="board-kid" src="assets/img/nino-pizarra.webp" width="437" height="900" alt="Estudiante del colegio presentando la pizarra de avisos" loading="lazy">
           <div class="board" data-board>
             <div class="board__top">
-              <p class="board__week"><span class="board__week-label">Semana del</span> <span data-week>…</span></p>
+              <p class="board__week">Información del mes</p>
               <p class="board__count" data-board-count></p>
             </div>
 
@@ -90,7 +90,7 @@ aviso: si
                 <path d="M100 14l4 8M108 30l8-2M18 100l-6 6M108 96l6 6" opacity=".7"/>
               </svg>
               <p class="board__title">¡Pizarra despejada!</p>
-              <p class="board__text">Esta semana no hay avisos importantes. Cuando llegue una novedad, la verás aquí primero.</p>
+              <p class="board__text">Este mes no hay avisos importantes. Cuando llegue una novedad, la verás aquí primero.</p>
             </div>
 
             <div class="board__tray" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -99,29 +99,19 @@ aviso: si
       </div>
     </section>
 
-    <!-- ===== Noticias recientes ===== -->
-    <section class="section">
+    <!-- ===== Noticias de educación: 3 a la vez, rotan solas =====
+         Las noticias se editan en _fuente/noticias.json -->
+    <section class="section section--news">
       <div class="container">
-        <h2 class="section__title">Noticias recientes</h2>
-        <div class="grid grid--3">
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
+        <div class="news-intro">
+          <div>
+            <h2 class="section__title">Noticias de educación</h2>
+            <p class="section__lead">Actualidad que afecta a estudiantes, familias y colegios.</p>
+          </div>
+          <div class="news-dots" data-rotator-dots aria-label="Elegir grupo de noticias"></div>
+        </div>
+        <div class="grid grid--3 news-rotator" data-rotator="3">
+{{noticias:inicio}}
         </div>
       </div>
     </section>

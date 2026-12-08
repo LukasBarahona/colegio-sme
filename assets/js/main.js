@@ -419,28 +419,79 @@
   }
 
   /* =======================================================
-     Pizarra de la semana: fechas de la semana en curso y
-     pizarra limpia si no hay avisos
+     Pizarra: pizarra limpia si no hay avisos
      ======================================================= */
   document.querySelectorAll("[data-board]").forEach(function (board) {
-    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-      "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-    var hoy = new Date();
-    var lunes = new Date(hoy);
-    lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
-    var viernes = new Date(lunes);
-    viernes.setDate(lunes.getDate() + 4);
-    var texto = lunes.getMonth() === viernes.getMonth()
-      ? lunes.getDate() + " al " + viernes.getDate() + " de " + meses[viernes.getMonth()]
-      : lunes.getDate() + " de " + meses[lunes.getMonth()] + " al " + viernes.getDate() + " de " + meses[viernes.getMonth()];
-    var week = board.querySelector("[data-week]");
-    if (week) week.textContent = texto;
-
     var cards = board.querySelectorAll(".board-card");
     var empty = board.querySelector("[data-board-empty]");
     var count = board.querySelector("[data-board-count]");
     if (empty) empty.hidden = cards.length > 0;
     if (count) count.textContent = cards.length === 1 ? "1 aviso" : cards.length > 1 ? cards.length + " avisos" : "";
+  });
+
+  /* =======================================================
+     Noticias: si una foto del medio no carga, queda la ilustración
+     ======================================================= */
+  document.querySelectorAll("[data-news-img]").forEach(function (img) {
+    function fail() { img.remove(); }
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener("error", fail);
+  });
+
+  /* =======================================================
+     Noticias del Inicio: se ven de a 3 y rotan solas
+     (cada 9 s, solo a la vista y sin el mouse encima;
+     nunca si la persona pidió reducir el movimiento)
+     ======================================================= */
+  document.querySelectorAll("[data-rotator]").forEach(function (box) {
+    var size = parseInt(box.getAttribute("data-rotator"), 10) || 3;
+    var items = Array.prototype.slice.call(box.children);
+    var groups = Math.ceil(items.length / size);
+    if (groups < 2) return;
+    var current = 0, timer = null, visible = false, hover = false;
+    var dotsBox = box.parentNode.querySelector("[data-rotator-dots]");
+    var dots = [];
+
+    function show(g, animate) {
+      g = (g + groups) % groups;
+      function swap() {
+        items.forEach(function (it, n) {
+          var on = Math.floor(n / size) === g;
+          it.hidden = !on;
+          if (on) it.classList.add("is-visible", "is-done");
+        });
+        dots.forEach(function (d, n) { d.setAttribute("aria-current", String(n === g)); });
+        current = g;
+      }
+      if (animate && !reduceMotion) {
+        box.classList.add("is-swapping");
+        setTimeout(function () { swap(); box.classList.remove("is-swapping"); }, 450);
+      } else { swap(); }
+    }
+
+    if (dotsBox) {
+      for (var g = 0; g < groups; g++) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "news-dot";
+        b.setAttribute("aria-label", "Ver noticias " + (g * size + 1) + " a " + Math.min(items.length, (g + 1) * size));
+        (function (n) { b.addEventListener("click", function () { show(n, true); restart(); }); })(g);
+        dotsBox.appendChild(b); dots.push(b);
+      }
+    }
+
+    function tick() { if (visible && !hover) show(current + 1, true); }
+    function restart() { clearInterval(timer); timer = reduceMotion ? null : setInterval(tick, 9000); }
+
+    box.addEventListener("mouseenter", function () { hover = true; });
+    box.addEventListener("mouseleave", function () { hover = false; });
+    box.addEventListener("focusin", function () { hover = true; });
+    box.addEventListener("focusout", function () { hover = false; });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
+    } else { visible = true; }
+
+    show(0, false);
+    restart();
   });
 
   /* =======================================================
