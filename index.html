@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=556378c2">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=afaaf52e">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=1e87e922">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -170,21 +170,15 @@
     </section>
 
     <!-- ===== Información importante del mes: pizarra ===== -->
-    <section class="section section--soft section--board" id="avisos">
+    <section class="section section--board" id="avisos">
       <div class="container">
         <div class="board-intro">
           <h2 class="section__title">Información importante del mes</h2>
-          <p class="section__lead">Avisos vigentes, cambios de horario y comunicaciones prioritarias.</p>
         </div>
 
         <div class="board-wrap">
           <img class="board-kid" src="assets/img/nino-pizarra.webp" width="437" height="900" alt="Estudiante del colegio presentando la pizarra de avisos" loading="lazy">
           <div class="board" data-board>
-            <div class="board__top">
-              <p class="board__week">Información del mes</p>
-              <p class="board__count" data-board-count></p>
-            </div>
-
             <!-- Avisos: cada aviso es una tarjeta que se abre al tocarla.
                  Para agregar uno, copiar este modelo dentro de .board__cards:
             <details class="board-card">
@@ -202,13 +196,11 @@
             <div class="board__empty" data-board-empty>
               <svg class="board__doodle" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M60 14l12.4 25.2 27.8 4-20.1 19.6 4.7 27.7L60 77.4 35.2 90.5l4.7-27.7L19.8 43.2l27.8-4z"/>
-                <path d="M100 14l4 8M108 30l8-2M18 100l-6 6M108 96l6 6" opacity=".7"/>
               </svg>
               <p class="board__title">¡Pizarra despejada!</p>
               <p class="board__text">Este mes no hay avisos importantes. Cuando llegue una novedad, la verás aquí primero.</p>
             </div>
 
-            <div class="board__tray" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
         </div>
       </div>
@@ -219,54 +211,45 @@
     <section class="section section--news">
       <div class="container">
         <div class="news-intro">
-          <div>
-            <h2 class="section__title">Noticias de educación</h2>
-            <p class="section__lead">Actualidad que afecta a estudiantes, familias y colegios.</p>
-          </div>
+          <h2 class="section__title">Noticias de educación</h2>
           <div class="news-dots" data-rotator-dots aria-label="Elegir grupo de noticias"></div>
         </div>
         <div class="grid grid--3 news-rotator" data-rotator="3">
           <a class="news-card news-card--ext" href="https://alertanoticiastemuco.cl/escuelas-preparadas-prevencion-incendios-araucania/" target="_blank" rel="noopener" data-anio="2026" data-categoria="Seguridad escolar">
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 3 5 5.2 5 9a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-5 .2 1.8 1 3 2.3 3.4C11 8.6 11.3 5.6 12 3Z"/></svg></span><img class="news-card__img" src="https://alertanoticiastemuco.cl/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-07-at-11.23.30.webp" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-img></span>
-            <span class="news-card__date">Seguridad escolar</span>
-            <span class="news-card__title">Capacitación nacional ante incendios forestales</span>
+            <span class="news-card__date">Seguridad escolar · Alerta Noticias Temuco</span>
+            <span class="news-card__title">Capacitación nacional ante incendios forestales<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">El 17 de diciembre habrá una jornada nacional remota sobre prevención, mitigación y respuesta ante incendios forestales, abierta a las comunidades escolares de todo el país.</span>
-            <span class="news-card__more">Leer en Alerta Noticias Temuco <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
           <a class="news-card news-card--ext" href="https://www.cooperativa.cl/noticias/pais/educacion/mediciones/plataforma-chilena-utiliza-ia-para-que-los-escolares-se-enamoren-de-las/2026-12-07/173038.html" target="_blank" rel="noopener" data-anio="2026" data-categoria="Tecnología">
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M9 9.5h2m2 0h2M9 12.5h6"/></svg></span><img class="news-card__img" src="https://www.cooperativa.cl/noticias/site/artic/20261207/imag/foto_0000000120261207173038.jpg" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-img></span>
-            <span class="news-card__date">Tecnología</span>
-            <span class="news-card__title">Rama: inteligencia artificial para aprender matemáticas</span>
+            <span class="news-card__date">Tecnología · Cooperativa.cl</span>
+            <span class="news-card__title">Rama: inteligencia artificial para aprender matemáticas<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">Plataforma chilena basada en el método Singapur, con más de 9.000 ejercicios alineados con el currículum, ensayos Simce y PAES, y reportes para docentes y apoderados.</span>
-            <span class="news-card__more">Leer en Cooperativa.cl <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
           <a class="news-card news-card--ext" href="https://www.youtube.com/watch?v=Lye5ns6XW6I" target="_blank" rel="noopener" data-anio="2026" data-categoria="Matrícula">
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><img class="news-card__img" src="https://i.ytimg.com/vi/Lye5ns6XW6I/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-img></span>
-            <span class="news-card__date">Matrícula</span>
-            <span class="news-card__title">Cierre sorpresivo de un colegio en Quilpué</span>
+            <span class="news-card__date">Matrícula · Chilevisión</span>
+            <span class="news-card__title">Cierre sorpresivo de un colegio en Quilpué<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">El cierre de un establecimiento dejó a 156 estudiantes sin matrícula, y sus familias buscan apoyo del Ministerio de Educación.</span>
-            <span class="news-card__more">Leer en Chilevisión <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
           <a class="news-card news-card--ext" href="https://www.youtube.com/watch?v=9Lm7lZpYFoI" target="_blank" rel="noopener" data-anio="2026" data-categoria="Educación superior" hidden>
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5V16c0 1.1 2.2 2.5 5 2.5s5-1.4 5-2.5v-4.5"/></svg></span><img class="news-card__img" src="https://i.ytimg.com/vi/9Lm7lZpYFoI/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-img></span>
-            <span class="news-card__date">Educación superior</span>
-            <span class="news-card__title">Dudas sobre el ingreso a la educación superior</span>
+            <span class="news-card__date">Educación superior · 24 Horas</span>
+            <span class="news-card__title">Dudas sobre el ingreso a la educación superior<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">Un reporte de Formando Chile advierte que 3 de cada 10 estudiantes de 4° medio no conocen el puntaje mínimo para entrar a la educación superior.</span>
-            <span class="news-card__more">Leer en 24 Horas <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
           <a class="news-card news-card--ext" href="https://www.youtube.com/watch?v=hvsYYImpVpc" target="_blank" rel="noopener" data-anio="2026" data-categoria="Matrícula" hidden>
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M20 19H3"/></svg></span><img class="news-card__img" src="https://i.ytimg.com/vi/hvsYYImpVpc/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-img></span>
-            <span class="news-card__date">Matrícula</span>
-            <span class="news-card__title">Baja sostenida de la matrícula escolar</span>
+            <span class="news-card__date">Matrícula · BioBioChile</span>
+            <span class="news-card__title">Baja sostenida de la matrícula escolar<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">La menor natalidad y la migración reducen la cantidad de estudiantes. En Magallanes, la caída llega a unos 3.000 alumnos en una década.</span>
-            <span class="news-card__more">Leer en BioBioChile <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
           <a class="news-card news-card--ext" href="https://www.comunidadescolar.cl/" target="_blank" rel="noopener" data-anio="2026" data-categoria="Políticas públicas" hidden>
             <span class="news-card__media"><span class="news-card__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></span></span>
-            <span class="news-card__date">Políticas públicas</span>
-            <span class="news-card__title">Calendarios escolares y Presupuesto 2027</span>
+            <span class="news-card__date">Políticas públicas · Comunidad Escolar · Mineduc</span>
+            <span class="news-card__title">Calendarios escolares y Presupuesto 2027<span class="sr-only"> (se abre en otra pestaña)</span></span>
             <span class="news-card__summary">Se publicaron los calendarios escolares regionales 2027 y el Congreso despachó el Presupuesto 2027, con foco en primera infancia, aprendizajes, alimentación, textos escolares y educación pública.</span>
-            <span class="news-card__more">Leer en Comunidad Escolar · Mineduc <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
           </a>
         </div>
       </div>
@@ -276,14 +259,8 @@
     <section class="section section--collage">
       <div class="container">
         <div class="collage-intro">
-          <div>
-            <p class="eyebrow">Vida escolar</p>
-            <h2 class="section__title">Una comunidad que se construye cada día</h2>
-          </div>
-          <div class="collage-intro__side">
-            <p class="section__lead">Momentos que construyen nuestra comunidad escolar.</p>
-            <a class="btn btn--ghost" href="comunidad.html#galeria">Ver la galería</a>
-          </div>
+          <h2 class="section__title">Vida escolar</h2>
+          <a class="link-more" href="comunidad.html#galeria">Ver la galería <span aria-hidden="true">→</span></a>
         </div>
         <div class="collage" data-collage>
           <figure class="collage__item collage__item--a"><img src="assets/img/comunidad-escolar.jpg" width="1205" height="677" alt="Actividad de la comunidad escolar en el patio del colegio" loading="lazy"></figure>
@@ -296,7 +273,7 @@
     </section>
 
     <!-- ===== Documentos destacados ===== -->
-    <section class="section section--soft">
+    <section class="section section--docs">
       <div class="container">
         <h2 class="section__title">Documentos destacados</h2>
         <div class="grid grid--2">
@@ -321,25 +298,36 @@
     </section>
 
     <!-- ===== Contacto y ubicación ===== -->
-    <section class="section">
+    <section class="section section--contact">
       <div class="container">
         <h2 class="section__title">Contacto y ubicación</h2>
-        <div class="grid grid--2">
-          <div class="panel panel--outline">
-            <h3 class="panel__title">Contacto</h3>
-            <ul class="panel__list">
-              <li>Teléfono: <a href="tel:+56225382564">+56 22 538 2564</a></li>
-              <li><a href="mailto:info@colegiosme.cl">info@colegiosme.cl</a></li>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <h3 class="contact-card__title">Contacto</h3>
+            <ul class="contact-rows">
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Teléfono</span><a href="tel:+56225382564">+56 22 538 2564</a></span>
+              </li>
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Correo</span><a href="mailto:info@colegiosme.cl">info@colegiosme.cl</a></span>
+              </li>
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Horario de secretaría</span><span class="contact-row__value">[POR VALIDAR]</span></span>
+              </li>
             </ul>
+            <a class="btn contact-card__cta" href="contacto.html">Contáctanos</a>
           </div>
-          <div class="panel panel--map">
-            <h3 class="panel__title">Mapa</h3>
-            <p class="panel__text">Alcalde Eduardo Castillo Velasco 1082, Ñuñoa.</p>
-            <a class="panel__maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Alcalde+Eduardo+Castillo+Velasco+1082,+%C3%91u%C3%B1oa" target="_blank" rel="noopener">Ver en Google Maps ↗</a>
+          <div class="contact-card contact-card--map">
+            <h3 class="contact-card__title">Ubicación</h3>
+            <p class="contact-card__text">Alcalde Eduardo Castillo Velasco 1082, Ñuñoa.</p>
+            <div class="contact-card__map">
+              <iframe src="https://www.google.com/maps?q=Alcalde%20Eduardo%20Castillo%20Velasco%201082%2C%20%C3%91u%C3%B1oa&amp;output=embed" title="Mapa de Google: Colegio Santa Margarita de Escocia, Alcalde Eduardo Castillo Velasco 1082, Ñuñoa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <a class="btn btn--ghost contact-card__cta" href="https://www.google.com/maps/search/?api=1&amp;query=Alcalde+Eduardo+Castillo+Velasco+1082,+%C3%91u%C3%B1oa" target="_blank" rel="noopener">Ver en Google Maps <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="cta">
-          <a class="btn" href="contacto.html">Contáctanos</a>
         </div>
       </div>
     </section>
@@ -385,6 +373,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=0388c30d" defer></script>
+  <script src="assets/js/main.js?v=3c771ed0" defer></script>
 </body>
 </html>

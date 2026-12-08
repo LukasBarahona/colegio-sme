@@ -507,7 +507,7 @@
      ======================================================= */
   var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
-    ".contact-grid > *, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
+    ".contact-grid > *, .contact-cards > *, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single";
 
   function countUp(el) {

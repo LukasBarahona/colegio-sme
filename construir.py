@@ -157,11 +157,9 @@ def tarjetas_noticias(visibles=None):
             f'          <a class="news-card news-card--ext" href="{e["enlace"]}" target="_blank" rel="noopener" '
             f'data-anio="{e["anio"]}" data-categoria="{e["categoria"]}"{oculta}>\n'
             f'            <span class="news-card__media">{arte}{foto}</span>\n'
-            f'            <span class="news-card__date">{e["categoria"]}</span>\n'
-            f'            <span class="news-card__title">{e["titulo"]}</span>\n'
+            f'            <span class="news-card__date">{e["categoria"]} · {e["fuente"]}</span>\n'
+            f'            <span class="news-card__title">{e["titulo"]}<span class="sr-only"> (se abre en otra pestaña)</span></span>\n'
             f'            <span class="news-card__summary">{e["resumen"]}</span>\n'
-            f'            <span class="news-card__more">Leer en {e["fuente"]} <span aria-hidden="true">↗</span>'
-            f'<span class="sr-only"> (se abre en otra pestaña)</span></span>\n'
             f'          </a>'
         )
     return "\n".join(filas)

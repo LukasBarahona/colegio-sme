@@ -138,6 +138,10 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Admisión: se quitó «Proceso de admisión» (el colegio no hace ese proceso por ahora).
 - Inicio en computador: Accesos rápidos, Información del mes, Noticias de educación y Vida escolar ocupan cada una una pantalla completa, de borde a borde (márgenes de `--home-gutter`).
 - Inicio: se quitaron las secciones «Admisión 2027» y «Colegio en datos».
+- Inicio más minimalista (desde la pizarra hasta Contacto): todo sobre fondo blanco continuo, mismo encabezado (línea dorada + título, sin bajadas), mismas tarjetas (radio `--card-r` 24 px, sin borde, sombra suave). «Vida escolar» pasó de fondo azul a blanco.
+- Pizarra: sin el rótulo «Información del mes», solo la estrella (sin destellos), marco azul fino con filo dorado y sin bandeja de tizas.
+- Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
+- Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
 - Documentos destacados del Inicio: «Ficha de inscripción y contrato 2027» y «Ficha de postulación a becas 2027», en `assets/docs/`. Para cambiarlos, reemplazar el PDF con el mismo nombre o editar los enlaces en `_fuente/paginas/index.html`.
 
 ## Decisiones de la programación
