@@ -151,7 +151,7 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth
    La foto horizontal ya trae el degradado azul en su 40 % izquierdo:
    el título y la bajada se quedan dentro de esa zona, centrados en alto.
    ========================================================= */
-:root { --hero-left: clamp(24px, 5.2vw, 96px); }   /* margen izquierdo del texto de la portada */
+:root { --hero-left: clamp(24px, 5.2vw, 96px); --home-gutter: clamp(20px, 2.6vw, 48px); }   /* margen izquierdo del texto de la portada */
 html { background-color: var(--navy-deep); }          /* lo que asoma al estirar la página es azul */
 .hero {
   /* + 40 px: la foto es un poco más larga que la pantalla y nunca asoma la sección blanca de abajo */
@@ -214,8 +214,6 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .is-home .news-card--ext { gap: clamp(8px, 1.4vh, 14px); padding-bottom: clamp(14px, 2.4vh, 24px); }
   .is-home .news-card--ext .news-card__title { font-size: clamp(18px, 1.4vw, 22px); }
   .is-home .panel--outline, .is-home .panel--map { min-height: clamp(190px, 30vh, 320px); }
-  .is-home .panel--admission { min-height: clamp(170px, 28vh, 240px); }
-  .is-home .metric { height: clamp(180px, 30vh, 240px); }
 
   /* Accesos rápidos: una pantalla exacta bajo el encabezado; los módulos llenan el resto */
   .is-home main > .section--modules {
@@ -260,6 +258,26 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .is-home main > .section--collage { padding-top: clamp(24px, 5vh, 56px); padding-bottom: clamp(24px, 5vh, 56px); }
   .section--collage > .container { flex: 1; min-height: 0; width: 100%; }
   .section--collage .collage { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; }
+
+  /* Noticias de educación: también una pantalla exacta; las fotos crecen para llenarla */
+  .is-home main > .section--news {
+    height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+    min-height: 540px;
+    display: flex; flex-direction: column;
+    padding-top: clamp(24px, 5vh, 56px); padding-bottom: clamp(28px, 5vh, 56px);
+  }
+  .section--news > .container { flex: 1; min-height: 0; width: 100%; }
+  .section--news .news-rotator { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .is-home .section--news .news-card { height: 100%; min-height: 0; }
+  .is-home .section--news .news-card__media { height: auto; flex: 1 1 0; min-height: 90px; }
+
+  /* Las cuatro secciones principales del Inicio usan todo el ancho de la pantalla */
+  .is-home main > :is(.section--modules, .section--board, .section--news, .section--collage) {
+    padding-left: var(--home-gutter); padding-right: var(--home-gutter);
+  }
+  .is-home main > :is(.section--modules, .section--board, .section--news, .section--collage) > .container { max-width: none; }
+  .section--collage .collage { gap: clamp(12px, 1.4vw, 20px); }
+
   .is-home .section--first {
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
     box-shadow: 0 -24px 48px -20px rgba(5, 8, 22, 0.55);

@@ -136,6 +136,9 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 - Galería de Comunidad: en computador ocupa una pantalla.
 - Admisión: se quitó «Proceso de admisión» (el colegio no hace ese proceso por ahora).
+- Inicio en computador: Accesos rápidos, Información del mes, Noticias de educación y Vida escolar ocupan cada una una pantalla completa, de borde a borde (márgenes de `--home-gutter`).
+- Inicio: se quitaron las secciones «Admisión 2027» y «Colegio en datos».
+- Documentos destacados del Inicio: «Ficha de inscripción y contrato 2027» y «Ficha de postulación a becas 2027», en `assets/docs/`. Para cambiarlos, reemplazar el PDF con el mismo nombre o editar los enlaces en `_fuente/paginas/index.html`.
 
 ## Decisiones de la programación
 
