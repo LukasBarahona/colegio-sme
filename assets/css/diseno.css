@@ -375,13 +375,13 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* Pizarra limpia */
 .board__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px 0; }
 .board__empty[hidden] { display: none; }
-.board__doodle { color: #ffd76a; opacity: 0.9; }
+.board__logo { width: auto; height: clamp(96px, 19vh, 150px); opacity: 0.88; margin-bottom: 6px; }
 .board__title { font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: clamp(40px, 4vw, 60px); line-height: 1; color: #fffdf2; }
 .board__text { max-width: 44ch; font-size: 17px; line-height: 1.5; color: rgba(244, 241, 232, 0.88); }
 
 /* La pizarra se «escribe» al aparecer: el dibujo se traza y el texto aparece */
-.js-motion .board__doodle path { stroke-dasharray: 320; stroke-dashoffset: 320; transition: stroke-dashoffset 1.4s var(--ease) 0.3s; }
-.js-motion .board.is-visible .board__doodle path { stroke-dashoffset: 0; }
+.js-motion .board__logo { opacity: 0; transform: scale(0.92); transition: opacity 1s var(--ease) 0.3s, transform 1s var(--ease) 0.3s; }
+.js-motion .board.is-visible .board__logo { opacity: 0.88; transform: none; }
 
 /* =========================================================
    Noticias de educación (rotan de a 3 en el Inicio)
@@ -546,7 +546,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* La lista de elementos es la misma que REVELAR en main.js */
 .js-motion :is(.section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title,
   .grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *,
-  .contact-grid > *, .contact-cards > *, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img,
+  .contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img,
   .filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single) {
   opacity: 0; transform: translate3d(0, 28px, 0);
   transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
@@ -699,7 +699,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .module--featured .module__title { font-size: 30px; }
   /* Pizarra en teléfono: más alta que antes, marco más delgado */
   .board { min-height: 360px; padding: 18px 14px; border-width: 8px; border-radius: 18px; }
-  .board__doodle { width: 64px; height: 64px; }
+  .board__logo { height: 72px; }
   .board__title { font-size: 34px; }
   .board__text { font-size: 14.5px; }
   .news-card__media { height: 180px; }
@@ -858,4 +858,100 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 @media (max-width: 767px) {
   .footer { padding: 40px 20px 24px; }
+}
+
+/* =========================================================
+   Conócenos · Misión y visión: foto fija con efecto 3D y tarjetas azules
+   que suben al hacer scroll
+   ========================================================= */
+.mv-scene {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "stage intro" "stage cards";
+  column-gap: clamp(40px, 6vw, 112px);
+  padding: var(--header-h) var(--home-gutter) 0;
+  background: radial-gradient(60% 50% at 0% 0%, rgba(22, 32, 77, 0.06), rgba(22, 32, 77, 0) 70%), var(--soft);
+  overflow-x: clip;
+}
+.mv-scene__intro {
+  grid-area: intro; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h));
+  display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 580px;
+}
+.mv-scene__intro .eyebrow { margin-bottom: 0; }
+.mv-scene__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(44px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.015em; color: var(--navy); }
+.mv-scene__title::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 24px; border-radius: 2px; background: var(--gold); }
+.mv-scene__lead { font-size: 19px; line-height: 1.55; color: rgba(8, 13, 37, 0.75); max-width: 40ch; }
+.mv-scene__hint { margin-top: 18px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.mv-scene__hint span { display: inline-block; margin-left: 6px; animation: mv-hint 1.8s var(--ease) infinite; }
+@keyframes mv-hint { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+
+/* Escenario fijo con perspectiva */
+.mv-scene__stage {
+  grid-area: stage; align-self: start; position: sticky; top: var(--header-h);
+  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  display: grid; place-items: center; perspective: 1300px;
+}
+.mv-scene__frame {
+  position: relative; height: min(72%, 620px); aspect-ratio: 522 / 573;
+  transform-style: preserve-3d; transform: rotateX(4deg) rotateY(-10deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.mv-scene__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  border-radius: var(--card-r); transform: translateZ(30px);
+  box-shadow: 0 40px 80px -30px rgba(8, 13, 38, 0.6);
+}
+.mv-scene__slab {   /* placa azul detrás de la foto: da la profundidad */
+  position: absolute; inset: 0; border-radius: var(--card-r);
+  background: linear-gradient(150deg, var(--navy-2), var(--navy) 55%, var(--navy-deep));
+  transform: translate3d(-34px, 34px, -50px);
+}
+.mv-scene__ring {   /* marco dorado fino, más atrás */
+  position: absolute; inset: -18px; border-radius: calc(var(--card-r) + 14px);
+  border: 1.5px solid rgba(197, 125, 0, 0.55); transform: translateZ(-12px);
+}
+.mv-scene__badge {  /* isologo flotando delante */
+  position: absolute; right: -30px; top: 8%; width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff;
+  box-shadow: 0 20px 40px -16px rgba(8, 13, 38, 0.5); transform: translateZ(90px);
+}
+.mv-scene__badge img { width: auto; height: 68px; }
+
+/* Tarjetas azules */
+.mv-scene__cards { grid-area: cards; display: flex; flex-direction: column; gap: 30vh; padding-bottom: 24vh; }
+.mv-card {
+  position: relative; overflow: hidden;
+  padding: clamp(32px, 4vw, 56px); border-radius: var(--card-r); color: #fff;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(197, 125, 0, 0.18), rgba(197, 125, 0, 0) 55%),
+              linear-gradient(150deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  box-shadow: 0 34px 70px -34px rgba(8, 13, 38, 0.7);
+}
+.mv-card__num { font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.12em; color: var(--gold-soft); }
+.mv-card__title { margin: 12px 0 20px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(32px, 3vw, 46px); line-height: 1.1; }
+.mv-card__title::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 18px; border-radius: 2px; background: var(--gold-soft); }
+.mv-card__body { font-size: 18px; line-height: 1.7; color: rgba(255, 255, 255, 0.86); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-scene__hint span { animation: none; }
+  .mv-scene__frame { transition: none; }
+}
+
+/* Teléfono y tablet vertical: título, foto fija arriba y tarjetas que pasan por encima */
+@media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
+  .mv-scene {
+    grid-template-columns: 1fr; grid-template-areas: "intro" "stage" "cards";
+    padding: calc(var(--header-h) + 36px) 20px 0;
+  }
+  .mv-scene__intro { min-height: 0; padding-bottom: 8px; gap: 14px; }
+  .mv-scene__title { font-size: clamp(40px, 11vw, 56px); }
+  .mv-scene__lead { font-size: 17px; }
+  .mv-scene__hint { display: none; }
+  .mv-scene__stage { top: var(--header-h); height: 56vh; height: 56svh; z-index: 0; }
+  .mv-scene__frame { height: 74%; max-width: calc(100% - 40px); }
+  .mv-scene__slab { transform: translate3d(-14px, 16px, -40px); }
+  .mv-scene__ring { inset: -10px; }
+  .mv-scene__badge { width: 60px; height: 60px; right: -10px; top: 6%; }
+  .mv-scene__badge img { height: 46px; }
+  .mv-scene__cards { position: relative; z-index: 1; gap: 20px; padding: 4vh 0 56px; }
+  .mv-card__body { font-size: 16.5px; }
 }

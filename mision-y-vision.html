@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=556378c2">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=c205a3a5">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=d19bc939">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -40,20 +40,7 @@
       </a>
 
       <nav class="nav" aria-label="Principal">
-        <div class="nav__dropdown">
-          <button class="nav__item nav__trigger is-current" type="button" id="conocenos-btn" aria-expanded="false" aria-controls="conocenos-panel">
-            CONÓCENOS
-            <img src="assets/img/chevron-dropdown.svg" width="16" height="16" alt="">
-          </button>
-          <div class="dropdown" id="conocenos-panel" hidden>
-            <button class="dropdown__trigger" type="button" data-close="conocenos">
-              <span>CONÓCENOS</span>
-              <span class="dropdown__caret" aria-hidden="true">⌃</span>
-            </button>
-            <a class="dropdown__item" href="conocenos.html">Historia</a>
-            <a class="dropdown__item" href="mision-y-vision.html">Misión y visión</a>
-          </div>
-        </div>
+        <a class="nav__item is-current" href="mision-y-vision.html">CONÓCENOS</a>
         <a class="nav__item" href="nuestro-proyecto.html">NUESTRO PROYECTO</a>
         <a class="nav__item" href="basica-y-media.html">BÁSICA Y MEDIA</a>
         <a class="nav__item" href="admision.html">ADMISIÓN</a>
@@ -99,7 +86,7 @@
         <label class="sr-only" for="q-movil">Buscar en el sitio</label>
         <input id="q-movil" name="q" type="search" placeholder="Buscar en el sitio…" autocomplete="off">
       </form>
-      <a class="mobile-menu__item" href="conocenos.html">Conócenos <span aria-hidden="true">›</span></a>
+      <a class="mobile-menu__item" href="mision-y-vision.html">Conócenos <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="nuestro-proyecto.html">Nuestro Proyecto <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="basica-y-media.html">Básica y Media <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="admision.html">Admisión <span aria-hidden="true">›</span></a>
@@ -110,36 +97,36 @@
   </header>
 
   <main id="contenido">
-    <section class="page-header">
-      <div class="page-header__bg" style="background-image: url('assets/img/hero-fachada.jpg')" aria-hidden="true"></div>
-      <div class="page-header__inner">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-          <ol>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="conocenos.html">Conócenos</a></li>
-            <li aria-current="page">Misión y visión</li>
-          </ol>
-        </nav>
-        <h1 class="page-header__title">Misión y visión</h1>
-        <p class="page-header__lead">Principios institucionales que orientan la formación integral de nuestra comunidad.</p>
+<!-- ===== Conócenos: misión y visión =====
+         La foto queda fija con un leve giro en 3D (scroll y mouse) y las tarjetas suben sobre ella -->
+    <section class="mv-scene" data-mv-scene>
+      <div class="mv-scene__intro">
+        <p class="eyebrow">Conócenos</p>
+        <h1 class="mv-scene__title">Misión y visión</h1>
+        <p class="mv-scene__lead">Principios institucionales que orientan la formación integral de nuestra comunidad.</p>
+        <p class="mv-scene__hint" aria-hidden="true">Desliza <span>↓</span></p>
       </div>
-    </section>
-<!-- ===== Misión y visión ===== -->
-    <section class="section section--inner">
-      <div class="container">
-        <div class="mv">
-          <div class="mv__text">
-            <div class="mv__block">
-              <h2 class="mv__title">Misión</h2>
-              <p class="mv__body">El Colegio Santa Margarita de Escocia es un colegio científico-humanista que acoge a estudiantes de distintas comunas de Santiago en un ambiente cálido, familiar y armonioso. Promueve una formación integral, una sólida preparación académica y habilidades socioemocionales y valóricas como la responsabilidad, la solidaridad y el respeto a la diversidad. Dentro de sus posibilidades, facilita la integración de estudiantes con necesidades educativas especiales y entiende que la educación es una responsabilidad compartida con las familias.</p>
-            </div>
-            <div class="mv__block">
-              <h2 class="mv__title">Visión</h2>
-              <p class="mv__body">El Colegio Santa Margarita de Escocia aspira a formar personas íntegras, capaces de desarrollar sus potencialidades intelectuales, socioemocionales y valóricas. Busca responder a las exigencias de la sociedad actual e incentivar la participación democrática, formando ciudadanos críticos, proactivos, autónomos e independientes que aporten al país.</p>
-            </div>
-          </div>
-          <img class="mv__img" src="assets/img/comunidad-estudiantil.jpg" width="522" height="573" alt="Estudiantes del colegio durante una actividad escolar" loading="lazy">
+
+      <div class="mv-scene__stage">
+        <div class="mv-scene__frame" data-mv-frame>
+          <span class="mv-scene__slab" aria-hidden="true"></span>
+          <span class="mv-scene__ring" aria-hidden="true"></span>
+          <img class="mv-scene__img" src="assets/img/comunidad-estudiantil.jpg" width="522" height="573" alt="Estudiantes del colegio durante una actividad escolar">
+          <span class="mv-scene__badge" aria-hidden="true"><img src="assets/img/logo-sme.png" width="210" height="276" alt=""></span>
         </div>
+      </div>
+
+      <div class="mv-scene__cards">
+        <article class="mv-card">
+          <span class="mv-card__num">01</span>
+          <h2 class="mv-card__title">Misión</h2>
+          <p class="mv-card__body">El Colegio Santa Margarita de Escocia es un colegio científico-humanista que acoge a estudiantes de distintas comunas de Santiago en un ambiente cálido, familiar y armonioso. Promueve una formación integral, una sólida preparación académica y habilidades socioemocionales y valóricas como la responsabilidad, la solidaridad y el respeto a la diversidad. Dentro de sus posibilidades, facilita la integración de estudiantes con necesidades educativas especiales y entiende que la educación es una responsabilidad compartida con las familias.</p>
+        </article>
+        <article class="mv-card">
+          <span class="mv-card__num">02</span>
+          <h2 class="mv-card__title">Visión</h2>
+          <p class="mv-card__body">El Colegio Santa Margarita de Escocia aspira a formar personas íntegras, capaces de desarrollar sus potencialidades intelectuales, socioemocionales y valóricas. Busca responder a las exigencias de la sociedad actual e incentivar la participación democrática, formando ciudadanos críticos, proactivos, autónomos e independientes que aporten al país.</p>
+        </article>
       </div>
     </section>
   </main>
@@ -170,7 +157,7 @@
       <nav class="footer__nav" aria-label="Pie de página">
         <div class="footer__col">
           <p class="footer__head">Institución</p>
-          <a href="conocenos.html">Conócenos</a>
+          <a href="mision-y-vision.html">Conócenos</a>
           <a href="nuestro-proyecto.html">Nuestro Proyecto</a>
           <a href="basica-y-media.html">Básica y Media</a>
         </div>
@@ -194,6 +181,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3c771ed0" defer></script>
+  <script src="assets/js/main.js?v=bdfcfd53" defer></script>
 </body>
 </html>

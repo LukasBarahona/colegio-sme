@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=556378c2">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=c205a3a5">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=d19bc939">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -40,20 +40,7 @@
       </a>
 
       <nav class="nav" aria-label="Principal">
-        <div class="nav__dropdown">
-          <button class="nav__item nav__trigger" type="button" id="conocenos-btn" aria-expanded="false" aria-controls="conocenos-panel">
-            CONÓCENOS
-            <img src="assets/img/chevron-dropdown.svg" width="16" height="16" alt="">
-          </button>
-          <div class="dropdown" id="conocenos-panel" hidden>
-            <button class="dropdown__trigger" type="button" data-close="conocenos">
-              <span>CONÓCENOS</span>
-              <span class="dropdown__caret" aria-hidden="true">⌃</span>
-            </button>
-            <a class="dropdown__item" href="conocenos.html">Historia</a>
-            <a class="dropdown__item" href="mision-y-vision.html">Misión y visión</a>
-          </div>
-        </div>
+        <a class="nav__item" href="mision-y-vision.html">CONÓCENOS</a>
         <a class="nav__item" href="nuestro-proyecto.html">NUESTRO PROYECTO</a>
         <a class="nav__item" href="basica-y-media.html">BÁSICA Y MEDIA</a>
         <a class="nav__item" href="admision.html">ADMISIÓN</a>
@@ -99,7 +86,7 @@
         <label class="sr-only" for="q-movil">Buscar en el sitio</label>
         <input id="q-movil" name="q" type="search" placeholder="Buscar en el sitio…" autocomplete="off">
       </form>
-      <a class="mobile-menu__item" href="conocenos.html">Conócenos <span aria-hidden="true">›</span></a>
+      <a class="mobile-menu__item" href="mision-y-vision.html">Conócenos <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="nuestro-proyecto.html">Nuestro Proyecto <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="basica-y-media.html">Básica y Media <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="admision.html">Admisión <span aria-hidden="true">›</span></a>
@@ -171,7 +158,7 @@
       <nav class="footer__nav" aria-label="Pie de página">
         <div class="footer__col">
           <p class="footer__head">Institución</p>
-          <a href="conocenos.html">Conócenos</a>
+          <a href="mision-y-vision.html">Conócenos</a>
           <a href="nuestro-proyecto.html">Nuestro Proyecto</a>
           <a href="basica-y-media.html">Básica y Media</a>
         </div>
@@ -195,6 +182,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3c771ed0" defer></script>
+  <script src="assets/js/main.js?v=bdfcfd53" defer></script>
 </body>
 </html>

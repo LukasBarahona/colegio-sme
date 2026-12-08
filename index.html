@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=556378c2">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=c205a3a5">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=d19bc939">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -48,20 +48,7 @@
       </a>
 
       <nav class="nav" aria-label="Principal">
-        <div class="nav__dropdown">
-          <button class="nav__item nav__trigger" type="button" id="conocenos-btn" aria-expanded="false" aria-controls="conocenos-panel">
-            CONÓCENOS
-            <img src="assets/img/chevron-dropdown.svg" width="16" height="16" alt="">
-          </button>
-          <div class="dropdown" id="conocenos-panel" hidden>
-            <button class="dropdown__trigger" type="button" data-close="conocenos">
-              <span>CONÓCENOS</span>
-              <span class="dropdown__caret" aria-hidden="true">⌃</span>
-            </button>
-            <a class="dropdown__item" href="conocenos.html">Historia</a>
-            <a class="dropdown__item" href="mision-y-vision.html">Misión y visión</a>
-          </div>
-        </div>
+        <a class="nav__item" href="mision-y-vision.html">CONÓCENOS</a>
         <a class="nav__item" href="nuestro-proyecto.html">NUESTRO PROYECTO</a>
         <a class="nav__item" href="basica-y-media.html">BÁSICA Y MEDIA</a>
         <a class="nav__item" href="admision.html">ADMISIÓN</a>
@@ -107,7 +94,7 @@
         <label class="sr-only" for="q-movil">Buscar en el sitio</label>
         <input id="q-movil" name="q" type="search" placeholder="Buscar en el sitio…" autocomplete="off">
       </form>
-      <a class="mobile-menu__item" href="conocenos.html">Conócenos <span aria-hidden="true">›</span></a>
+      <a class="mobile-menu__item" href="mision-y-vision.html">Conócenos <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="nuestro-proyecto.html">Nuestro Proyecto <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="basica-y-media.html">Básica y Media <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="admision.html">Admisión <span aria-hidden="true">›</span></a>
@@ -132,7 +119,7 @@
         <p class="hero__text">Enseñanza Básica y Media · Formación científico-humanista · Integración de estudiantes con NEE</p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="matricula-2026.html">Matrícula 2027</a>
-          <a class="btn btn--ghost" href="conocenos.html">Conoce el colegio</a>
+          <a class="btn btn--ghost" href="mision-y-vision.html">Conoce el colegio</a>
         </div>
       </div>
     </section>
@@ -194,9 +181,7 @@
 
             <!-- Pizarra limpia: se muestra solo si no hay tarjetas -->
             <div class="board__empty" data-board-empty>
-              <svg class="board__doodle" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M60 14l12.4 25.2 27.8 4-20.1 19.6 4.7 27.7L60 77.4 35.2 90.5l4.7-27.7L19.8 43.2l27.8-4z"/>
-              </svg>
+              <img class="board__logo" src="assets/img/isologo-tiza.png" width="210" height="276" alt="" loading="lazy">
               <p class="board__title">¡Pizarra despejada!</p>
               <p class="board__text">Este mes no hay avisos importantes. Cuando llegue una novedad, la verás aquí primero.</p>
             </div>
@@ -359,7 +344,7 @@
       <nav class="footer__nav" aria-label="Pie de página">
         <div class="footer__col">
           <p class="footer__head">Institución</p>
-          <a href="conocenos.html">Conócenos</a>
+          <a href="mision-y-vision.html">Conócenos</a>
           <a href="nuestro-proyecto.html">Nuestro Proyecto</a>
           <a href="basica-y-media.html">Básica y Media</a>
         </div>
@@ -383,6 +368,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3c771ed0" defer></script>
+  <script src="assets/js/main.js?v=bdfcfd53" defer></script>
 </body>
 </html>

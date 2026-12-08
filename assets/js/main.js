@@ -29,7 +29,8 @@
   function applyScroll() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
-    var scrolled = y > 24, solid = y > solidFrom;
+    // Sin foto de portada (p. ej. Misión y visión) el encabezado es sólido desde el inicio
+    var scrolled = y > 24, solid = !cover || y > solidFrom;
     if (scrolled !== lastScrolled) { header.classList.toggle("is-scrolled", scrolled); lastScrolled = scrolled; }
     if (solid !== lastSolid) { header.classList.toggle("is-solid", solid); lastSolid = solid; }
   }
@@ -85,10 +86,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   /* =======================================================
-     Paneles: Conócenos, Accesos, Buscar y menú móvil
+     Paneles: Accesos, Buscar y menú móvil
      ======================================================= */
   var panels = [
-    { id: "conocenos", btn: "conocenos-btn", panel: "conocenos-panel" },
     { id: "accesos", btn: "accesos-btn", panel: "accesos-panel", focus: "a" },
     { id: "buscar", btn: "buscar-btn", panel: "buscar-panel", focus: "input" },
     { id: "menu", btn: "menu-btn", panel: "mobile-menu", focus: "input", lock: true }
@@ -130,14 +130,6 @@
     item.panel.addEventListener("click", function (ev) { ev.stopPropagation(); });
   });
 
-  // El activador dentro del panel de Conócenos lo cierra (igual que en Figma)
-  document.querySelectorAll('[data-close="conocenos"]').forEach(function (el) {
-    el.addEventListener("click", function () {
-      var item = find("conocenos");
-      setOpen(item, false);
-      item.btn.focus();
-    });
-  });
 
   // Clic fuera o tecla Escape → cerrar
   document.addEventListener("click", function () { closeAll(null); });
@@ -507,7 +499,7 @@
      ======================================================= */
   var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
-    ".contact-grid > *, .contact-cards > *, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
+    ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single";
 
   function countUp(el) {
@@ -568,5 +560,38 @@
     } else {
       targets.forEach(show);
     }
+  }
+
+  /* =======================================================
+     Misión y visión: la foto queda fija y gira un poco en 3D
+     según el avance del scroll y la posición del mouse
+     ======================================================= */
+  var mvScene = document.querySelector("[data-mv-scene]");
+  var mvFrame = mvScene && mvScene.querySelector("[data-mv-frame]");
+  if (mvFrame && !reduceMotion) {
+    var mvX = 0, mvY = 0, mvQueued = false;
+    var mvUpdate = function () {
+      mvQueued = false;
+      var r = mvScene.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      var ry = -12 + 24 * p + mvX * 8;
+      var rx = 5 - 9 * p - mvY * 6;
+      mvFrame.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    };
+    var mvQueue = function () {
+      if (!mvQueued) { mvQueued = true; requestAnimationFrame(mvUpdate); }
+    };
+    window.addEventListener("scroll", mvQueue, { passive: true });
+    window.addEventListener("resize", mvQueue);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      mvScene.addEventListener("pointermove", function (ev) {
+        mvX = ev.clientX / window.innerWidth - 0.5;
+        mvY = ev.clientY / window.innerHeight - 0.5;
+        mvQueue();
+      });
+      mvScene.addEventListener("pointerleave", function () { mvX = 0; mvY = 0; mvQueue(); });
+    }
+    mvUpdate();
   }
 })();
