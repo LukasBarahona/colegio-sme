@@ -23,6 +23,7 @@ Uso (desde esta carpeta):
 - También genera assets/js/indice-busqueda.js para el buscador del sitio.
 """
 
+import hashlib
 import html
 import io
 import json
@@ -121,15 +122,47 @@ def texto_plano(contenido):
     return re.sub(r"\s+", " ", plano).strip()
 
 
+INDICE = os.path.join(RAIZ, "assets", "js", "indice-busqueda.js")
+# Archivos que llevan una huella (?v=...) para que el navegador baje la versión
+# nueva apenas cambian, en vez de usar una copia vieja guardada en caché.
+CON_HUELLA = ["assets/css/styles.css", "assets/css/diseno.css", "assets/js/main.js", "assets/js/indice-busqueda.js"]
+
+
+def huella(ruta_relativa):
+    with open(os.path.join(RAIZ, ruta_relativa), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
 def construir():
     base = leer(os.path.join(FUENTE, "base.html"))
+    paginas = []
     indice = []
     hechas = []
 
+    # 1) Leer todas las páginas y armar el índice del buscador
     for archivo in sorted(os.listdir(PAGINAS)):
         if not archivo.endswith(".html"):
             continue
         datos, contenido = separar(leer(os.path.join(PAGINAS, archivo)))
+        paginas.append((archivo, datos, contenido))
+        if datos.get("buscar") != "no":
+            plano = texto_plano(datos.get("h1", "") + " " + datos.get("bajada", "") + " " + contenido)
+            indice.append({
+                "titulo": datos.get("titulo", NOMBRE),
+                "url": archivo,
+                "descripcion": datos.get("descripcion", ""),
+                "texto": plano,
+            })
+
+    escribir(
+        INDICE,
+        "/* Generado por construir.py: no editar a mano. */\n"
+        "window.SME_INDICE = " + json.dumps(indice, ensure_ascii=False, indent=1) + ";\n",
+    )
+    huellas = {ruta: huella(ruta) for ruta in CON_HUELLA}
+
+    # 2) Escribir cada página con la plantilla común
+    for archivo, datos, contenido in paginas:
         titulo = datos.get("titulo", NOMBRE)
         es_inicio = archivo == "index.html"
         titulo_completo = f"{NOMBRE} · Ñuñoa" if es_inicio else f"{titulo} · {NOMBRE}"
@@ -158,23 +191,12 @@ def construir():
         if sobrantes:
             raise ValueError(f"{archivo}: marcadores sin reemplazar {sobrantes}")
 
+        for ruta, h in huellas.items():
+            pagina = pagina.replace(f'"{ruta}"', f'"{ruta}?v={h}"')
+
         escribir(os.path.join(RAIZ, archivo), pagina)
         hechas.append(archivo)
 
-        if datos.get("buscar") != "no":
-            plano = texto_plano(datos.get("h1", "") + " " + datos.get("bajada", "") + " " + contenido)
-            indice.append({
-                "titulo": titulo,
-                "url": archivo,
-                "descripcion": datos.get("descripcion", ""),
-                "texto": plano,
-            })
-
-    escribir(
-        os.path.join(RAIZ, "assets", "js", "indice-busqueda.js"),
-        "/* Generado por construir.py: no editar a mano. */\n"
-        "window.SME_INDICE = " + json.dumps(indice, ensure_ascii=False, indent=1) + ";\n",
-    )
     print(f"Listo: {len(hechas)} páginas")
     for nombre in hechas:
         print("  -", nombre)

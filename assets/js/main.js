@@ -58,6 +58,29 @@
 
   syncHeaderHeight();
   measure();
+
+  // Si se llega con un ancla (#horarios), el navegador baja antes de que el
+  // encabezado esté medido: se vuelve a ubicar la sección con la medida real.
+  if (location.hash.length > 1) {
+    var anchorTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (anchorTarget) {
+      // El bloque de destino aparece sin animación: así no está desplazado
+      // cuando el navegador calcula a dónde bajar.
+      anchorTarget.style.transition = "none";
+      anchorTarget.classList.add("is-visible", "is-done");
+      void anchorTarget.offsetHeight;
+      anchorTarget.style.transition = "";
+      // Posición real del bloque (offsetTop no incluye el desplazamiento de la animación de aparición)
+      var reAnchor = function () {
+        var top = 0, el = anchorTarget;
+        while (el) { top += el.offsetTop; el = el.offsetParent; }
+        var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || header.offsetHeight;
+        window.scrollTo({ top: Math.max(0, top - pad), behavior: "instant" });
+      };
+      requestAnimationFrame(reAnchor);
+      window.addEventListener("load", function () { setTimeout(reAnchor, 60); }, { once: true });
+    }
+  }
   window.addEventListener("resize", syncHeaderHeight);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 

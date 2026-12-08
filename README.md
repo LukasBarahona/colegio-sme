@@ -100,6 +100,16 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - **Rendimiento:** las animaciones solo mueven opacidad y posición (`transform`), que la tarjeta gráfica resuelve sin repintar. El encabezado no cambia de alto al bajar, el desenfoque es liviano y se apaga pasada la portada, y el scroll no mide la página en cada movimiento.
 - [PROPUESTA] Los textos nuevos del collage («Vida escolar» y «Una comunidad que se construye cada día») y el rótulo sobre el título de la portada no están en Figma: hay que validarlos con el colegio.
 
+## Portada nueva (08-12-2026)
+
+- **Fotos:** `assets/img/hero-fachada.jpg` (horizontal, computador) y `assets/img/hero-fachada-vertical.jpg` (teléfono y tablet en vertical), editadas por Lukas. Las versiones sin comprimir quedan en `originales/`, que no se sube a GitHub.
+- **Textos:** «Educación integral, cercana y con propósito» y «Enseñanza Básica y Media · Formación científico-humanista · Integración de estudiantes con NEE».
+- **Botón principal:** «Matrícula 2027», que lleva a `matricula-2026.html`, la única página de matrícula. [PENDIENTE] El contenido de esa página sigue siendo el de 2026.
+- **Alto:** en computador, la portada mide el 75 % de la pantalla y el título no pasa del 40 % del ancho (la zona oscura de la foto). En pantallas bajas, como 1536×683, se oculta el rótulo sobre el título para que los botones no queden pegados a la franja. En teléfono y tablet vertical ocupa la pantalla completa, con el texto en el cielo oscuro de la foto vertical y la fachada entera debajo.
+- **Franja de accesos:** Matrícula, Documentos, Horarios y Contacto, mitad sobre la portada y mitad sobre la sección siguiente. En teléfono se ordenan en 2×2.
+- Se quitó el ícono del mouse (indicador de scroll).
+- **Caché:** `construir.py` agrega una huella (`?v=…`) a los enlaces de CSS y JS, así el navegador descarga la versión nueva apenas cambian.
+
 ## Decisiones de la programación
 
 - **Formulario de contacto:** no hay servidor. Al enviar, revisa los campos y abre el programa de correo de la persona con el mensaje listo para info@colegiosme.cl. [PROPUESTA] Más adelante se puede conectar a un servicio de formularios o a Firebase.
