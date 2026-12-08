@@ -112,6 +112,13 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Se quitó el ícono del mouse (indicador de scroll).
 - **Caché:** `construir.py` agrega una huella (`?v=…`) a los enlaces de CSS y JS, así el navegador descarga la versión nueva apenas cambian.
 
+## Accesos rápidos del Inicio (08-12-2026)
+
+- Reemplazan las 2 tarjetas de Figma por 5 módulos que, en computador, llenan una pantalla bajo el encabezado: **Matrícula** (destacada, en azul), **Horarios**, **Calendario escolar**, **Documentos** y **Contacto**.
+- [PROPUESTA] Las descripciones de cada módulo y el rótulo «Admisión 2027» son textos nuevos que hay que validar con el colegio.
+- En teléfono y tablet, Matrícula va a todo el ancho y las otras cuatro en 2×2.
+- La foto de la portada es un poco más larga que la pantalla (40 px en computador y 72 px en teléfono), para que nunca asome la sección blanca de abajo.
+
 ## Decisiones de la programación
 
 - **Formulario de contacto:** no hay servidor. Al enviar, revisa los campos y abre el programa de correo de la persona con el mensaje listo para info@colegiosme.cl. [PROPUESTA] Más adelante se puede conectar a un servicio de formularios o a Firebase.

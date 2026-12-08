@@ -430,7 +430,7 @@
      La lista es la misma que en diseno.css.
      ======================================================= */
   var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
-    ".grid > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
+    ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
     ".contact-grid > *, .panel, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single";
 

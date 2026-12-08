@@ -154,7 +154,8 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth
 :root { --hero-left: clamp(24px, 5.2vw, 96px); }   /* margen izquierdo del texto de la portada */
 html { background-color: var(--navy-deep); }          /* lo que asoma al estirar la página es azul */
 .hero {
-  height: 100vh; height: 100svh; min-height: 560px;
+  /* + 40 px: la foto es un poco más larga que la pantalla y nunca asoma la sección blanca de abajo */
+  height: calc(100vh + 40px); height: calc(100lvh + 40px); min-height: 600px;
   display: flex; align-items: center;
   background: var(--navy-deep);
 }
@@ -170,7 +171,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .hero__content {
   position: relative; z-index: 1; top: auto; left: auto;
   width: 100%; max-width: none;
-  padding: calc(var(--header-h) + 24px) var(--hero-left) 32px;
+  padding: calc(var(--header-h) + 24px) var(--hero-left) 72px;   /* 32 + los 40 px extra: el texto sigue centrado en lo visible */
   gap: 18px;
 }
 /* Ancho máximo = 40 % de la pantalla menos el margen: así no se monta sobre la foto */
@@ -215,6 +216,25 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .is-home .panel--admission { min-height: clamp(170px, 28vh, 240px); }
   .is-home .metric { height: clamp(180px, 30vh, 240px); }
 
+  /* Accesos rápidos: una pantalla exacta bajo el encabezado; los módulos llenan el resto */
+  .is-home main > .section--modules {
+    height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+    min-height: 540px;
+    display: flex; flex-direction: column;
+    padding-top: clamp(28px, 6vh, 64px); padding-bottom: clamp(28px, 6vh, 64px);
+  }
+  .section--modules > .container { flex: 1; min-height: 0; width: 100%; }
+  .section--modules .modules { flex: 1; min-height: 0; }
+  .section--modules .module { padding: clamp(18px, 3vh, 28px) clamp(20px, 1.8vw, 28px); gap: clamp(8px, 1.6vh, 14px); }
+  .section--modules .module--featured { padding: clamp(24px, 4.5vh, 44px); }
+  /* Tarjetas chicas: ícono al lado del texto, para que quepan bien en pantallas bajas */
+  .section--modules .module:not(.module--featured) {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto;
+    column-gap: 18px; row-gap: 10px; align-items: start;
+  }
+  .section--modules .module:not(.module--featured) .module__icon { grid-row: 1 / span 2; }
+  .section--modules .module:not(.module--featured) .module__go { grid-column: 2; margin-top: 0; align-self: end; }
+
   /* El collage mide exactamente lo que queda bajo el encabezado */
   .section--collage {
     height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
@@ -228,6 +248,72 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
     box-shadow: 0 -24px 48px -20px rgba(5, 8, 22, 0.55);
   }
+}
+
+/* =========================================================
+   Accesos rápidos del Inicio: módulos que llenan una pantalla
+   ========================================================= */
+.modules-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 48px; flex-wrap: wrap; }
+.modules-intro .section__lead { max-width: 420px; }
+.modules {
+  display: grid; gap: 20px;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.module {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  min-height: 0; padding: 26px 28px;
+  border-radius: 26px; background: #fff; color: var(--navy); text-decoration: none;
+  border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s;
+}
+.module::after {
+  content: ""; position: absolute; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(197, 125, 0, 0.14), rgba(197, 125, 0, 0) 70%);
+  transform: scale(0.8); transition: transform 0.6s var(--ease); pointer-events: none;
+}
+.module__icon {
+  flex-shrink: 0; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px;
+  background: rgba(197, 125, 0, 0.12); color: var(--gold);
+  transition: background-color 0.3s, color 0.3s;
+}
+.module__body { display: flex; flex-direction: column; gap: 8px; }
+.module__kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
+.module__title { font-family: var(--font-serif); font-size: clamp(21px, 1.7vw, 26px); line-height: 1.15; }
+.module__text { font-size: 15px; line-height: 1.45; color: rgba(8, 13, 37, 0.72); max-width: 34ch; }
+.module__go {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--gold);
+}
+.module__arrow { transition: transform 0.3s var(--ease); }
+@media (hover: hover) {
+  .module:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: rgba(197, 125, 0, 0.35); }
+  .module:hover::after { transform: scale(1.5); }
+  .module:hover .module__icon { background: var(--gold); color: #fff; }
+  .module:hover .module__arrow { transform: translateX(5px); }
+}
+
+/* Módulo destacado: Matrícula, en azul con brillo dorado */
+.module--featured {
+  grid-row: 1 / span 2;
+  padding: clamp(28px, 3vw, 44px);
+  background: radial-gradient(110% 90% at 100% 0%, rgba(197, 125, 0, 0.28), rgba(197, 125, 0, 0) 55%),
+              linear-gradient(150deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  color: #fff; border: 0;
+}
+.module--featured .module__icon { width: 64px; height: 64px; border-radius: 20px; background: rgba(255, 255, 255, 0.1); color: var(--gold-soft); }
+.module--featured .module__title { font-size: clamp(30px, 2.8vw, 44px); }
+.module--featured .module__text { color: rgba(255, 255, 255, 0.82); font-size: 16.5px; max-width: 30ch; }
+.module--featured .module__go {
+  height: 48px; padding: 0 24px; border-radius: 999px; background: var(--gold); color: #fff;
+  transition: background-color 0.25s;
+}
+.module--featured::after { background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%); }
+@media (hover: hover) {
+  .module--featured:hover { border-color: transparent; }
+  .module--featured:hover .module__icon { background: var(--gold); color: #fff; }
+  .module--featured:hover .module__go { background: #b06f00; }
 }
 
 /* =========================================================
@@ -381,7 +467,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
    ========================================================= */
 /* La lista de elementos es la misma que REVELAR en main.js */
 .js-motion :is(.section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title,
-  .grid > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *,
+  .grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *,
   .contact-grid > *, .panel, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img,
   .filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single) {
   opacity: 0; transform: translate3d(0, 28px, 0);
@@ -474,9 +560,9 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
      La portada llega hasta abajo de la pantalla, también detrás de la barra del
      navegador (100lvh), y su borde inferior se difumina a azul marino: así la
      zona de la dirección en Chrome y Safari se ve azul marino, no la vereda. */
-  /* + 28 px: la tarjeta blanca que sube sobre la portada queda por debajo de la
-     zona de la barra, que así se ve siempre azul marino */
-  .hero { height: calc(100vh + 28px); height: calc(100lvh + 28px); min-height: 628px; align-items: flex-start; }
+  /* + 72 px: la tarjeta blanca que sube sobre la portada queda bien por debajo de
+     la zona de la barra, que así se ve siempre azul marino */
+  .hero { height: calc(100vh + 72px); height: calc(100lvh + 72px); min-height: 672px; align-items: flex-start; }
   .hero__img { object-position: center 70%; }
   .hero__content { padding: calc(var(--header-h) + 32px) 24px 0; justify-content: flex-start; gap: 16px; }
   .hero__content > * { max-width: 620px; }
@@ -490,6 +576,8 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
     position: relative; z-index: 1; margin-top: -28px;
     background: #fff; border-radius: 28px 28px 0 0;
   }
+  .modules { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .module--featured { grid-row: auto; grid-column: 1 / -1; }
   .collage {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: 240px 200px 200px;
@@ -519,6 +607,13 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .collage-intro__side { max-width: none; }
   .news-card__img { height: 190px; }
   .quick-card { height: 150px; }
+  .modules { gap: 12px; }
+  .module { padding: 18px 16px; gap: 10px; border-radius: 22px; }
+  .module__icon { width: 44px; height: 44px; border-radius: 14px; }
+  .module__title { font-size: 19px; }
+  .module__text { font-size: 13.5px; }
+  .module--featured { padding: 26px 22px; }
+  .module--featured .module__title { font-size: 30px; }
   .resource-block { padding: 22px 14px; }
   .metric { min-width: 0; }
   .metric__content { min-width: 0; }
