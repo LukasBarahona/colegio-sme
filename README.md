@@ -114,10 +114,15 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 ## Accesos rápidos del Inicio (08-12-2026)
 
-- Reemplazan las 2 tarjetas de Figma por 5 módulos que, en computador, llenan una pantalla bajo el encabezado: **Matrícula** (destacada, en azul), **Horarios**, **Calendario escolar**, **Documentos** y **Contacto**.
-- [PROPUESTA] Las descripciones de cada módulo y el rótulo «Admisión 2027» son textos nuevos que hay que validar con el colegio.
-- En teléfono y tablet, Matrícula va a todo el ancho y las otras cuatro en 2×2.
+- Reemplazan las 2 tarjetas de Figma por 5 módulos que, en computador, llenan una pantalla bajo el encabezado: **Matrícula** (destacada, en azul), **Horarios**, **Calendario escolar**, **Documentos** y **Contacto**. Cada módulo lleva solo el ícono y el título, centrados (Lukas quitó las descripciones, los enlaces «Ver…» y el brillo dorado).
 - La foto de la portada es un poco más larga que la pantalla (40 px en computador y 72 px en teléfono), para que nunca asome la sección blanca de abajo.
+
+## Pizarra de la semana (08-12-2026)
+
+- «Información importante de la semana» es una pizarra verde con marco de madera, presentada por un niño con el uniforme del colegio (`assets/img/nino-pizarra.webp`, recortado de la ilustración de Lukas; el original está en `originales/`). En computador ocupa una pantalla.
+- La línea «Semana del … al …» se calcula sola con la semana en curso (lunes a viernes).
+- **Avisos:** cada aviso es una tarjeta que se abre al tocarla. Para agregar uno, copiar el modelo que está comentado en `_fuente/paginas/index.html`, dentro de `.board__cards`, y construir.
+- **Sin avisos:** se muestra «¡Pizarra despejada!» con una estrella dibujada en tiza. [PROPUESTA] Texto por validar.
 
 ## Decisiones de la programación
 

@@ -419,6 +419,31 @@
   }
 
   /* =======================================================
+     Pizarra de la semana: fechas de la semana en curso y
+     pizarra limpia si no hay avisos
+     ======================================================= */
+  document.querySelectorAll("[data-board]").forEach(function (board) {
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+      "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    var hoy = new Date();
+    var lunes = new Date(hoy);
+    lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+    var viernes = new Date(lunes);
+    viernes.setDate(lunes.getDate() + 4);
+    var texto = lunes.getMonth() === viernes.getMonth()
+      ? lunes.getDate() + " al " + viernes.getDate() + " de " + meses[viernes.getMonth()]
+      : lunes.getDate() + " de " + meses[lunes.getMonth()] + " al " + viernes.getDate() + " de " + meses[viernes.getMonth()];
+    var week = board.querySelector("[data-week]");
+    if (week) week.textContent = texto;
+
+    var cards = board.querySelectorAll(".board-card");
+    var empty = board.querySelector("[data-board-empty]");
+    var count = board.querySelector("[data-board-count]");
+    if (empty) empty.hidden = cards.length > 0;
+    if (count) count.textContent = cards.length === 1 ? "1 aviso" : cards.length > 1 ? cards.length + " avisos" : "";
+  });
+
+  /* =======================================================
      Año del pie de página
      ======================================================= */
   var year = document.getElementById("year");
@@ -431,7 +456,7 @@
      ======================================================= */
   var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
-    ".contact-grid > *, .panel, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
+    ".contact-grid > *, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single";
 
   function countUp(el) {
