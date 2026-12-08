@@ -761,3 +761,48 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .contact-card { padding: 28px; }
   .contact-card__map { flex: none; height: 260px; min-height: 260px; }
 }
+
+/* =========================================================
+   Banda azul del Inicio: Noticias → Vida escolar → Documentos.
+   Un solo degradado que baja de azul medio a azul profundo, repartido
+   en las tres secciones (cada una empieza donde terminó la anterior).
+   ========================================================= */
+.is-home main > .section.section--blue { color: #fff; }
+.is-home main > .section.section--news.section--blue {
+  background: radial-gradient(70% 55% at 88% 0%, rgba(96, 128, 224, 0.16), rgba(96, 128, 224, 0) 70%),
+              linear-gradient(180deg, #1b2759 0%, #131c45 100%);
+}
+.is-home main > .section.section--collage.section--blue {
+  background: radial-gradient(60% 50% at 8% 55%, rgba(96, 128, 224, 0.10), rgba(96, 128, 224, 0) 70%),
+              linear-gradient(180deg, #131c45 0%, #0d1435 100%);
+}
+.is-home main > .section.section--docs.section--blue { background: linear-gradient(180deg, #0d1435 0%, var(--navy-deep) 100%); }
+
+.section--blue .section__title { color: #fff; }
+.section--blue .section__title::before { background: var(--gold-soft); }
+.section--blue .news-dot { background: rgba(255, 255, 255, 0.22); }
+.section--blue .news-dot:hover { background: rgba(226, 165, 58, 0.6); }
+.section--blue .news-dot[aria-current="true"] { background: var(--gold-soft); }
+.section--blue .link-more { color: #fff; }
+.section--blue .link-more:hover { color: var(--gold-soft); }
+
+/* Tarjetas en azul translúcido sobre la banda */
+.section--blue :is(.news-card, .doc-card) {
+  background: rgba(255, 255, 255, 0.06); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.65);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s, border-color 0.3s;
+}
+@media (hover: hover) {
+  .section--blue :is(.news-card, .doc-card):hover {
+    background: rgba(255, 255, 255, 0.1); border-color: rgba(226, 165, 58, 0.45);
+    box-shadow: 0 30px 56px -26px rgba(0, 0, 0, 0.75);
+  }
+}
+.section--blue .news-card__date { color: var(--gold-soft); }
+.section--blue :is(.news-card__title, .doc-card__title) { color: #fff; }
+.section--blue .news-card__summary { color: rgba(255, 255, 255, 0.72); }
+.section--blue .doc-card__meta { color: rgba(255, 255, 255, 0.68); }
+.section--blue .doc-card__file { background: rgba(226, 165, 58, 0.12); border-color: var(--gold-soft); color: var(--gold-soft); }
+.section--blue .doc-card__arrow { color: var(--gold-soft); }
+.section--blue .collage__item { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
