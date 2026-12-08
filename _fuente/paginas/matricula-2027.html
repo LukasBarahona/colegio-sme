@@ -25,7 +25,7 @@ acciones: Descargar ficha de matrícula=https://www.colegiosme.cl/files/archivos
     <section class="section section--inner mat-section" id="pasos">
       <div class="container">
         <h2 class="section__title">Cómo completar el proceso</h2>
-        <p class="section__body">El proceso de matrícula <span class="num">2027</span>, según el calendario del Sistema de Admisión Escolar (SAE), se realiza entre el miércoles <span class="num">9</span> y el jueves <span class="num">17</span> de diciembre de <span class="num">2026</span>, de <span class="num">10:00</span> a <span class="num">13:45</span> hrs. Descarga la ficha, complétala, imprímela en tamaño carta y preséntala en secretaría el día de tu curso. Para matricular debes estar al día en las mensualidades.</p>
+        <p class="section__body section__body--justify">El proceso de matrícula <span class="num">2027</span>, según el calendario del Sistema de Admisión Escolar (SAE), se realiza entre el miércoles <span class="num">9</span> y el jueves <span class="num">17</span> de diciembre de <span class="num">2026</span>, de <span class="num">10:00</span> a <span class="num">13:45</span> hrs. Descarga la ficha, complétala, imprímela en tamaño carta y preséntala en secretaría el día de tu curso. Para matricular debes estar al día en las mensualidades.</p>
         <ol class="steps">
           <li class="step">
             <span class="step__num num">01</span>
@@ -72,7 +72,6 @@ acciones: Descargar ficha de matrícula=https://www.colegiosme.cl/files/archivos
             <h3 class="dl-card__title">Ficha de Postulación a Becas <span class="num">2027</span></h3>
             <p class="dl-card__text">Beca socioeconómica. Completar y entregar en secretaría.</p>
             <p class="dl-card__meta"><span class="num">3</span> páginas · PDF</p>
-            <p class="dl-card__meta dl-card__meta--note">Plazo de postulación: [POR VALIDAR]</p>
             <a class="btn btn--ghost dl-card__btn" href="https://www.colegiosme.cl/files/archivos2027/ficha_postulacion/Ficha_Postulacion_Becas_2027.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Ficha de Postulación a Becas 2027 (PDF, se abre en otra pestaña)</span></a>
           </article>
           <article class="dl-card">
@@ -93,43 +92,21 @@ acciones: Descargar ficha de matrícula=https://www.colegiosme.cl/files/archivos
       <div class="container">
         <h2 class="section__title">Calendario por curso</h2>
         <p class="section__body">Horario único: <span class="num">10:00</span> a <span class="num">13:45</span> hrs. Atención en paralelo en secretaría.</p>
-        <div class="cal-finder">
-          <label class="cal-finder__label" for="cal-curso">¿En qué curso está tu hijo/a?</label>
-          <span class="select cal-finder__select">
-            <select id="cal-curso" data-cal-select>
-              <option value="">Elige el curso</option>
-              <option value="1b">1° básico</option>
-              <option value="2b">2° básico</option>
-              <option value="3b">3° básico</option>
-              <option value="4b">4° básico</option>
-              <option value="5b">5° básico</option>
-              <option value="6b">6° básico</option>
-              <option value="7b">7° básico</option>
-              <option value="8b">8° básico</option>
-              <option value="1m">1° medio</option>
-              <option value="2m">2° medio</option>
-              <option value="3m">3° medio</option>
-              <option value="4m">4° medio</option>
-            </select>
-          </span>
-          <p class="cal-finder__result" data-cal-result aria-live="polite"></p>
-        </div>
         <div class="cal-table">
           <table>
             <caption class="sr-only">Fechas de matrícula 2027 por curso, diciembre de 2026, de 10:00 a 13:45 hrs</caption>
             <thead><tr><th scope="col">Día</th><th scope="col">Enseñanza media y 7°–8°</th><th scope="col">Enseñanza básica</th></tr></thead>
             <tbody>
-              <tr data-dia="miércoles 9 de diciembre"><th scope="row">Miércoles <span class="num">09</span></th><td data-curso="4m"><span class="num">4°</span> medio</td><td data-curso="1b"><span class="num">1°</span> básico</td></tr>
-              <tr data-dia="jueves 10 de diciembre"><th scope="row">Jueves <span class="num">10</span></th><td data-curso="3m"><span class="num">3°</span> medio</td><td data-curso="2b"><span class="num">2°</span> básico</td></tr>
-              <tr data-dia="viernes 11 de diciembre"><th scope="row">Viernes <span class="num">11</span></th><td data-curso="2m"><span class="num">2°</span> medio</td><td data-curso="3b"><span class="num">3°</span> básico</td></tr>
-              <tr data-dia="lunes 14 de diciembre"><th scope="row">Lunes <span class="num">14</span></th><td data-curso="1m"><span class="num">1°</span> medio</td><td data-curso="4b"><span class="num">4°</span> básico</td></tr>
-              <tr data-dia="martes 15 de diciembre"><th scope="row">Martes <span class="num">15</span></th><td data-curso="8b"><span class="num">8°</span> básico</td><td data-curso="5b"><span class="num">5°</span> básico</td></tr>
-              <tr data-dia="miércoles 16 de diciembre"><th scope="row">Miércoles <span class="num">16</span></th><td data-curso="7b"><span class="num">7°</span> básico</td><td data-curso="6b"><span class="num">6°</span> básico</td></tr>
-              <tr data-dia="jueves 17 de diciembre"><th scope="row">Jueves <span class="num">17</span></th><td>Rezagados</td><td class="cal-table__empty"><span aria-hidden="true">—</span><span class="sr-only">Sin curso asignado</span></td></tr>
+              <tr><th scope="row">Miércoles <span class="num">09</span></th><td><span class="num">4°</span> medio</td><td><span class="num">1°</span> básico</td></tr>
+              <tr><th scope="row">Jueves <span class="num">10</span></th><td><span class="num">3°</span> medio</td><td><span class="num">2°</span> básico</td></tr>
+              <tr><th scope="row">Viernes <span class="num">11</span></th><td><span class="num">2°</span> medio</td><td><span class="num">3°</span> básico</td></tr>
+              <tr><th scope="row">Lunes <span class="num">14</span></th><td><span class="num">1°</span> medio</td><td><span class="num">4°</span> básico</td></tr>
+              <tr><th scope="row">Martes <span class="num">15</span></th><td><span class="num">8°</span> básico</td><td><span class="num">5°</span> básico</td></tr>
+              <tr><th scope="row">Miércoles <span class="num">16</span></th><td><span class="num">7°</span> básico</td><td><span class="num">6°</span> básico</td></tr>
+              <tr><th scope="row">Jueves <span class="num">17</span></th><td>Rezagados</td><td class="cal-table__empty"><span aria-hidden="true">—</span><span class="sr-only">Sin curso asignado</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="section__note">Jueves <span class="num">17</span>: rezagados. Consultas al <a class="num" href="tel:+56225382564">22 538 2564</a>.</p>
       </div>
     </section>
 
@@ -137,7 +114,7 @@ acciones: Descargar ficha de matrícula=https://www.colegiosme.cl/files/archivos
     <section class="section section--inner section--soft mat-section" id="valores">
       <div class="container">
         <h2 class="section__title">Valores <span class="num">2027</span></h2>
-        <p class="section__body">La escolaridad se paga en <span class="num">11</span> cuotas iguales: la primera vence el <span class="num">5</span> de marzo de <span class="num">2027</span> y la última el <span class="num">5</span> de enero de <span class="num">2028</span>. Los valores pueden ajustarse según indicaciones del MINEDUC (Ley <span class="num">20.845</span>).</p>
+        <p class="section__body section__body--justify">La escolaridad se paga en <span class="num">11</span> cuotas iguales: la primera vence el <span class="num">5</span> de marzo de <span class="num">2027</span> y la última el <span class="num">5</span> de enero de <span class="num">2028</span>. Los valores pueden ajustarse según indicaciones del MINEDUC (Ley <span class="num">20.845</span>).</p>
         <div class="price-grid">
           <article class="price-card">
             <h3 class="price-card__level">Enseñanza Básica</h3>

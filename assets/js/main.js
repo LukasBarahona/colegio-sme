@@ -175,7 +175,7 @@
   });
 
   /* =======================================================
-     Matrícula: barra de secciones, buscador de curso y copiar datos
+     Matrícula: barra de secciones y copiar datos
      ======================================================= */
   // Barra de anclas: marca la sección que se está leyendo
   var subnav = document.querySelector("[data-subnav]");
@@ -204,26 +204,6 @@
       if (!navTick) { navTick = true; requestAnimationFrame(spy); }
     }, { passive: true });
     spy();
-  }
-
-  // «¿En qué curso está tu hijo/a?»: resalta el día del curso y lleva a esa fila
-  var calSelect = document.querySelector("[data-cal-select]");
-  if (calSelect) {
-    var calResult = document.querySelector("[data-cal-result]");
-    var calTable = document.querySelector(".cal-table");
-    calSelect.addEventListener("change", function () {
-      calTable.querySelectorAll(".is-match").forEach(function (el) { el.classList.remove("is-match"); });
-      var cell = calSelect.value && calTable.querySelector('[data-curso="' + calSelect.value + '"]');
-      if (!cell) { calResult.textContent = ""; return; }
-      var row = cell.parentNode;
-      row.classList.add("is-match");
-      cell.classList.add("is-match");
-      var texto = calSelect.options[calSelect.selectedIndex].text + ": " + row.getAttribute("data-dia") +
-        ", de 10:00 a 13:45 hrs, en secretaría.";
-      // Las cifras van en la fuente sin cero tachado
-      calResult.innerHTML = texto.replace(/\d[\d:°]*/g, '<span class="num">$&</span>');
-      row.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    });
   }
 
   // Copiar datos para transferencia
@@ -624,7 +604,7 @@
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
     ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single, " +
-    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-finder, .cal-table, .bank, .pay__side";
+    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side";
 
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);

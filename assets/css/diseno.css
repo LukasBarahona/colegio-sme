@@ -636,7 +636,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *,
   .contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img,
   .filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single,
-  .dl-grid > *, .price-grid > *, .checklist > *, .cal-finder, .cal-table, .bank, .pay__side) {
+  .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side) {
   opacity: 0; transform: translate3d(0, 28px, 0);
   transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
   transition-delay: calc(var(--i, 0) * 80ms);
@@ -1065,6 +1065,8 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* Sin justificar en toda la página (deja huecos como «en la fecha») */
 .mat :is(p, li, dd, .section__body, .step__text) { text-align: left; }
 .mat .section__body { max-width: 860px; font-size: 17px; line-height: 1.55; }
+/* Textos que Lukas pidió justificados (computador); en teléfono, a la izquierda */
+.mat .section__body--justify { text-align: justify; -webkit-hyphens: none; hyphens: none; overflow-wrap: normal; word-break: normal; }
 .mat .container { gap: 24px; }
 
 /* Barra de anclas: queda fija bajo el encabezado al bajar */
@@ -1108,7 +1110,6 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .dl-card__title { font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.3; }
 .dl-card__text { font-size: 15.5px; line-height: 1.45; color: rgba(8, 13, 37, 0.78); }
 .dl-card__meta { font-size: 13.5px; letter-spacing: 0.02em; color: rgba(8, 13, 37, 0.6); }
-.dl-card__meta--note { margin-top: -4px; }
 .dl-card__btn { margin-top: auto; height: 44px; min-width: 0; padding: 0 24px; }
 .dl-card .dl-card__meta:last-of-type { margin-bottom: 10px; }
 .dl-card--main { border: 2px solid var(--gold); box-shadow: 0 24px 44px -26px rgba(197, 125, 0, 0.6); }
@@ -1122,11 +1123,6 @@ html:has(.subnav) { scroll-padding-top: 0; }
 }
 
 /* Calendario por curso */
-.cal-finder { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.cal-finder__label { font-weight: 700; font-size: 16px; }
-.cal-finder .select { flex: 0 1 260px; }
-.cal-finder__result { flex-basis: 100%; font-size: 16px; color: var(--navy); }
-.cal-finder__result:empty { display: none; }
 .cal-table {
   border: 1px solid var(--line); border-radius: var(--card-r); overflow: hidden;
   background: #fff; box-shadow: var(--shadow-soft);
@@ -1144,10 +1140,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .cal-table tbody th { font-weight: 700; }
 .cal-table tbody tr + tr > * { border-top: 1px solid rgba(8, 13, 37, 0.07); }
 .cal-table tbody tr:nth-child(even) > * { background-color: #fafbfd; }
-.cal-table tbody tr.is-match > * { background-color: #fff3da; }
-.cal-table tbody td.is-match { box-shadow: inset 4px 0 0 var(--gold); font-weight: 700; }
 .cal-table__empty { color: rgba(8, 13, 37, 0.4); }
-.mat .section__note a { color: inherit; text-underline-offset: 3px; }
 
 /* Valores: dos tarjetas de precio */
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -1234,7 +1227,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 
 /* Entrada más corta en esta página: sin quedar semitransparente mientras se lee */
 .js-motion .mat :is(.section__title, .section__body, .section__note, .steps > *, .dl-grid > *, .price-grid > *,
-  .checklist > *, .cal-finder, .cal-table, .bank, .pay__side) {
+  .checklist > *, .cal-table, .bank, .pay__side) {
   transform: translate3d(0, 12px, 0);
   transition: opacity 0.4s ease-out, transform 0.4s ease-out;
   transition-delay: calc(var(--i, 0) * 60ms);
@@ -1252,6 +1245,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
   .subnav__link { height: 36px; padding: 0 14px; font-size: 14px; }
   .mat .container { gap: 20px; }
   .mat .section__body { font-size: 16px; }
+  .mat .section__body--justify { text-align: left; }
   .price-grid { grid-template-columns: 1fr; gap: 16px; }
   .price-card { padding: 26px 22px; }
   .price-card__list:not(.price-card__list--tight) > div { flex-direction: column; gap: 2px; }
@@ -1294,9 +1288,6 @@ html:has(.subnav) { scroll-padding-top: 0; }
   .cal-table tbody td:nth-of-type(2)::before { content: "B\E1 sica"; }
   .cal-table tbody tr:last-child td:nth-of-type(1)::before { content: none; }
   .cal-table .cal-table__empty { display: none; }
-  .cal-table tbody tr.is-match { background: #fff3da; border-color: var(--gold); }
-  .cal-table tbody tr.is-match > * { background: none; }
-  .cal-table tbody td.is-match { box-shadow: none; color: var(--navy); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cal-table th, .cal-table td, .cal-table tbody tr, .copy-btn svg, .copy-btn__tip { transition: none; }
