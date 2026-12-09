@@ -1187,13 +1187,13 @@ html:has(.subnav) { scroll-padding-top: 0; }
 /* Pago por transferencia */
 .pay { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
 .bank {
-  padding: 10px 28px 28px; background: #fff;
+  padding: 6px 28px 22px; background: #fff;
   border: 1px solid var(--line); border-radius: var(--card-r); box-shadow: var(--shadow-soft);
 }
 .bank__rows { margin: 0; }
 .bank__row {
   display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 44px; align-items: center; gap: 4px 16px;
-  min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line);
+  min-height: 50px; padding: 3px 0; border-bottom: 1px solid var(--line);
 }
 .bank__row dt { font-size: 14px; color: rgba(8, 13, 37, 0.62); }
 .bank__row dd { margin: 0; font-weight: 700; font-size: 16.5px; overflow-wrap: anywhere; }
@@ -1221,7 +1221,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
   transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 .copy-btn.is-copied .copy-btn__tip { opacity: 1; transform: translate(-50%, 0); }
-.bank__all { width: 100%; height: 52px; margin-top: 22px; gap: 10px; }
+.bank__all { width: 100%; height: 48px; margin-top: 16px; gap: 10px; }
 .bank__all-icons, .bank__all-label { display: grid; }
 .bank__all-text, .bank__all-done { grid-area: 1 / 1; transition: opacity 0.25s ease-out; }
 .bank__all-done { opacity: 0; text-align: center; }
@@ -1229,6 +1229,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .bank__all.is-copied .bank__all-done { opacity: 1; }
 .pay__side { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; font-size: 16.5px; line-height: 1.55; }
 .pay__side a { color: inherit; text-underline-offset: 3px; }
+.pay__contact { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; }
 
 /* Entrada más corta en esta página: sin quedar semitransparente mientras se lee */
 .js-motion .mat :is(.section__title, .section__body, .section__note, .steps > *, .dl-grid > *, .price-grid > *,
