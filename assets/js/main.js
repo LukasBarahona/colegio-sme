@@ -412,11 +412,8 @@
      Pizarra: pizarra limpia si no hay avisos
      ======================================================= */
   document.querySelectorAll("[data-board]").forEach(function (board) {
-    var cards = board.querySelectorAll(".board-card");
     var empty = board.querySelector("[data-board-empty]");
-    var count = board.querySelector("[data-board-count]");
-    if (empty) empty.hidden = cards.length > 0;
-    if (count) count.textContent = cards.length === 1 ? "1 aviso" : cards.length > 1 ? cards.length + " avisos" : "";
+    if (empty) empty.hidden = board.querySelector(".board-card") !== null;
   });
 
   /* =======================================================

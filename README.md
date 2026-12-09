@@ -99,7 +99,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 ## Portada nueva (08-12-2026)
 
 - **Fotos:** `assets/img/hero-fachada.webp` (horizontal, computador) y `assets/img/hero-fachada-vertical.webp` (teléfono y tablet en vertical), editadas por Lukas. Las versiones sin comprimir quedan en `originales/`, que no se sube a GitHub.
-- **Textos:** «Educación integral, cercana y con propósito» y «Enseñanza Básica y Media · Formación científico-humanista · Integración de estudiantes con NEE».
+- **Textos:** «Educación integral, cercana y con propósito» y «Enseñanza Básica y Media · Formación científico-humanista · Programa de Integración Escolar (PIE)» (antes decía «Integración de estudiantes con NEE»; corregido el 09-12-2026 a pedido de la coordinadora PIE).
 - **Botón principal:** «Matrícula 2027», que lleva a `matricula-2027.html`.
 - **Alto (actualizado 08-12):** la portada ocupa la pantalla completa, con el texto centrado en alto y sin pasar del 40 % del ancho (la zona oscura de la foto). La foto queda anclada a la izquierda para no recortar esa zona.
 - **Teléfono y tablet vertical:** la portada llega hasta detrás de la barra de Chrome o Safari (`100lvh`), y su borde inferior se difumina a azul marino. Además, `theme-color` pinta la barra del navegador en azul marino donde el navegador lo permite (por ejemplo, Chrome en Android). [PENDIENTE] Confirmar en el iPhone de Lukas cómo se ve la barra de Safari.
@@ -218,4 +218,11 @@ Pedido de Lukas: quitar todo lo que no se usa y que la página no se sienta lent
 - **Instagram:** ícono en el pie, bajo los datos de contacto → instagram.com/colegiosmecl.
 - **Vista previa al compartir (Open Graph):** cada página lleva título, descripción, URL absoluta e imagen `assets/img/og-sme.jpg` (1200×630), más `link rel="canonical"` (salvo la 404). La dirección base es `SITIO_URL` en `construir.py`: cambiarla al dominio definitivo junto con `RUTA_PUBLICA`.
   - [PROVISORIA] `og-sme.jpg` se armó con la foto de la fachada y el isologo del sitio porque la imagen adjunta no llegó. Si hay una versión oficial, reemplazar el archivo con el mismo nombre y tamaño.
+
+## PIE y segunda depuración (09-12-2026)
+
+- **Inicio:** «Integración de estudiantes con NEE» cambia a «Programa de Integración Escolar (PIE)», a pedido de la coordinadora PIE. También la descripción para Google y la vista previa al compartir (ahora 131 caracteres, ya no se corta).
+  - [POR VALIDAR] La Misión (`_fuente/paginas/mision-y-vision.html`) dice «facilita la integración de estudiantes con necesidades educativas especiales». Es texto institucional y no se cambió: confirmar con el colegio si se actualiza.
+- **CSS:** se quitaron 138 declaraciones que nunca se aplicaban (valores antiguos de `styles.css` que `diseno.css` vuelve a definir para el mismo selector) y 3 variables sin uso. Se comprobó en el navegador que los estilos calculados y las posiciones de todos los elementos de las 8 páginas quedan idénticos en 1536×683 y en 390 px.
+- **JavaScript:** la pizarra ya no busca un contador de avisos que no existe.
 

@@ -1364,7 +1364,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 /* =========================================================
    Contacto: formulario a la izquierda, datos + mapa a la derecha
    ========================================================= */
-.contact-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.contact-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 48px; }
 .contact-layout { align-items: stretch; }
 .contact-layout .form-card { min-height: 0; gap: 14px; padding: 28px 32px; background: #fff; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; width: 100%; }
@@ -1483,7 +1483,6 @@ main > .comunidad-band + .comunidad-band { margin-top: -1px; }
 .lightbox__close, .lightbox__nav {
   position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
   border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer;
-  transition: background-color 0.2s ease-out;
 }
 .lightbox__close:hover, .lightbox__nav:hover { background: var(--gold); }
 .lightbox__close:focus-visible, .lightbox__nav:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
@@ -1614,7 +1613,7 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 .course-panel.is-open { grid-template-rows: 1fr; }
 .course-panel__inner {
   min-height: 0; overflow: hidden; visibility: hidden;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px;
+  display: grid; gap: 12px; padding: 0 18px;
   transition: visibility 0s linear 0.45s, padding 0.45s var(--ease), opacity 0.35s ease-out;
   opacity: 0;
 }
@@ -1640,7 +1639,7 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 @media (max-width: 767px) {
   .course-toggle { padding: 16px 8px; font-size: 18px; }
   .course-panel__inner, .course-panel.is-open .course-panel__inner { padding-left: 8px; padding-right: 8px; }
-  .course-panel__inner { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .course-panel__inner { gap: 10px; }
   .course-btn { padding: 0 10px; }
   .elective-row { padding: 12px 8px; }
   .elective-row__name { font-size: 16.5px; }
