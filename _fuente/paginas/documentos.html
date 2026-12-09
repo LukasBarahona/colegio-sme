@@ -1,85 +1,240 @@
 <!--
 titulo: Documentos
-descripcion: Documentos del Colegio Santa Margarita de Escocia: reglamentos, protocolos, formularios y archivos por año.
+descripcion: Documentos del Colegio Santa Margarita de Escocia: Matrícula 2027, reglamentos 2026, protocolos y planes y programas.
+menu: documentos
 migas: Inicio=index.html > Documentos
 h1: Documentos
-bajada: Reglamentos, protocolos, formularios y archivos por año.
+bajada: Matrícula <span class="num">2027</span>, reglamentos, protocolos y planes del colegio, en un solo lugar.
 -->
-    <!-- ===== Buscar y filtrar ===== -->
-    <section class="section section--inner">
+<!-- Fuente de los enlaces: colegiosme.cl/files/ (entregados por Lukas el 09-12-2026). -->
+<div class="docs" data-docs>
+
+    <!-- ===== Buscar y elegir categoría ===== -->
+    <section class="section section--inner docs-tools">
       <div class="container">
-        <h2 class="section__title">Buscar y filtrar</h2>
-        <div class="filters" data-filters="documentos">
-          <label class="select">
-            <span class="sr-only">Filtrar por año</span>
-            <select data-filter="anio">
-              <option value="">Filtrar por año</option>
-            </select>
-          </label>
-          <label class="select">
-            <span class="sr-only">Filtrar por categoría</span>
-            <select data-filter="categoria">
-              <option value="">Filtrar por categoría</option>
-            </select>
-          </label>
+        <label class="search-bar search-bar--wide docs-search">
+          <span class="sr-only">Buscar documento</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" placeholder="Buscar documento" autocomplete="off" data-docs-search>
+        </label>
+        <div class="chips" role="group" aria-label="Categorías">
+          <button class="chip is-active" type="button" aria-pressed="true" data-docs-chip="">Todos</button>
+          <button class="chip" type="button" aria-pressed="false" data-docs-chip="matricula">Matrícula <span class="num">2027</span></button>
+          <button class="chip" type="button" aria-pressed="false" data-docs-chip="reglamentos">Reglamentos <span class="num">2026</span></button>
+          <button class="chip" type="button" aria-pressed="false" data-docs-chip="protocolos">Protocolos</button>
+          <button class="chip" type="button" aria-pressed="false" data-docs-chip="planes">Planes y programas</button>
+        </div>
+        <p class="docs-empty" data-docs-empty hidden>No encontramos documentos con esa búsqueda.</p>
+        <p class="sr-only" aria-live="polite" data-docs-status></p>
+      </div>
+    </section>
+
+    <!-- ===== Matrícula 2027 ===== -->
+    <section class="section section--inner section--soft docs-cat" id="matricula" data-docs-cat="matricula">
+      <div class="container">
+        <div class="docs-cat__head">
+          <h2 class="section__title">Matrícula <span class="num">2027</span></h2>
+          <a class="link-more" href="matricula-2027.html"><span>Ver proceso de Matrícula <span class="num">2027</span></span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="docs-grid">
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Ficha de inscripción y contrato <span class="num">2027</span></h3>
+              <p class="doc-item__meta">Matrícula · <span class="num">2027</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2027/ficha_matricula/Ficha_Inscripcion_y_Contrato_2027.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Ficha de inscripción y contrato 2027 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Ficha de postulación a becas <span class="num">2027</span></h3>
+              <p class="doc-item__meta">Matrícula · <span class="num">2027</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2027/ficha_postulacion/Ficha_Postulacion_Becas_2027.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Ficha de postulación a becas 2027 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Reglamento de postulación a asignaturas electivas <span class="num">2027</span></h3>
+              <p class="doc-item__meta">Matrícula · <span class="num">2027</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2027/asignaturas_electivas/Reglamento_de_postulacion_electivos_2027.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Reglamento de postulación a asignaturas electivas 2027 (PDF, se abre en otra pestaña)</span></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Documentos vigentes ===== -->
-    <section class="section section--inner">
+    <!-- ===== Reglamentos 2026 ===== -->
+    <section class="section section--inner docs-cat" id="reglamentos" data-docs-cat="reglamentos">
       <div class="container">
-        <h2 class="section__title">Documentos vigentes</h2>
-        <div class="grid grid--2" data-filter-list="documentos">
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="doc-card" href="#" data-pendiente="Documento por confirmar" data-anio="" data-categoria="">
-            <span class="doc-card__file">PDF</span>
-            <span class="doc-card__info">
-              <span class="doc-card__title">[DOCUMENTO VIGENTE PENDIENTE]</span>
-              <span class="doc-card__meta">Categoría · [AÑO POR CONFIRMAR]</span>
-            </span>
-            <span class="doc-card__arrow" aria-hidden="true">↓</span>
-          </a>
+        <div class="docs-cat__head">
+          <h2 class="section__title">Reglamentos <span class="num">2026</span></h2>
         </div>
-        <p class="filter-empty" data-filter-empty="documentos" hidden>No hay documentos para los filtros elegidos.</p>
+        <div class="docs-grid">
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Proyecto Educativo Institucional (PEI) <span class="num">2026</span></h3>
+              <p class="doc-item__meta">Reglamentos · <span class="num">2026</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/PEI_2026.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Proyecto Educativo Institucional (PEI) 2026 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Reglamento interno <span class="num">2026</span></h3>
+              <p class="doc-item__meta">Reglamentos · <span class="num">2026</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento_interno_2026.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Reglamento interno 2026 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Manual de convivencia escolar <span class="num">2026</span></h3>
+              <p class="doc-item__meta">Reglamentos · <span class="num">2026</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/Manual_convivencia_2026.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Manual de convivencia escolar 2026 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Reglamento de evaluación Enseñanza Básica <span class="num">2026</span></h3>
+              <p class="doc-item__meta">Reglamentos · <span class="num">2026</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento-de-evaluacion-basica-2026.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Reglamento de evaluación Enseñanza Básica 2026 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Reglamento de evaluación Enseñanza Media <span class="num">2026</span></h3>
+              <p class="doc-item__meta">Reglamentos · <span class="num">2026</span></p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento-de-evaluacion-media-2026.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Reglamento de evaluación Enseñanza Media 2026 (PDF, se abre en otra pestaña)</span></a>
+          </article>
+        </div>
       </div>
     </section>
+
+    <!-- ===== Protocolos ===== -->
+    <section class="section section--inner section--soft docs-cat" id="protocolos" data-docs-cat="protocolos">
+      <div class="container">
+        <div class="docs-cat__head">
+          <h2 class="section__title">Protocolos</h2>
+        </div>
+        <div class="docs-grid">
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Abuso sexual y violencia escolar</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-abuso-sexual-violencia-escolar.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Abuso sexual y violencia escolar (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Accidente escolar</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-accidente-escolar.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Accidente escolar (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Acoso cibernético</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-acoso-cibernetico.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Acoso cibernético (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">En caso de enfermedad</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-caso-enfermedad.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> En caso de enfermedad (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Gestión de la buena convivencia</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-gestion-buena-convivencia.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Gestión de la buena convivencia (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Retención y apoyo a estudiantes padres, madres y embarazadas</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-retencion-apoyo-estudiantes-padres-madres-embarazadas.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Retención y apoyo a estudiantes padres, madres y embarazadas (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Robo y/o amenaza</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-robo-amenaza.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Robo y/o amenaza (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Sismo</h3>
+              <p class="doc-item__meta">Protocolos</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/protocolo-sismo.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Sismo (PDF, se abre en otra pestaña)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Planes y programas ===== -->
+    <section class="section section--inner docs-cat" id="planes" data-docs-cat="planes">
+      <div class="container">
+        <div class="docs-cat__head">
+          <h2 class="section__title">Planes y programas</h2>
+        </div>
+        <div class="docs-grid">
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Plan integral de seguridad escolar</h3>
+              <p class="doc-item__meta">Planes y programas</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/plan-integral-seguridad-escolar.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Plan integral de seguridad escolar (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">PDF</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Plan de formación ciudadana</h3>
+              <p class="doc-item__meta">Planes y programas</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/plan-formacion-ciudadana.pdf" target="_blank" rel="noopener">Descargar<span class="sr-only"> Plan de formación ciudadana (PDF, se abre en otra pestaña)</span></a>
+          </article>
+          <article class="doc-item" data-docs-item>
+            <span class="doc-item__type">DOCX</span>
+            <div class="doc-item__info">
+              <h3 class="doc-item__title">Programa de educación en afectividad, sexualidad y género</h3>
+              <p class="doc-item__meta">Planes y programas</p>
+            </div>
+            <a class="btn btn--ghost doc-item__btn" href="https://www.colegiosme.cl/files/protocolos/Programa-de-Educacion-sobre-Afectividad-Sexualidad-y-Genero.docx" target="_blank" rel="noopener">Descargar<span class="sr-only"> Programa de educación en afectividad, sexualidad y género (DOCX, se abre en otra pestaña)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Horarios y útiles: están en Básica y Media (no se duplican) ===== -->
+    <section class="section section--inner docs-more">
+      <div class="container">
+        <a class="docs-link" href="basica-y-media.html">
+          <span class="docs-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span class="docs-link__text">Horarios y útiles escolares están en Básica y Media</span>
+          <span class="docs-link__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+</div>

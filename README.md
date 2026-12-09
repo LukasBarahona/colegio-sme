@@ -41,7 +41,7 @@ python construir.py
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Menú, encabezado, Accesos o pie de página (todas las páginas) | `_fuente/base.html` |
+| Menú, encabezado, Documentos ▾ o pie de página (todas las páginas) | `_fuente/base.html` |
 | El contenido de una página | `_fuente/paginas/<página>.html` |
 | Título, descripción para Google, ruta de navegación o encabezado azul | El bloque `<!-- ... -->` al inicio de cada archivo de `_fuente/paginas/` |
 | Colores, tipografías y medidas (base tomada de Figma) | `assets/css/styles.css` |
@@ -65,15 +65,15 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 | P08 Detalle de noticia | noticia.html | — |
 | P09 Calendario escolar | calendario-escolar.html | — |
 | P10 Información útil | informacion-util.html | — |
-| P11 Documentos | documentos.html | Filtros por año y categoría |
-| P12 Contacto | contacto.html | Formulario con estados de error y éxito |
+| P11 Documentos | documentos.html | Buscador por texto + categorías (Matrícula 2027, Reglamentos 2026, Protocolos, Planes y programas) |
+| P12 Contacto | contacto.html | Formulario Web3Forms (envío sin salir de la página), datos y mapa |
 | P13 Resultados de búsqueda | busqueda.html | Buscador sobre todas las páginas |
 | P14 Página no encontrada | 404.html | Se muestra sola en Firebase, Netlify o Cloudflare Pages |
 | P15 Sin resultados | busqueda.html | Aparece cuando la búsqueda no encuentra nada |
 | P16 Misión y visión | mision-y-vision.html | — |
 | P17 Matrícula 2027 | matricula-2027.html | Rediseñada el 08-12-2026 (ver abajo). `matricula-2026.html` redirige aquí |
 | P18 Estudiantes · Reglamentos y Becas | estudiantes.html | — |
-| Estados del encabezado | todas | Menú Conócenos, panel Accesos, búsqueda abierta y menú del teléfono |
+| Estados del encabezado | todas | Desplegable Documentos, búsqueda abierta y menú del teléfono |
 
 ## Contenido pendiente (viene así desde Figma)
 
@@ -147,9 +147,9 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Pizarra: sin el rótulo «Información del mes», solo la estrella (sin destellos), marco azul fino con filo dorado y sin bandeja de tizas.
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
 - Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
-- Documentos destacados del Inicio: «Ficha de inscripción y contrato 2027» y «Ficha de postulación a becas 2027», en `assets/docs/`. Para cambiarlos, reemplazar el PDF con el mismo nombre o editar los enlaces en `_fuente/paginas/index.html`.
+- Documentos destacados del Inicio (09-12-2026): los 3 PDF de Matrícula 2027 en colegiosme.cl + «Ver todos los documentos →». Se editan en `_fuente/paginas/index.html`. Los PDF de `assets/docs/` ya no se enlazan.
 - Encabezado (08-12-2026): al bajar queda azul marino semitransparente con desenfoque de 12 px y sombra suave. Menú: Conócenos, Básica y Media y Comunidad (se quitaron «Nuestro proyecto» y «Admisión»; sus páginas se borraron y las direcciones antiguas redirigen). Sin lupa. Botón dorado «Matrícula 2027» → `matricula-2027.html`, con anillo claro cuando es la página actual. En el teléfono: ícono de teléfono (`tel:+56225382564`) y panel lateral que entra desde la derecha.
-- Accesos: colegiosme.cl no publica plataformas, calendario ni enlaces para Estudiantes o Docentes, así que se quitaron. Quedan tres PDF que sí están en colegiosme.cl: Proyecto Educativo 2026, Reglamento interno 2026 y Manual de convivencia 2026.
+- Documentos ▾ (antes «Accesos», 09-12-2026): Proyecto Educativo (PEI) 2026, Reglamento interno 2026 y Manual de convivencia 2026 (PDF en otra pestaña), Protocolos (documentos.html#protocolos) y «Ver todos los documentos →».
 - Matrícula 2027 (08-12-2026): página `matricula-2027.html` con datos de colegiosme.cl y de la Ficha de Inscripción y Contrato 2027 (verificados el 08-12-2026). `matricula-2026.html` y `admision.html` redirigen a ella. Contiene: botones en el encabezado (ficha en PDF y «Ver mi fecha»), barra de secciones fija bajo el encabezado, pasos, 3 descargas en PDF, calendario por curso, valores 2027 en dos tarjetas, «Qué llevar» y datos para transferencia con botones de copiar (el RUT se copia sin puntos: `65154806-3`).
   - [POR VALIDAR] Si los estudiantes nuevos deben llevar certificado de nacimiento, informe de notas e informe de personalidad (la ficha los lista como entregados, pero no dice que sean obligatorios).
   - [POR VALIDAR] Que el comprobante de transferencia deba indicar nombre y curso del estudiante (marcado en un comentario del HTML).
@@ -163,12 +163,20 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 ## Decisiones de la programación
 
 - **Formulario de contacto:** no hay servidor. Al enviar, revisa los campos y abre el programa de correo de la persona con el mensaje listo para info@colegiosme.cl. [PROPUESTA] Más adelante se puede conectar a un servicio de formularios o a Firebase.
-- **Filtros de Noticias y Documentos:** las opciones salen de los datos de cada tarjeta (`data-anio` y `data-categoria`). Hoy están vacíos, así que solo aparece «Filtrar por…». Al cargar noticias reales, completa esos datos y los filtros se llenan solos.
+- **Filtros de Noticias:** las opciones salen de los datos de cada tarjeta (`data-anio` y `data-categoria`). Hoy están vacíos, así que solo aparece «Filtrar por…». Al cargar noticias reales, completa esos datos y los filtros se llenan solos.
 - **Buscador:** busca en el texto de todas las páginas, sin servidor. La lupa del encabezado se quitó (08-12-2026); la página `busqueda.html` sigue funcionando, pero solo se llega desde la página 404.
 - **Galería:** las cuatro fotos giran en cascada cada 5 segundos, así nunca se repite una. Se detiene al pasar el mouse y no gira si la persona pidió reducir el movimiento.
 - **Barra de admisión:** se muestra en Inicio y en Admisión, como en Figma. En las demás páginas aparece cerrada.
 - **Rutas de navegación:** Figma dice «Inicio › Sección › …». Se usaron rutas reales, por ejemplo «Inicio › Admisión › Matrícula 2026».
-- **Menú completo:** se muestra desde 1101 px de ancho (Conócenos, Básica y Media, Comunidad, Accesos y el botón «Matrícula 2027»). Bajo eso: botón «Matrícula 2027», ícono de teléfono y menú de hamburguesa con panel lateral.
+- **Menú completo:** se muestra desde 1101 px de ancho (Conócenos, Básica y Media, Comunidad, Documentos ▾, Contacto, botón «Matrícula 2027» e ícono de teléfono; entre 1101 y 1320 px se achican las separaciones, no la letra). Bajo eso: botón «Matrícula 2027», ícono de teléfono y menú de hamburguesa con panel lateral.
 - [INFERENCIA] Figma no define los efectos al pasar el mouse, la portada en tablet ni los colores de error y éxito del formulario. Se eligieron valores sobrios, coherentes con el diseño.
 - [INFERENCIA] En Misión y visión, el bloque se alineó a 80 px del borde, como las demás secciones. En Figma estaba a 30 px.
 - El campo «Mensaje» es un recuadro de varias líneas. En Figma es de una línea.
+
+## Encabezado, Documentos y Contacto (09-12-2026)
+
+- Menú (computador y teléfono, mismo orden): Conócenos · Básica y Media · Comunidad · Documentos ▾ · Contacto · Matrícula 2027 · teléfono. «Información Útil» salió del menú del teléfono (sigue en el pie de página).
+- Documentos: sin placeholders ni filtro por año. Protocolos y Planes y programas no llevan año porque no venía en los datos. Horarios y útiles no se duplican: tarjeta-enlace a Básica y Media.
+- Contacto: formulario con Web3Forms. **La clave está en `construir.py`, constante `WEB3FORMS_ACCESS_KEY`**: reemplazar el texto por la clave real y correr `python construir.py`. Mientras no se cambie, el formulario muestra «No pudimos enviarlo. Escríbenos a info@colegiosme.cl» sin intentar el envío. Sin horario de atención (no está publicado).
+- Inicio: «Contacto y ubicación» queda resumido (dirección, teléfono, correo y botón «Ir a Contacto →»).
+- Matrícula: «Qué llevar» justificado; en el calendario los números de los días quedan en una misma columna.

@@ -10,7 +10,7 @@ Uso (desde esta carpeta):
 
       titulo: Conócenos
       descripcion: Texto para Google (1 o 2 frases).
-      menu: conocenos            (conocenos | basica | comunidad | matricula)
+      menu: conocenos            (conocenos | basica | comunidad | documentos | contacto | matricula)
       aviso: si                  (muestra la barra de Admisión 2027)
       migas: Inicio=index.html > Conócenos
       h1: Conócenos
@@ -36,13 +36,18 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(RAIZ, "_fuente")
 PAGINAS = os.path.join(FUENTE, "paginas")
 NOMBRE = "Colegio Santa Margarita de Escocia"
-MENUS = ["conocenos", "basica", "comunidad", "matricula"]
+MENUS = ["conocenos", "basica", "comunidad", "documentos", "contacto", "matricula"]
 
 # Carpeta donde queda publicado el sitio. La usa la página 404 para encontrar
 # sus estilos e imágenes desde cualquier dirección.
 #   GitHub Pages (usuario.github.io/colegio-sme/) -> "/colegio-sme/"
 #   Dominio propio (www.colegiosme.cl/)          -> "/"
 RUTA_PUBLICA = "/colegio-sme/"
+
+# Formulario de Contacto (Web3Forms). Reemplazar por la clave de acceso que
+# entrega web3forms.com al registrar el correo del colegio; luego correr construir.py.
+# Mientras diga WEB3FORMS_ACCESS_KEY, el formulario no envía y muestra el aviso de error.
+WEB3FORMS_ACCESS_KEY = "WEB3FORMS_ACCESS_KEY"
 
 AVISO = """    <div class="announcement" id="announcement">
       <span class="announcement__spacer" aria-hidden="true"></span>
@@ -249,7 +254,7 @@ def construir():
                                                 migas(datos.get("migas", "")), datos.get("foto", ""),
                                                 datos.get("acciones", "")),
             "{{clase_body}}": "is-home" if es_inicio else "is-inner",
-            "{{contenido}}": contenido.rstrip("\n"),
+            "{{contenido}}": contenido.rstrip("\n").replace("{{web3forms_key}}", WEB3FORMS_ACCESS_KEY),
             "{{scripts}}": '  <script src="assets/js/indice-busqueda.js" defer></script>\n'
             if datos.get("indice") == "si" else "",
         }

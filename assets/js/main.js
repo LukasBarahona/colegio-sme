@@ -86,10 +86,10 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   /* =======================================================
-     Paneles: Accesos y menú del teléfono (panel lateral)
+     Paneles: Documentos y menú del teléfono (panel lateral)
      ======================================================= */
   var panels = [
-    { id: "accesos", btn: "accesos-btn", panel: "accesos-panel", focus: "a" },
+    { id: "documentos", btn: "documentos-btn", panel: "documentos-panel", focus: "a" },
     { id: "menu", btn: "menu-btn", panel: "mobile-menu", focus: "a", slide: true }
   ].map(function (p) {
     return { id: p.id, btn: document.getElementById(p.btn), panel: document.getElementById(p.panel), focus: p.focus, slide: p.slide };
@@ -149,6 +149,17 @@
     });
   });
 
+
+  // Teléfono: «Documentos» se abre y cierra dentro del panel lateral
+  var mDocsBtn = document.getElementById("m-documentos-btn");
+  var mDocs = document.getElementById("m-documentos");
+  if (mDocsBtn && mDocs) {
+    mDocsBtn.addEventListener("click", function () {
+      var open = mDocsBtn.getAttribute("aria-expanded") !== "true";
+      mDocsBtn.setAttribute("aria-expanded", String(open));
+      mDocs.classList.toggle("is-open", open);
+    });
+  }
 
   // Clic fuera o tecla Escape → cerrar
   document.addEventListener("click", function () { closeAll(null); });
@@ -334,6 +345,55 @@
   });
 
   /* =======================================================
+     Documentos: buscador por texto + categorías
+     ======================================================= */
+  var docsBox = document.querySelector("[data-docs]");
+  if (docsBox) {
+    var docsInput = docsBox.querySelector("[data-docs-search]");
+    var docsEmpty = docsBox.querySelector("[data-docs-empty]");
+    var docsStatus = docsBox.querySelector("[data-docs-status]");
+    var docsChips = Array.prototype.slice.call(docsBox.querySelectorAll("[data-docs-chip]"));
+    var docsCats = Array.prototype.slice.call(docsBox.querySelectorAll("[data-docs-cat]"));
+    var docsCat = "";
+    var sinTildes = function (t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+    var docsItems = Array.prototype.slice.call(docsBox.querySelectorAll("[data-docs-item]")).map(function (el) {
+      return { el: el, cat: el.closest("[data-docs-cat]"), text: sinTildes(el.querySelector(".doc-item__info").textContent) };
+    });
+
+    var docsApply = function () {
+      var words = sinTildes(docsInput.value.trim()).split(/\s+/).filter(Boolean);
+      var total = 0;
+      docsCats.forEach(function (cat) {
+        var inCat = !docsCat || cat.getAttribute("data-docs-cat") === docsCat;
+        var shown = 0;
+        docsItems.forEach(function (it) {
+          if (it.cat !== cat) return;
+          var ok = inCat && words.every(function (w) { return it.text.indexOf(w) > -1; });
+          it.el.hidden = !ok;
+          if (ok) shown++;
+        });
+        cat.hidden = shown === 0;
+        total += shown;
+      });
+      docsEmpty.hidden = total > 0;
+      docsStatus.textContent = total === 1 ? "1 documento" : total + " documentos";
+    };
+
+    docsInput.addEventListener("input", docsApply);
+    docsChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        docsCat = chip.getAttribute("data-docs-chip");
+        docsChips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle("is-active", on);
+          c.setAttribute("aria-pressed", String(on));
+        });
+        docsApply();
+      });
+    });
+  }
+
+  /* =======================================================
      Galería: las cuatro fotos giran en cascada y avanzan juntas
      (así nunca se repite una foto en pantalla)
      ======================================================= */
@@ -381,14 +441,17 @@
   });
 
   /* =======================================================
-     Formulario de contacto
-     Sin servidor todavía: valida los campos y abre el correo
-     del usuario con el mensaje listo para enviar.
+     Formulario de contacto (Web3Forms)
+     Valida los campos y envía sin salir de la página.
+     La clave de acceso se define en construir.py.
      ======================================================= */
   var form = document.getElementById("contact-form");
   if (form) {
     var status = document.getElementById("contact-status");
+    var submitBtn = form.querySelector("[type=submit]");
+    var submitText = submitBtn.textContent;
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var FALLO = 'No pudimos enviarlo. Escríbenos a <a href="mailto:info@colegiosme.cl">info@colegiosme.cl</a>';
 
     function check(input) {
       var value = input.value.trim();
@@ -405,6 +468,12 @@
       return ok;
     }
 
+    function avisar(html, error) {
+      status.hidden = false;
+      status.className = "form-card__status" + (error ? " is-error" : " is-ok");
+      status.innerHTML = html;
+    }
+
     var inputs = Array.prototype.slice.call(form.querySelectorAll("[required]"));
     inputs.forEach(function (input) {
       input.addEventListener("blur", function () { if (input.value.trim()) check(input); });
@@ -417,20 +486,41 @@
       ev.preventDefault();
       var firstBad = null;
       inputs.forEach(function (input) { if (!check(input) && !firstBad) firstBad = input; });
-      status.hidden = false;
       if (firstBad) {
-        status.className = "form-card__status is-error";
-        status.textContent = "Revisa los campos marcados en rojo.";
+        avisar("Revisa los campos marcados en rojo.", true);
         firstBad.focus();
         return;
       }
-      var data = new FormData(form);
-      var subject = "Contacto web · " + data.get("motivo") + " · " + data.get("nombre");
-      var body = data.get("mensaje") + "\n\n—\n" + data.get("nombre") + "\n" + data.get("correo");
-      var to = form.getAttribute("data-destino");
-      window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      status.className = "form-card__status";
-      status.textContent = "Listo. Se abrió tu programa de correo con el mensaje para " + to + ". Solo falta presionar Enviar.";
+      var datos = {};
+      new FormData(form).forEach(function (v, k) { datos[k] = v; });
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando…";
+      form.setAttribute("aria-busy", "true");
+      status.hidden = true;
+
+      var listo = function (ok) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitText;
+        form.removeAttribute("aria-busy");
+        if (ok) {
+          form.reset();
+          form.querySelectorAll(".field").forEach(function (f) { f.classList.remove("is-valid", "is-invalid"); });
+          avisar("¡Gracias! Recibimos tu mensaje.", false);
+        } else {
+          avisar(FALLO, true);
+        }
+      };
+
+      // Sin clave configurada no se intenta el envío
+      if (!datos.access_key || datos.access_key === "WEB3FORMS_ACCESS_KEY") { listo(false); return; }
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(datos)
+      })
+        .then(function (res) { return res.json().then(function (j) { return res.ok && j && j.success; }); })
+        .then(listo, function () { listo(false); });
     });
   }
 
@@ -599,7 +689,8 @@
     ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
     ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single, " +
-    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side";
+    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side, " +
+    ".chips, .docs-grid > *, .docs-link, .contact-summary";
 
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);

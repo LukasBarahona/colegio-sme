@@ -6,13 +6,13 @@
   <!-- Barras del navegador del teléfono en el azul marino del colegio -->
   <meta name="theme-color" content="#070b1d">
   <title>Contacto · Colegio Santa Margarita de Escocia</title>
-  <meta name="description" content="Contacto del Colegio Santa Margarita de Escocia, Ñuñoa: formulario para consultas generales y de admisión.">
+  <meta name="description" content="Contacto del Colegio Santa Margarita de Escocia, Ñuñoa: formulario, dirección, teléfono, correo y mapa.">
   <link rel="icon" type="image/png" href="assets/img/logo-sme.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=d530a714">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=bc756894">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=cd37724b">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -43,21 +43,24 @@
         <a class="nav__item" href="mision-y-vision.html">CONÓCENOS</a>
         <a class="nav__item" href="basica-y-media.html">BÁSICA Y MEDIA</a>
         <a class="nav__item" href="comunidad.html">COMUNIDAD</a>
+        <div class="nav__dropdown access">
+          <button class="nav__item nav__trigger" type="button" id="documentos-btn" aria-expanded="false" aria-controls="documentos-panel">
+            DOCUMENTOS
+            <img src="assets/img/chevron-blanco.svg" width="16" height="16" alt="">
+          </button>
+          <div class="access__panel docs-menu" id="documentos-panel" hidden>
+            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/PEI_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Proyecto Educativo (PEI) <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento_interno_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Reglamento interno <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/Manual_convivencia_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Manual de convivencia <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+            <a class="access__item" href="documentos.html#protocolos"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Protocolos</span></a>
+            <span class="docs-menu__sep" aria-hidden="true"></span>
+            <a class="access__item docs-menu__all" href="documentos.html">Ver todos los documentos <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a class="nav__item is-current" href="contacto.html">CONTACTO</a>
       </nav>
 
       <div class="header-actions">
-        <div class="access">
-          <button class="access__btn" type="button" id="accesos-btn" aria-expanded="false" aria-controls="accesos-panel">
-            <img src="assets/img/icono-accesos.svg" width="20" height="20" alt="">
-            ACCESOS
-            <img class="access__chevron" src="assets/img/chevron-blanco.svg" width="16" height="16" alt="">
-          </button>
-          <div class="access__panel" id="accesos-panel" hidden>
-            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/PEI_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Proyecto Educativo <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
-            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento_interno_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Reglamento interno <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
-            <a class="access__item" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/Manual_convivencia_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Manual de convivencia <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
-          </div>
-        </div>
         <a class="cta-matricula" href="matricula-2027.html"><span>Matrícula <span class="num">2027</span></span></a>
         <a class="header-tel" href="tel:+56225382564" aria-label="Llamar al colegio: +56 22 538 2564"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
         <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
@@ -74,12 +77,17 @@
       <a class="mobile-menu__item" href="mision-y-vision.html">Conócenos <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="basica-y-media.html">Básica y Media <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__item" href="comunidad.html">Comunidad <span aria-hidden="true">›</span></a>
-      <a class="mobile-menu__item" href="informacion-util.html">Información Útil <span aria-hidden="true">›</span></a>
-      <a class="mobile-menu__item" href="contacto.html">Contacto <span aria-hidden="true">›</span></a>
-      <p class="mobile-menu__head">Accesos</p>
-      <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/PEI_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Proyecto Educativo <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
-      <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento_interno_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Reglamento interno <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
-      <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/Manual_convivencia_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Manual de convivencia <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+      <button class="mobile-menu__item mobile-menu__toggle" type="button" id="m-documentos-btn" aria-expanded="false" aria-controls="m-documentos">Documentos <span class="mobile-menu__chev" aria-hidden="true">›</span></button>
+      <div class="mobile-menu__sub" id="m-documentos">
+        <div class="mobile-menu__sub-inner">
+          <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/PEI_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Proyecto Educativo (PEI) <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+          <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/reglamento_interno_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Reglamento interno <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+          <a class="mobile-menu__link" href="https://www.colegiosme.cl/files/archivos2026/reglamentos/Manual_convivencia_2026.pdf" target="_blank" rel="noopener"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Manual de convivencia <span class="num">2026</span></span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+          <a class="mobile-menu__link" href="documentos.html#protocolos"><img src="assets/img/acceso-documentos.svg" width="24" height="24" alt=""><span>Protocolos</span></a>
+          <a class="mobile-menu__link mobile-menu__all" href="documentos.html">Ver todos los documentos <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="mobile-menu__item is-current" href="contacto.html">Contacto <span aria-hidden="true">›</span></a>
       <a class="mobile-menu__tel" href="tel:+56225382564"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> +56 22 538 2564</a>
     </nav>
   </div>
@@ -95,38 +103,48 @@
           </ol>
         </nav>
         <h1 class="page-header__title">Contacto</h1>
-        <p class="page-header__lead">Canal institucional para consultas generales y admisión.</p>
+        <p class="page-header__lead">Escríbenos o visítanos. Te responderemos a la brevedad.</p>
       </div>
     </section>
-<!-- ===== Formulario de contacto ===== -->
-    <section class="section section--inner">
+<section class="section section--inner contact-page">
       <div class="container">
-        <h2 class="section__title">Formulario de contacto</h2>
-        <p class="section__note">Los campos incluyen estados de error y éxito en el sistema.</p>
-        <div class="contact-grid">
-          <form class="form-card" id="contact-form" novalidate data-destino="info@colegiosme.cl">
-            <h3 class="form-card__title">Contacto</h3>
+        <div class="contact-grid contact-layout">
+
+          <!-- Formulario: se envía con Web3Forms sin salir de la página.
+               La clave está en construir.py (WEB3FORMS_ACCESS_KEY). -->
+          <form class="form-card" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <h2 class="form-card__title">Escríbenos</h2>
+            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="Nuevo mensaje desde el sitio web – Colegio SME">
+            <input type="hidden" name="from_name" value="Sitio web Colegio SME">
+            <!-- Trampa para robots: las personas no la ven ni la marcan -->
+            <input class="form-card__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="field">
               <label class="field__label" for="c-nombre">Nombre</label>
-              <input class="field__input" id="c-nombre" name="nombre" type="text" placeholder="Escribe tu nombre" autocomplete="name" required>
+              <input class="field__input" id="c-nombre" name="nombre" type="text" autocomplete="name" required>
               <p class="field__error" id="c-nombre-error" hidden>Escribe tu nombre.</p>
             </div>
 
             <div class="field">
-              <label class="field__label" for="c-correo">Correo electrónico</label>
-              <input class="field__input" id="c-correo" name="correo" type="email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
-              <p class="field__error" id="c-correo-error" hidden>Escribe un correo válido, por ejemplo nombre@ejemplo.cl.</p>
+              <label class="field__label" for="c-email">Correo electrónico</label>
+              <input class="field__input" id="c-email" name="email" type="email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
+              <p class="field__error" id="c-email-error" hidden>Escribe un correo válido, por ejemplo nombre@ejemplo.cl.</p>
             </div>
 
             <div class="field">
-              <label class="field__label" for="c-motivo">Motivo de contacto</label>
+              <label class="field__label" for="c-telefono">Teléfono <span class="field__optional">(opcional)</span></label>
+              <input class="field__input" id="c-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="c-motivo">Motivo</label>
               <span class="select select--field">
                 <select class="field__input" id="c-motivo" name="motivo" required>
                   <option value="">Selecciona una opción</option>
                   <option>Consulta general</option>
-                  <option>Admisión</option>
-                  <option>Matrícula</option>
+                  <option>Matrícula 2027</option>
+                  <option>Becas</option>
                   <option>Otro</option>
                 </select>
               </span>
@@ -135,18 +153,35 @@
 
             <div class="field">
               <label class="field__label" for="c-mensaje">Mensaje</label>
-              <textarea class="field__input field__input--area" id="c-mensaje" name="mensaje" rows="3" placeholder="Escribe tu consulta" required></textarea>
-              <p class="field__error" id="c-mensaje-error" hidden>Escribe tu consulta.</p>
+              <textarea class="field__input field__input--area" id="c-mensaje" name="mensaje" rows="5" required></textarea>
+              <p class="field__error" id="c-mensaje-error" hidden>Escribe tu mensaje.</p>
             </div>
 
-            <button class="btn" type="submit">Enviar mensaje</button>
-            <p class="form-card__status" id="contact-status" role="status" hidden></p>
+            <button class="btn btn--gold form-card__submit" type="submit">Enviar mensaje</button>
+            <p class="form-card__status" id="contact-status" role="status" aria-live="polite" hidden></p>
           </form>
 
-          <div class="panel panel--map panel--contact">
-            <h3 class="panel__title">Ubicación y atención</h3>
-            <p class="panel__text">[DIRECCIÓN, HORARIO, TELÉFONO Y CORREO POR VALIDAR]</p>
+          <!-- Datos y mapa -->
+          <div class="contact-side">
+            <ul class="contact-rows">
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Dirección</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Alcalde+Eduardo+Castillo+Velasco+1082,+%C3%91u%C3%B1oa" target="_blank" rel="noopener">Alcalde Eduardo Castillo Velasco <span class="num">1082</span>, Ñuñoa<span class="sr-only"> (abre Google Maps en otra pestaña)</span></a></span>
+              </li>
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Teléfono</span><a class="num" href="tel:+56225382564">+56 22 538 2564</a></span>
+              </li>
+              <li class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                <span class="contact-row__text"><span class="contact-row__label">Correo</span><a href="mailto:info@colegiosme.cl">info@colegiosme.cl</a></span>
+              </li>
+            </ul>
+            <div class="contact-map">
+              <iframe src="https://www.google.com/maps?q=Alcalde+Eduardo+Castillo+Velasco+1082,+%C3%91u%C3%B1oa&amp;output=embed" title="Mapa: Colegio Santa Margarita de Escocia, Alcalde Eduardo Castillo Velasco 1082, Ñuñoa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -201,6 +236,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=787c12d6" defer></script>
+  <script src="assets/js/main.js?v=44b8ed21" defer></script>
 </body>
 </html>
