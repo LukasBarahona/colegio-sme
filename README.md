@@ -175,7 +175,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 ## Encabezado, Documentos y Contacto (09-12-2026)
 
-- Menú (computador y teléfono, mismo orden): Conócenos · Básica y Media · Comunidad · Documentos ▾ · Contacto · Matrícula 2027 · teléfono. «Información Útil» salió del menú del teléfono (sigue en el pie de página).
+- Menú (computador y teléfono, mismo orden): Conócenos · Básica y Media · Comunidad · Documentos ▾ · Contacto · Matrícula 2027 · teléfono. «Información Útil» salió del menú del teléfono y, desde la tercera ronda, también del pie de página.
 - Documentos: sin placeholders ni filtro por año. Protocolos y Planes y programas no llevan año porque no venía en los datos. Horarios y útiles no se duplican: tarjeta-enlace a Básica y Media.
 - Contacto: formulario con Web3Forms. **La clave está en `construir.py`, constante `WEB3FORMS_ACCESS_KEY`**: reemplazar el texto por la clave real y correr `python construir.py`. Mientras no se cambie, el formulario muestra «No pudimos enviarlo. Escríbenos a info@colegiosme.cl» sin intentar el envío. Sin horario de atención (no está publicado).
 - Inicio: «Contacto y ubicación» queda resumido (dirección, teléfono, correo y botón «Ir a Contacto →»).
@@ -196,3 +196,9 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Comunidad: el azul continúa detrás de las esquinas redondeadas de la portada y del pie (sin huecos blancos).
 - Conócenos: Misión y Visión justificadas también en teléfono.
 - Básica y Media: lista plegable por curso (uno abierto a la vez), sin números ni círculo decorativo. Asignaturas electivas 2027 con la misma estética y botón «Ver PDF»; se agregó el «Reglamento de postulación a electivos 2027» (PDF real de colegiosme.cl). **[POR VALIDAR]** las nóminas siguen en `archivos2026/electivos`.
+
+## Ajustes 09-12-2026 (tercera ronda)
+
+- Inicio, Accesos rápidos: «Conócenos» reemplaza a «Calendario escolar».
+- Pie de página: Institución (Conócenos, Básica y Media, Documentos) · Comunidad (Noticias de educación, Vida escolar) · Ayuda (Matrícula 2027, Contacto). Sin Calendario ni Información Útil. Las páginas `calendario-escolar.html`, `informacion-util.html`, `noticias.html` y `estudiantes.html` siguen existiendo pero ya no tienen enlaces desde el menú ni el pie.
+- Contacto: el cuadro «Mensaje» ya no se puede estirar; «Motivo» es una lista desplegable propia (clases `pick__…` en `diseno.css` y `main.js`) con teclado (flechas, Enter, Escape). El `<select>` original sigue oculto y es el que se envía.

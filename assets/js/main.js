@@ -488,7 +488,7 @@
       inputs.forEach(function (input) { if (!check(input) && !firstBad) firstBad = input; });
       if (firstBad) {
         avisar("Revisa los campos marcados en rojo.", true);
-        firstBad.focus();
+        (firstBad._proxy || firstBad).focus();
         return;
       }
       var datos = {};
@@ -863,6 +863,122 @@
         setOpen(btn, open);
       });
     });
+  });
+
+  /* =========================================================
+     Listas desplegables del formulario (Motivo): misma estética del sitio.
+     El <select> original sigue en la página (oculto) y es el que se envía.
+     ========================================================= */
+  Array.prototype.slice.call(document.querySelectorAll(".select--field select")).forEach(function (sel, n) {
+    var wrap = sel.parentNode;
+    var opts = Array.prototype.slice.call(sel.options);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "field__input pick__btn";
+    btn.id = sel.id + "-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    var list = document.createElement("ul");
+    list.className = "pick__list";
+    list.id = sel.id + "-lista";
+    list.setAttribute("role", "listbox");
+    list.tabIndex = -1;
+    btn.setAttribute("aria-controls", list.id);
+    var items = [];
+    opts.forEach(function (o, i) {
+      if (!o.value) return;
+      var li = document.createElement("li");
+      li.className = "pick__opt";
+      li.id = sel.id + "-op-" + i;
+      li.setAttribute("role", "option");
+      li.setAttribute("data-value", o.value);
+      li.innerHTML = '<span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      li.firstChild.textContent = o.textContent;
+      list.appendChild(li);
+      items.push(li);
+    });
+    var placeholder = opts[0] && !opts[0].value ? opts[0].textContent : "";
+    sel.classList.add("pick__native");
+    sel.tabIndex = -1;
+    sel.setAttribute("aria-hidden", "true");
+    sel._proxy = btn;
+    wrap.classList.add("pick");
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+    var label = document.querySelector('label[for="' + sel.id + '"]');
+    if (label) {
+      if (!label.id) label.id = sel.id + "-label";
+      label.htmlFor = btn.id;
+      list.setAttribute("aria-labelledby", label.id);
+    }
+    var active = -1;
+
+    function pintar() {
+      var val = sel.value;
+      btn.innerHTML = '<span class="pick__value"></span><svg class="pick__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      btn.firstChild.textContent = val ? sel.options[sel.selectedIndex].textContent : placeholder;
+      btn.firstChild.id = sel.id + "-valor";
+      if (label) btn.setAttribute("aria-labelledby", label.id + " " + btn.firstChild.id);
+      btn.classList.toggle("is-empty", !val);
+      items.forEach(function (li) { li.setAttribute("aria-selected", li.getAttribute("data-value") === val ? "true" : "false"); });
+      btn.setAttribute("aria-invalid", sel.getAttribute("aria-invalid") || "false");
+    }
+    function marcar(i) {
+      active = i;
+      items.forEach(function (li, k) { li.classList.toggle("is-active", k === i); });
+      if (i >= 0) list.setAttribute("aria-activedescendant", items[i].id);
+    }
+    function abrir() {
+      wrap.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      var cur = -1;
+      items.forEach(function (li, k) { if (li.getAttribute("aria-selected") === "true") cur = k; });
+      marcar(cur < 0 ? 0 : cur);
+      list.focus({ preventScroll: true });
+    }
+    function cerrar(devolverFoco) {
+      if (!wrap.classList.contains("is-open")) return;
+      wrap.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (devolverFoco) btn.focus({ preventScroll: true });
+    }
+    function elegir(i) {
+      sel.value = items[i].getAttribute("data-value");
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      pintar();
+      cerrar(true);
+    }
+
+    btn.addEventListener("click", function () {
+      if (wrap.classList.contains("is-open")) cerrar(true); else abrir();
+    });
+    btn.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); abrir(); }
+    });
+    list.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown") { ev.preventDefault(); marcar(Math.min(items.length - 1, active + 1)); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); marcar(Math.max(0, active - 1)); }
+      else if (ev.key === "Home") { ev.preventDefault(); marcar(0); }
+      else if (ev.key === "End") { ev.preventDefault(); marcar(items.length - 1); }
+      else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); if (active >= 0) elegir(active); }
+      else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); cerrar(true); }
+      else if (ev.key === "Tab") { cerrar(false); }
+    });
+    items.forEach(function (li, k) {
+      li.addEventListener("mousemove", function () { if (active !== k) marcar(k); });
+      li.addEventListener("click", function () { elegir(k); });
+    });
+    document.addEventListener("pointerdown", function (ev) {
+      if (!wrap.contains(ev.target)) cerrar(false);
+    });
+    list.addEventListener("blur", function () {
+      setTimeout(function () { if (!wrap.contains(document.activeElement)) cerrar(false); }, 0);
+    });
+    // Al marcar el error o limpiar el formulario, el botón se actualiza
+    new MutationObserver(pintar).observe(sel, { attributes: true, attributeFilter: ["aria-invalid"] });
+    if (sel.form) sel.form.addEventListener("reset", function () { setTimeout(pintar, 0); });
+    pintar();
   });
 
 })();
