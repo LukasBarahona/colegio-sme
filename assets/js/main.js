@@ -429,7 +429,9 @@
   });
 
   /* =======================================================
-     Noticias del Inicio: se ven de a 3 y rotan solas
+     Noticias del Inicio: se ven de a 3 y rotan solas.
+     Si el último grupo queda incompleto, se completa con las primeras
+     (así nunca queda un hueco en la fila)
      (cada 9 s, solo a la vista y sin el mouse encima;
      nunca si la persona pidió reducir el movimiento)
      ======================================================= */
@@ -446,8 +448,10 @@
       g = (g + groups) % groups;
       function swap() {
         items.forEach(function (it, n) {
-          var on = Math.floor(n / size) === g;
+          var pos = (n - g * size + items.length) % items.length;
+          var on = pos < size;
           it.hidden = !on;
+          it.style.order = on ? pos : "";
           if (on) it.classList.add("is-visible");
         });
         dots.forEach(function (d, n) { d.setAttribute("aria-current", String(n === g)); });
@@ -463,7 +467,7 @@
       for (var g = 0; g < groups; g++) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "news-dot";
-        b.setAttribute("aria-label", "Ver noticias " + (g * size + 1) + " a " + Math.min(items.length, (g + 1) * size));
+        b.setAttribute("aria-label", "Ver grupo " + (g + 1) + " de " + groups + " de noticias");
         (function (n) { b.addEventListener("click", function () { show(n, true); restart(); }); })(g);
         dotsBox.appendChild(b); dots.push(b);
       }
@@ -498,7 +502,7 @@
   var REVELAR = ".section__title, .section__lead, .section__body, .eyebrow, " +
     ".grid > *, .modules > *, .steps > *, .mv-card, .panel, .board, .contact-grid > *, .search-bar--wide, " +
     ".level-hub__intro, .btn--block, .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side, " +
-    ".chips, .docs-grid > *, .docs-link, .contact-summary, .course-board";
+    ".chips, .docs-grid > *, .docs-link, .contact-summary, .course-board, .legal__block, .legal__updated";
 
   if (root.classList.contains("js-motion")) {
     window.SME_MOTION = true;

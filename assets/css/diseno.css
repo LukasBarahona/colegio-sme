@@ -458,6 +458,8 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .board-card__title { font-family: var(--font-serif); font-size: 19px; line-height: 1.2; }
 .board-card__date { font-size: 13px; color: rgba(8, 13, 37, 0.65); }
 .board-card__body { padding: 0 20px 18px; font-size: 15px; line-height: 1.45; }
+.board-card__link { display: inline-block; margin-top: 8px; font-weight: 700; color: #8a5300; text-decoration: underline; text-decoration-color: rgba(138, 83, 0, 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease-out; }
+.board-card__link:hover { text-decoration-color: currentColor; }
 
 /* Pizarra limpia */
 .board__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px 0; }
@@ -631,7 +633,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .js-motion :is(.section__title, .section__lead, .section__body, .eyebrow,
   .grid > *, .modules > *, .steps > *, .mv-card, .panel, .board, .contact-grid > *, .search-bar--wide,
   .level-hub__intro, .btn--block, .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side,
-  .chips, .docs-grid > *, .docs-link, .contact-summary, .course-board) {
+  .chips, .docs-grid > *, .docs-link, .contact-summary, .course-board, .legal__block, .legal__updated) {
   opacity: 0; transform: translateY(16px);
   transition: opacity 0.5s ease-out, transform 0.5s var(--ease);
   transition-delay: calc(var(--i, 0) * 60ms);
@@ -913,12 +915,26 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .footer__col a::after { display: none; }
 .footer__col a:hover, .footer__data a:hover, .footer__logo:hover .footer__name { color: var(--gold-soft); background-size: 100% 1px; }
 .footer__data a { overflow-wrap: anywhere; padding-bottom: 1px; }
+/* Instagram: mismo cuadro dorado que los íconos de contacto */
+.footer__social {
+  align-self: flex-start; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  background: rgba(226, 165, 58, 0.12); color: var(--gold-soft);
+  transition: background-color 0.3s, color 0.3s;
+}
+.footer__social:hover, .footer__social:focus-visible { background: var(--gold-soft); color: var(--navy-deep); }
 /* Línea fina antes de la barra inferior */
 .footer__bottom {
   justify-content: flex-start; min-height: 0; padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 13px; color: rgba(255, 255, 255, 0.6);
+  justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
 }
+.footer__legal {
+  color: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 1px;
+  transition: color 0.25s, background-size 0.35s var(--ease);
+}
+.footer__bottom .footer__legal:hover { color: var(--gold-soft); background-size: 100% 1px; text-decoration: none; }
 
 @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
   .footer { padding: 44px 24px 24px; }
@@ -1357,6 +1373,10 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .contact-layout .form-card__title { font-size: 26px; }
 .contact-layout .field, .contact-layout .form-card__status { max-width: none; }
 .field__optional { color: rgba(8, 13, 37, 0.55); }
+/* Aviso de privacidad sobre el botón Enviar */
+.form-card__legal { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(8, 13, 37, 0.62); }
+.form-card__legal a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.form-card__legal a:hover { color: var(--navy); }
 .form-card__trap { display: none; }
 .form-card__submit { min-width: 200px; }
 .form-card__submit:disabled { opacity: 0.75; cursor: progress; transform: none; }
@@ -1681,3 +1701,19 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; 
 @media (prefers-reduced-motion: reduce) {
   .pick__list, .pick__chev { transition: none; }
 }
+
+/* =========================================================
+   Política de privacidad: texto de lectura cómoda (~70 caracteres)
+   ========================================================= */
+.legal__text { max-width: 70ch; display: flex; flex-direction: column; gap: 34px; font-size: 17px; line-height: 1.6; color: rgba(8, 13, 37, 0.86); }
+.legal__block { display: flex; flex-direction: column; gap: 10px; }
+.legal__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.25; color: var(--navy); }
+.legal__title::before { content: ""; display: block; width: 36px; height: 3px; margin-bottom: 12px; border-radius: 2px; background: var(--gold); }
+.legal__text a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(8, 13, 37, 0.3); text-underline-offset: 3px; overflow-wrap: anywhere; transition: text-decoration-color 0.2s ease-out; }
+.legal__text a:hover { text-decoration-color: currentColor; }
+.legal__text a[href^="tel:"] { white-space: nowrap; overflow-wrap: normal; }
+.legal__updated { padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: rgba(8, 13, 37, 0.6); }
+@media (max-width: 767px) {
+  .legal__text { gap: 28px; font-size: 16px; }
+}
+

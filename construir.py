@@ -45,6 +45,10 @@ MENUS = ["conocenos", "basica", "comunidad", "documentos", "contacto", "matricul
 #   Dominio propio (www.colegiosme.cl/)          -> "/"
 RUTA_PUBLICA = "/colegio-sme/"
 
+# Dirección completa del sitio, para la vista previa al compartir (Open Graph) y
+# la URL canónica de cada página. Cambiar al dominio definitivo junto con RUTA_PUBLICA.
+SITIO_URL = "https://lukasbarahona.github.io/colegio-sme/"
+
 # Formulario de Contacto (Web3Forms). Reemplazar por la clave de acceso que
 # entrega web3forms.com al registrar el correo del colegio; luego correr construir.py.
 # Mientras diga WEB3FORMS_ACCESS_KEY, el formulario no envía y muestra el aviso de error.
@@ -233,7 +237,13 @@ def construir():
         titulo_completo = f"{NOMBRE} · Ñuñoa" if es_inicio else f"{titulo} · {NOMBRE}"
 
         pagina = base
+        if datos.get("indexar") == "no":
+            # La 404 no lleva URL canónica (no es una página que Google deba guardar)
+            pagina = re.sub(r'\n[ \t]*<link rel="canonical"[^>]*>', "", pagina)
+        url_pagina = SITIO_URL if es_inicio else SITIO_URL + archivo
         reemplazos = {
+            "{{url_pagina}}": url_pagina,
+            "{{SITIO_URL}}": SITIO_URL,
             "{{titulo_completo}}": html.escape(titulo_completo, quote=False),
             "{{descripcion}}": html.escape(datos.get("descripcion", ""), quote=True),
             "{{base}}": f'  <base href="{RUTA_PUBLICA}">\n' if datos.get("base") == "raiz" else "",

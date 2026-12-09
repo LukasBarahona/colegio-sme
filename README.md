@@ -68,6 +68,7 @@ Al construir, `styles.css` + `diseno.css` se juntan y comprimen en `assets/css/s
 | P14 Página no encontrada | 404.html | Se muestra sola en Firebase, Netlify o Cloudflare Pages |
 | P16 Misión y visión | mision-y-vision.html | — |
 | P17 Matrícula 2027 | matricula-2027.html | Rediseñada el 08-12-2026 (ver abajo) |
+| (nueva) Política de privacidad | politica-de-privacidad.html | Texto legal; enlazada desde el pie y el formulario de Contacto |
 | P18 Estudiantes · Reglamentos y Becas | (eliminada el 09-12-2026) | — |
 | Estados del encabezado | todas | Desplegable Documentos y menú del teléfono |
 
@@ -206,4 +207,15 @@ Pedido de Lukas: quitar todo lo que no se usa y que la página no se sienta lent
 - **Animaciones:** el encabezado ya no usa desenfoque de fondo (`backdrop-filter`), que se recalculaba en cada cuadro del scroll y era la principal causa de tirones; ahora es azul casi sólido al bajar. Las apariciones duran 0,5 s (antes 0,75–1,2 s) y recorren 16 px (antes 28 px); la portada hace su acercamiento en 1,4 s (antes 2,2–2,4 s); se quitó `will-change` de todos los elementos que aparecen (reservaba memoria gráfica para cada uno).
 - **Imágenes:** fotos y logos pasados a WebP con la misma resolución (1,55 MB → 1,0 MB). Ícono de pestaña propio y pequeño (`favicon.png`). Los originales de alta calidad quedan en `originales/` (fuera del repositorio) o en el historial de git.
 - **Fuentes:** Merriweather sin el eje óptico y Caveat solo en el grosor que se usa.
+
+## Pizarra, privacidad, Instagram y vista previa (09-12-2026)
+
+- **Pizarra del Inicio:** tarjeta «Proceso de matrícula 2027» (del miércoles 9 al jueves 17 de diciembre, 10:00 a 13:45 hrs en secretaría, con enlace a las fechas por curso). Con la tarjeta, «¡Pizarra despejada!» queda oculta. **[PENDIENTE] Quitar la tarjeta después del 17-12-2026** (está marcada con un comentario en `_fuente/paginas/index.html`).
+- **Noticias:** se quitó «Cierre sorpresivo de un colegio en Quilpué». Quedan 5: si el último grupo del rotador queda incompleto, se completa con las primeras, así siempre se ven 3 sin huecos (Inicio y Comunidad).
+- **Política de privacidad:** página nueva `politica-de-privacidad.html` con los datos entregados por Lukas (responsable, datos, uso, servicios externos, plazo, derechos y Ley N° 19.628 modificada por la Ley N° 21.719). Enlazada en el pie (columna Ayuda y barra inferior) y en una línea sobre «Enviar mensaje» en Contacto.
+  - [POR VALIDAR] Plazo exacto de conservación de los datos.
+  - [POR VALIDAR] Correo oficial para solicitudes de datos (hoy info@colegiosme.cl).
+- **Instagram:** ícono en el pie, bajo los datos de contacto → instagram.com/colegiosmecl.
+- **Vista previa al compartir (Open Graph):** cada página lleva título, descripción, URL absoluta e imagen `assets/img/og-sme.jpg` (1200×630), más `link rel="canonical"` (salvo la 404). La dirección base es `SITIO_URL` en `construir.py`: cambiarla al dominio definitivo junto con `RUTA_PUBLICA`.
+  - [PROVISORIA] `og-sme.jpg` se armó con la foto de la fachada y el isologo del sitio porque la imagen adjunta no llegó. Si hay una versión oficial, reemplazar el archivo con el mismo nombre y tamaño.
 
