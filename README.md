@@ -58,7 +58,7 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 | P01 Inicio | index.html | Barra de admisión que se puede cerrar |
 | P02 Conócenos | (eliminada: Historia) | — |
 | P03 Nuestro Proyecto | (eliminada; nuestro-proyecto.html redirige a Misión y visión) | — |
-| P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Cada curso con botón Horario y botón Útiles escolares, lado a lado (PDF de colegiosme.cl) |
+| P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Lista plegable: se toca el curso y aparecen Horario y Útiles escolares. Electivas 2027 en lista fija |
 | P05 Admisión | (eliminada; admision.html redirige a Matrícula) | — |
 | P06 Comunidad | comunidad.html | Banda azul: Noticias de educación (rotan de a 3) y collage de 6 fotos que se amplían al tocarlas |
 | P07 Noticias | noticias.html | Filtros por año y categoría |
@@ -188,3 +188,11 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Contacto: en computador el formulario y el mapa caben en una pantalla; Nombre/Correo y Teléfono/Motivo van de a dos por fila.
 - Comunidad: fondo azul como el Inicio. Noticias de educación (las mismas de `_fuente/noticias.json`) y collage «Vida escolar» con 6 fotos; al tocar una se ve completa en su formato original, con flechas, deslizar con el dedo y Escape para cerrar. Se quitaron Noticias recientes y Próximas actividades.
 - Básica y Media: título «Horarios semanales 2027 y útiles escolares». **[POR VALIDAR]** colegiosme.cl aún no publica horarios ni listas 2027: los botones abren los PDF vigentes (`archivos2026`). Cuando suban los nuevos, cambiar la ruta en `_fuente/paginas/basica-y-media.html`. Útiles: 1° a 4° Básico con su lista; 5° Básico a 4° Medio usan el mismo PDF (`lista_5b_4m.pdf`).
+
+## Ajustes 09-12-2026 (segunda ronda)
+
+- Portadas de todas las páginas internas: la foto del colegio (`hero-fachada.jpg`, valor `FOTO_ENCABEZADO` en `construir.py`). Ya no se usa `foto:` en las páginas.
+- Galería de Comunidad: sin zoom por doble toque en los botones y sin el recuadro oscuro del navegador al tocar; la foto se hunde levemente con un borde dorado antes de ampliarse.
+- Comunidad: el azul continúa detrás de las esquinas redondeadas de la portada y del pie (sin huecos blancos).
+- Conócenos: Misión y Visión justificadas también en teléfono.
+- Básica y Media: lista plegable por curso (uno abierto a la vez), sin números ni círculo decorativo. Asignaturas electivas 2027 con la misma estética y botón «Ver PDF»; se agregó el «Reglamento de postulación a electivos 2027» (PDF real de colegiosme.cl). **[POR VALIDAR]** las nóminas siguen en `archivos2026/electivos`.

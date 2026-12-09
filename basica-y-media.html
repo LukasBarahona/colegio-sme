@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Merriweather:opsz,wght@18..144,300..700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css?v=d530a714">
-  <link rel="stylesheet" href="assets/css/diseno.css?v=5e4b38b0">
+  <link rel="stylesheet" href="assets/css/diseno.css?v=0df445dc">
   <script>
     /* Prepara las animaciones al aparecer (salvo si la persona pidió reducir el movimiento).
        Si main.js no alcanza a cargar, todo se muestra igual a los 2,5 s. */
@@ -94,7 +94,7 @@
 
   <main id="contenido">
     <section class="page-header">
-      <div class="page-header__bg" style="background-image: url('assets/img/galeria-salida.jpg')" aria-hidden="true"></div>
+      <div class="page-header__bg" style="background-image: url('assets/img/hero-fachada.jpg')" aria-hidden="true"></div>
       <div class="page-header__inner">
         <nav class="breadcrumb" aria-label="Ruta de navegación">
           <ol>
@@ -122,156 +122,184 @@
             <!-- Los horarios 2027 aún no están publicados en colegiosme.cl: los botones abren los PDF vigentes (archivos2026).
                  Cuando el colegio suba los de 2027, cambiar "archivos2026/horarios" por la ruta nueva. [POR VALIDAR] -->
             <div class="course-board" id="horarios">
-              <h3 class="course-board__title">Horarios semanales <span class="num">2027</span> y útiles escolares</h3>
-              <p class="course-board__note">Elige el curso: cada botón abre el PDF oficial en otra pestaña.</p>
-            <div class="course-head" aria-hidden="true">
-              <span>Curso</span>
-              <span>Horario semanal <span class="num">2027</span></span>
-              <span id="utiles">Útiles escolares</span>
-            </div>
-            <ul class="course-list">
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">1°</span></span>
-                <span class="course-row__name">1° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/1_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 1° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_1_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 1° Básico (PDF, se abre en otra pestaña)</span></a>
+              <h3 class="course-board__title">Horarios semanales <span class="num">2027</span> y <span id="utiles">útiles escolares</span></h3>
+              <p class="course-board__note">Elige el curso para ver su horario y su lista de útiles.</p>
+              <ul class="course-list" data-accordion>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-1b"><span class="course-toggle__name">1° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-1b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/1_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 1° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_1_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 1° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">2°</span></span>
-                <span class="course-row__name">2° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/2_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 2° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_2_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 2° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-2b"><span class="course-toggle__name">2° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-2b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/2_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 2° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_2_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 2° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">3°</span></span>
-                <span class="course-row__name">3° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/3_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 3° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_3_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 3° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-3b"><span class="course-toggle__name">3° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-3b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/3_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 3° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_3_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 3° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">4°</span></span>
-                <span class="course-row__name">4° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/4_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 4° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_4_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 4° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-4b"><span class="course-toggle__name">4° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-4b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/4_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 4° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_4_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 4° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
               <li class="course-sep" aria-hidden="true"><span>Desde 5° Básico la lista de útiles es la misma hasta 4° Medio</span></li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">5°</span></span>
-                <span class="course-row__name">5° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/5_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 5° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 5° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-5b"><span class="course-toggle__name">5° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-5b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/5_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 5° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 5° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">6°</span></span>
-                <span class="course-row__name">6° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/6_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 6° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 6° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-6b"><span class="course-toggle__name">6° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-6b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/6_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 6° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 6° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">7°</span></span>
-                <span class="course-row__name">7° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/7_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 7° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 7° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-7b"><span class="course-toggle__name">7° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-7b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/7_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 7° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 7° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">8°</span></span>
-                <span class="course-row__name">8° <span class="course-row__level">Básico</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/8_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 8° Básico (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 8° Básico (PDF, se abre en otra pestaña)</span></a>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-8b"><span class="course-toggle__name">8° <span class="course-toggle__level">Básico</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-8b">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/8_basico.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 8° Básico (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 8° Básico (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
               </li>
-            </ul>
+              </ul>
             </div>
           </div>
 
           <div class="level-hub__panel" role="tabpanel" id="nivel-media" aria-labelledby="tab-media" hidden>
             <div class="course-board">
-              <h3 class="course-board__title">Horarios semanales <span class="num">2027</span> y útiles escolares</h3>
-              <p class="course-board__note">Elige el curso: cada botón abre el PDF oficial en otra pestaña.</p>
-            <div class="course-head" aria-hidden="true">
-              <span>Curso</span>
-              <span>Horario semanal <span class="num">2027</span></span>
-              <span>Útiles escolares</span>
+              <h3 class="course-board__title">Horarios semanales <span class="num">2027</span> y <span>útiles escolares</span></h3>
+              <p class="course-board__note">Elige el curso para ver su horario y su lista de útiles.</p>
+              <ul class="course-list" data-accordion>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-1m"><span class="course-toggle__name">1° <span class="course-toggle__level">Medio</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-1m">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/1_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 1° Medio (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 1° Medio (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
+              </li>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-2m"><span class="course-toggle__name">2° <span class="course-toggle__level">Medio</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-2m">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/2_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 2° Medio (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 2° Medio (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
+              </li>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-3m"><span class="course-toggle__name">3° <span class="course-toggle__level">Medio</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-3m">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/3_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 3° Medio (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 3° Medio (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
+              </li>
+              <li class="course-item">
+                <button class="course-toggle" type="button" aria-expanded="false" aria-controls="curso-4m"><span class="course-toggle__name">4° <span class="course-toggle__level">Medio</span></span><svg class="course-toggle__chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="course-panel" id="curso-4m">
+                  <div class="course-panel__inner">
+                    <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/4_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 4° Medio (PDF, se abre en otra pestaña)</span></a>
+                    <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 4° Medio (PDF, se abre en otra pestaña)</span></a>
+                  </div>
+                </div>
+              </li>
+              </ul>
             </div>
-            <ul class="course-list">
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">1°</span></span>
-                <span class="course-row__name">1° <span class="course-row__level">Medio</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/1_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 1° Medio (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 1° Medio (PDF, se abre en otra pestaña)</span></a>
-              </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">2°</span></span>
-                <span class="course-row__name">2° <span class="course-row__level">Medio</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/2_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 2° Medio (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 2° Medio (PDF, se abre en otra pestaña)</span></a>
-              </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">3°</span></span>
-                <span class="course-row__name">3° <span class="course-row__level">Medio</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/3_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 3° Medio (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 3° Medio (PDF, se abre en otra pestaña)</span></a>
-              </li>
-              <li class="course-row">
-                <span class="course-row__badge" aria-hidden="true"><span class="num">4°</span></span>
-                <span class="course-row__name">4° <span class="course-row__level">Medio</span></span>
-                <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/horarios/4_medio.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/></svg><span>Horario</span><span class="sr-only"> de 4° Medio (PDF, se abre en otra pestaña)</span></a>
-                <a class="course-btn course-btn--utiles" href="https://www.colegiosme.cl/files/archivos2026/utiles/lista_5b_4m.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V7a5 5 0 0 1 10 0v2"/><rect x="4" y="9" width="16" height="12" rx="3"/><path d="M9 14h6"/></svg><span>Útiles escolares</span><span class="sr-only"> de 4° Medio (PDF, se abre en otra pestaña)</span></a>
-              </li>
-            </ul>
-            </div>
-            <div class="resource-block">
-              <h3 class="resource-block__title" id="electivos">Asignaturas electivas 2026</h3>
-              <p class="resource-block__note">Abre la nómina oficial de estudiantes de cada asignatura electiva.</p>
-              <div class="resource-list resource-list--compact">
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Argumentación</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Ciencias de la Salud</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Creación Musical</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Economía y Sociedad</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Educación Física</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Estética</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Estilos de Vida Saludable</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Física Electiva</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Historia</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Lectura y Escritura</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Música</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              <a class="resource-row" href="#" data-pendiente="Archivo PDF por confirmar">
-                <span class="resource-row__title">Probabilidades y Estadística</span>
-                <span class="resource-row__action">Abrir PDF <span class="resource-row__arrow" aria-hidden="true">↓</span></span>
-              </a>
-              </div>
+            <div class="course-board" id="electivos">
+              <h3 class="course-board__title">Asignaturas electivas <span class="num">2027</span></h3>
+              <p class="course-board__note">Abre la nómina oficial de estudiantes de cada asignatura electiva.</p>
+              <a class="link-more elective-rules" href="https://www.colegiosme.cl/files/archivos2027/asignaturas_electivas/Reglamento_de_postulacion_electivos_2027.pdf" target="_blank" rel="noopener"><span>Reglamento de postulación a electivos <span class="num">2027</span></span> <span aria-hidden="true">→</span><span class="sr-only"> (PDF, se abre en otra pestaña)</span></a>
+              <!-- [POR VALIDAR] colegiosme.cl aún publica las nóminas en archivos2026/electivos: cambiar la ruta cuando suban las de 2027. -->
+              <ul class="elective-list">
+                <li class="elective-row">
+                  <span class="elective-row__name">Argumentación</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/argumentacion.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Argumentación (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Ciencias de la Salud</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/ciencias_salud.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Ciencias de la Salud (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Creación Musical</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/creacion_musical.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Creación Musical (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Economía y Sociedad</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/economia_sociedad.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Economía y Sociedad (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Educación Física</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/educacion_fisica.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Educación Física (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Estética</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/estetica.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Estética (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Estilos de Vida Saludable</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/estilos_de_vida.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Estilos de Vida Saludable (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Física Electiva</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/fisica_electiva.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Física Electiva (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Historia</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/historia.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Historia (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Lectura y Escritura</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/lectura_escritura.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Lectura y Escritura (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Música</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/musica.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Música (se abre en otra pestaña)</span></a>
+                </li>
+                <li class="elective-row">
+                  <span class="elective-row__name">Probabilidades y Estadística</span>
+                  <a class="course-btn course-btn--horario" href="https://www.colegiosme.cl/files/archivos2026/electivos/probabilidades.pdf" target="_blank" rel="noopener"><svg class="course-btn__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Ver PDF</span><span class="sr-only"> de Probabilidades y Estadística (se abre en otra pestaña)</span></a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -328,6 +356,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=aa43883b" defer></script>
+  <script src="assets/js/main.js?v=671113f7" defer></script>
 </body>
 </html>

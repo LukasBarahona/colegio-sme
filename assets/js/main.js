@@ -776,6 +776,7 @@
     var lbCount = lb.querySelector(".lightbox__count");
     var lbIdx = 0;
     var lbFrom = null;
+    var lbKeyboard = false;
 
     function lbShow(i) {
       lbIdx = (i + lbBtns.length) % lbBtns.length;
@@ -806,7 +807,9 @@
     lb.addEventListener("close", function () {
       lb.classList.remove("is-open");
       document.body.classList.remove("is-locked");
-      if (lbFrom) lbFrom.focus();
+      if (lbFrom) {
+        try { lbFrom.focus({ preventScroll: true, focusVisible: lbKeyboard }); } catch (e) { lbFrom.focus(); }
+      }
     });
     lb.addEventListener("cancel", function (ev) { ev.preventDefault(); lbClose(); });
     lb.addEventListener("click", function (ev) {
@@ -828,9 +831,38 @@
       if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
       lbX = null;
     });
+    // Doble toque o doble clic dentro de la foto ampliada: no hace zoom
+    lb.addEventListener("dblclick", function (ev) { ev.preventDefault(); });
     lbBtns.forEach(function (b, i) {
-      b.addEventListener("click", function () { lbOpen(i); });
+      b.addEventListener("click", function (ev) {
+        lbKeyboard = ev.detail === 0; // 0 = se abrió con teclado
+        var fig = b.parentNode;
+        fig.classList.remove("is-pressed");
+        void fig.offsetWidth;
+        fig.classList.add("is-pressed");
+        setTimeout(function () { fig.classList.remove("is-pressed"); }, 450);
+        setTimeout(function () { lbOpen(i); }, 160);
+      });
     });
   }
+
+  /* =========================================================
+     Lista plegable de cursos (Básica y Media): uno abierto a la vez
+     ========================================================= */
+  document.querySelectorAll("[data-accordion]").forEach(function (list) {
+    var toggles = Array.prototype.slice.call(list.querySelectorAll(".course-toggle"));
+    function setOpen(btn, open) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (panel) panel.classList.toggle("is-open", open);
+    }
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        toggles.forEach(function (other) { if (other !== btn) setOpen(other, false); });
+        setOpen(btn, open);
+      });
+    });
+  });
 
 })();
