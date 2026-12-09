@@ -690,7 +690,7 @@
     ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
     ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single, " +
     ".dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side, " +
-    ".chips, .docs-grid > *, .docs-link, .contact-summary";
+    ".chips, .docs-grid > *, .docs-link, .contact-summary, .course-board";
 
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
@@ -750,6 +750,87 @@
     } else {
       targets.forEach(show);
     }
+  }
+
+  /* =========================================================
+     Foto ampliada (Comunidad): toca una foto del collage y se ve completa
+     ========================================================= */
+  var lbBox = document.querySelector("[data-lightbox]");
+  if (lbBox && typeof HTMLDialogElement === "function") {
+    var lbBtns = Array.prototype.slice.call(lbBox.querySelectorAll(".collage__btn"));
+    var lb = document.createElement("dialog");
+    lb.className = "lightbox";
+    lb.setAttribute("aria-label", "Foto ampliada");
+    var ICO_X = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var ICO_L = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var ICO_R = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    lb.innerHTML =
+      '<p class="lightbox__count num" aria-live="polite"></p>' +
+      '<figure class="lightbox__fig"><img class="lightbox__img" alt=""><figcaption class="lightbox__cap"></figcaption></figure>' +
+      '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">' + ICO_L + '</button>' +
+      '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Foto siguiente">' + ICO_R + '</button>' +
+      '<button class="lightbox__close" type="button" aria-label="Cerrar foto">' + ICO_X + '</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector(".lightbox__img");
+    var lbCap = lb.querySelector(".lightbox__cap");
+    var lbCount = lb.querySelector(".lightbox__count");
+    var lbIdx = 0;
+    var lbFrom = null;
+
+    function lbShow(i) {
+      lbIdx = (i + lbBtns.length) % lbBtns.length;
+      var src = lbBtns[lbIdx].querySelector("img");
+      lbImg.classList.add("is-changing");
+      var swap = function () {
+        lbImg.src = src.currentSrc || src.src;
+        lbImg.alt = src.alt;
+        lbCap.textContent = src.alt;
+        lbCount.textContent = (lbIdx + 1) + " / " + lbBtns.length;
+        lbImg.classList.remove("is-changing");
+      };
+      if (lb.open) setTimeout(swap, 160); else swap();
+    }
+    function lbOpen(i) {
+      lbFrom = lbBtns[i];
+      lbShow(i);
+      lb.showModal();
+      document.body.classList.add("is-locked");
+      requestAnimationFrame(function () { lb.classList.add("is-open"); });
+    }
+    function lbClose() {
+      lb.classList.remove("is-open");
+      setTimeout(function () {
+        if (lb.open) lb.close();
+      }, 220);
+    }
+    lb.addEventListener("close", function () {
+      lb.classList.remove("is-open");
+      document.body.classList.remove("is-locked");
+      if (lbFrom) lbFrom.focus();
+    });
+    lb.addEventListener("cancel", function (ev) { ev.preventDefault(); lbClose(); });
+    lb.addEventListener("click", function (ev) {
+      if (ev.target === lb || ev.target.classList.contains("lightbox__fig")) lbClose();
+    });
+    lb.querySelector(".lightbox__close").addEventListener("click", lbClose);
+    lb.querySelector(".lightbox__nav--prev").addEventListener("click", function () { lbShow(lbIdx - 1); });
+    lb.querySelector(".lightbox__nav--next").addEventListener("click", function () { lbShow(lbIdx + 1); });
+    lb.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); lbShow(lbIdx - 1); }
+      if (ev.key === "ArrowRight") { ev.preventDefault(); lbShow(lbIdx + 1); }
+    });
+    // Deslizar con el dedo para pasar de foto
+    var lbX = null;
+    lb.addEventListener("touchstart", function (ev) { lbX = ev.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (ev) {
+      if (lbX === null) return;
+      var dx = ev.changedTouches[0].clientX - lbX;
+      if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+      lbX = null;
+    });
+    lbBtns.forEach(function (b, i) {
+      b.addEventListener("click", function () { lbOpen(i); });
+    });
   }
 
 })();

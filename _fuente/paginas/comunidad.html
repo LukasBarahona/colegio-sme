@@ -1,99 +1,40 @@
 <!--
 titulo: Comunidad
-descripcion: Comunidad del Colegio Santa Margarita de Escocia: noticias, próximas actividades y galería de la vida escolar.
+descripcion: Comunidad del Colegio Santa Margarita de Escocia: noticias de educación y fotos de la vida escolar.
 menu: comunidad
 migas: Inicio=index.html > Comunidad
 h1: Comunidad
-bajada: Noticias, actividades, calendario, comunicados y convivencia.
+bajada: Noticias de educación y fotos de la vida escolar del colegio.
 foto: assets/img/galeria-celebracion.jpg
 -->
-    <!-- ===== Noticias recientes ===== -->
-    <section class="section section--inner">
+    <!-- ===== Noticias de educación: 3 a la vez, rotan solas (igual que en el Inicio).
+         Las noticias se editan en _fuente/noticias.json ===== -->
+    <section class="section section--news section--blue comunidad-band">
       <div class="container">
-        <h2 class="section__title">Noticias recientes</h2>
-        <div class="grid grid--3">
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
-          <a class="news-card" href="noticia.html">
-            <img class="news-card__img" src="assets/img/noticia-placeholder.jpg" width="312" height="180" alt="" loading="lazy">
-            <span class="news-card__date">[FECHA POR CONFIRMAR]</span>
-            <span class="news-card__title">[TÍTULO POR VALIDAR]</span>
-            <span class="news-card__summary">Resumen breve del contenido institucional pendiente de validación.</span>
-          </a>
+        <div class="news-intro">
+          <h2 class="section__title">Noticias de educación</h2>
+          <div class="news-dots" data-rotator-dots aria-label="Elegir grupo de noticias"></div>
+        </div>
+        <div class="grid grid--3 news-rotator" data-rotator="3">
+{{noticias:inicio}}
         </div>
       </div>
     </section>
 
-    <!-- ===== Próximas actividades ===== -->
-    <section class="section section--inner">
+    <!-- ===== Vida escolar: collage; cada foto se amplía en su formato original ===== -->
+    <section class="section section--collage section--blue comunidad-band" id="galeria">
       <div class="container">
-        <h2 class="section__title">Próximas actividades</h2>
-        <div class="grid grid--3">
-          <div class="event-card">
-            <span class="event-card__date"><span class="event-card__day">[DÍA]</span><span class="event-card__month">[MES]</span></span>
-            <span class="event-card__info">
-              <span class="event-card__title">[EVENTO POR VALIDAR]</span>
-              <span class="event-card__details">[HORARIO Y LUGAR POR CONFIRMAR]</span>
-            </span>
-          </div>
-          <div class="event-card">
-            <span class="event-card__date"><span class="event-card__day">[DÍA]</span><span class="event-card__month">[MES]</span></span>
-            <span class="event-card__info">
-              <span class="event-card__title">[EVENTO POR VALIDAR]</span>
-              <span class="event-card__details">[HORARIO Y LUGAR POR CONFIRMAR]</span>
-            </span>
-          </div>
-          <div class="event-card">
-            <span class="event-card__date"><span class="event-card__day">[DÍA]</span><span class="event-card__month">[MES]</span></span>
-            <span class="event-card__info">
-              <span class="event-card__title">[EVENTO POR VALIDAR]</span>
-              <span class="event-card__details">[HORARIO Y LUGAR POR CONFIRMAR]</span>
-            </span>
-          </div>
+        <div class="collage-intro">
+          <h2 class="section__title">Vida escolar</h2>
+          <p class="collage-intro__hint">Toca una foto para verla completa.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Galería ===== -->
-    <section class="section section--gallery" id="galeria">
-      <div class="container container--gallery">
-        <h2 class="gallery__title">Galería</h2>
-        <p class="gallery__lead">Momentos que construyen nuestra comunidad escolar.</p>
-        <div class="gallery" data-gallery>
-          <figure class="flip-tile" data-start="0">
-            <div class="flip-tile__inner">
-              <img class="flip-tile__img" src="assets/img/galeria-celebracion.jpg" width="505" height="681" alt="Celebración comunitaria en el colegio" loading="lazy">
-              <figcaption class="flip-tile__label">Celebración comunitaria</figcaption>
-            </div>
-          </figure>
-          <figure class="flip-tile" data-start="1">
-            <div class="flip-tile__inner">
-              <img class="flip-tile__img" src="assets/img/galeria-identidad.jpg" width="900" height="678" alt="Estudiantes en una actividad de identidad estudiantil" loading="lazy">
-              <figcaption class="flip-tile__label">Identidad estudiantil</figcaption>
-            </div>
-          </figure>
-          <figure class="flip-tile" data-start="2">
-            <div class="flip-tile__inner">
-              <img class="flip-tile__img" src="assets/img/galeria-salida.jpg" width="903" height="671" alt="Estudiantes durante una salida pedagógica" loading="lazy">
-              <figcaption class="flip-tile__label">Salida pedagógica</figcaption>
-            </div>
-          </figure>
-          <figure class="flip-tile" data-start="3">
-            <div class="flip-tile__inner">
-              <img class="flip-tile__img" src="assets/img/galeria-cultura.jpg" width="898" height="682" alt="Actividad de cultura y patrimonio" loading="lazy">
-              <figcaption class="flip-tile__label">Cultura y patrimonio</figcaption>
-            </div>
-          </figure>
+        <div class="collage collage--seis" data-collage data-lightbox>
+          <figure class="collage__item collage__item--a"><button class="collage__btn" type="button" aria-label="Ampliar foto: actividad de la comunidad escolar en el patio del colegio"><img src="assets/img/comunidad-escolar.jpg" width="1205" height="677" alt="Actividad de la comunidad escolar en el patio del colegio" loading="lazy"></button></figure>
+          <figure class="collage__item collage__item--b"><button class="collage__btn" type="button" aria-label="Ampliar foto: celebración comunitaria en el colegio"><img src="assets/img/galeria-celebracion.jpg" width="505" height="681" alt="Celebración comunitaria en el colegio" loading="lazy"></button></figure>
+          <figure class="collage__item collage__item--c"><button class="collage__btn" type="button" aria-label="Ampliar foto: estudiantes en una actividad de identidad estudiantil"><img src="assets/img/galeria-identidad.jpg" width="900" height="678" alt="Estudiantes en una actividad de identidad estudiantil" loading="lazy"></button></figure>
+          <figure class="collage__item collage__item--d"><button class="collage__btn" type="button" aria-label="Ampliar foto: estudiantes del colegio durante una actividad escolar"><img src="assets/img/comunidad-estudiantil.jpg" width="522" height="573" alt="Estudiantes del colegio durante una actividad escolar" loading="lazy"></button></figure>
+          <figure class="collage__item collage__item--e"><button class="collage__btn" type="button" aria-label="Ampliar foto: actividad de cultura y patrimonio"><img src="assets/img/galeria-cultura.jpg" width="898" height="682" alt="Actividad de cultura y patrimonio" loading="lazy"></button></figure>
+          <figure class="collage__item collage__item--f"><button class="collage__btn" type="button" aria-label="Ampliar foto: estudiantes durante una salida pedagógica"><img src="assets/img/galeria-salida.jpg" width="903" height="671" alt="Estudiantes durante una salida pedagógica" loading="lazy"></button></figure>
         </div>
       </div>
     </section>

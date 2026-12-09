@@ -20,6 +20,7 @@ bajada: Escríbenos o visítanos. Te responderemos a la brevedad.
             <!-- Trampa para robots: las personas no la ven ni la marcan -->
             <input class="form-card__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+            <div class="field-row">
             <div class="field">
               <label class="field__label" for="c-nombre">Nombre</label>
               <input class="field__input" id="c-nombre" name="nombre" type="text" autocomplete="name" required>
@@ -31,7 +32,9 @@ bajada: Escríbenos o visítanos. Te responderemos a la brevedad.
               <input class="field__input" id="c-email" name="email" type="email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
               <p class="field__error" id="c-email-error" hidden>Escribe un correo válido, por ejemplo nombre@ejemplo.cl.</p>
             </div>
+            </div>
 
+            <div class="field-row">
             <div class="field">
               <label class="field__label" for="c-telefono">Teléfono <span class="field__optional">(opcional)</span></label>
               <input class="field__input" id="c-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
@@ -50,10 +53,11 @@ bajada: Escríbenos o visítanos. Te responderemos a la brevedad.
               </span>
               <p class="field__error" id="c-motivo-error" hidden>Selecciona un motivo.</p>
             </div>
+            </div>
 
             <div class="field">
               <label class="field__label" for="c-mensaje">Mensaje</label>
-              <textarea class="field__input field__input--area" id="c-mensaje" name="mensaje" rows="5" required></textarea>
+              <textarea class="field__input field__input--area" id="c-mensaje" name="mensaje" rows="4" required></textarea>
               <p class="field__error" id="c-mensaje-error" hidden>Escribe tu mensaje.</p>
             </div>
 

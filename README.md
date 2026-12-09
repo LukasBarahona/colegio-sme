@@ -58,9 +58,9 @@ Al construir también se actualiza el índice del buscador (`assets/js/indice-bu
 | P01 Inicio | index.html | Barra de admisión que se puede cerrar |
 | P02 Conócenos | (eliminada: Historia) | — |
 | P03 Nuestro Proyecto | (eliminada; nuestro-proyecto.html redirige a Misión y visión) | — |
-| P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Los horarios abren los PDF reales de colegiosme.cl |
+| P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Cada curso con botón Horario y botón Útiles escolares, lado a lado (PDF de colegiosme.cl) |
 | P05 Admisión | (eliminada; admision.html redirige a Matrícula) | — |
-| P06 Comunidad | comunidad.html | Galería con giro automático |
+| P06 Comunidad | comunidad.html | Banda azul: Noticias de educación (rotan de a 3) y collage de 6 fotos que se amplían al tocarlas |
 | P07 Noticias | noticias.html | Filtros por año y categoría |
 | P08 Detalle de noticia | noticia.html | — |
 | P09 Calendario escolar | calendario-escolar.html | — |
@@ -180,3 +180,11 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Contacto: formulario con Web3Forms. **La clave está en `construir.py`, constante `WEB3FORMS_ACCESS_KEY`**: reemplazar el texto por la clave real y correr `python construir.py`. Mientras no se cambie, el formulario muestra «No pudimos enviarlo. Escríbenos a info@colegiosme.cl» sin intentar el envío. Sin horario de atención (no está publicado).
 - Inicio: «Contacto y ubicación» queda resumido (dirección, teléfono, correo y botón «Ir a Contacto →»).
 - Matrícula: «Qué llevar» justificado; en el calendario los números de los días quedan en una misma columna.
+
+## Comunidad, Básica y Media, Contacto y menú (09-12-2026)
+
+- Aviso «Admisión abierta 2027» quitado del Inicio (se activa con `aviso: si` en los datos de una página, si algún día se quiere volver a mostrar).
+- Menú del teléfono: solo «Documentos» lleva flecha (es el único que se despliega).
+- Contacto: en computador el formulario y el mapa caben en una pantalla; Nombre/Correo y Teléfono/Motivo van de a dos por fila.
+- Comunidad: fondo azul como el Inicio. Noticias de educación (las mismas de `_fuente/noticias.json`) y collage «Vida escolar» con 6 fotos; al tocar una se ve completa en su formato original, con flechas, deslizar con el dedo y Escape para cerrar. Se quitaron Noticias recientes y Próximas actividades.
+- Básica y Media: título «Horarios semanales 2027 y útiles escolares». **[POR VALIDAR]** colegiosme.cl aún no publica horarios ni listas 2027: los botones abren los PDF vigentes (`archivos2026`). Cuando suban los nuevos, cambiar la ruta en `_fuente/paginas/basica-y-media.html`. Útiles: 1° a 4° Básico con su lista; 5° Básico a 4° Medio usan el mismo PDF (`lista_5b_4m.pdf`).
