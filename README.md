@@ -154,6 +154,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
   - [POR VALIDAR] Si los estudiantes nuevos deben llevar certificado de nacimiento, informe de notas e informe de personalidad (la ficha los lista como entregados, pero no dice que sean obligatorios).
   - [POR VALIDAR] Que el comprobante de transferencia deba indicar nombre y curso del estudiante (marcado en un comentario del HTML).
   - 08-12-2026, pedido de Lukas: textos de «Cómo completar el proceso» y «Valores 2027» justificados en computador (a la izquierda en teléfono); sin plazo de becas en la tarjeta; sin buscador de curso ni la nota «Consultas» bajo el calendario.
+  - 09-12-2026, pedido de Lukas: esos dos textos también justificados en teléfono; sin «Consultas» ni teléfono en el bloque de pago; barra de secciones fija en teléfono (los 5 enlaces a la vista, sin deslizar); calendario como tabla también en teléfono; calendario y valores compactados para que, al saltar a ellos, el título y todo el contenido entren en 1536×683.
   - colegiosme.cl nombra a quién atiende cada columna del calendario; en el sitio solo dice «Atención en paralelo en secretaría».
 - Cifras: Atkinson Hyperlegible dibuja el cero con barra. Las cifras van con la clase `.num` (fuente sans del sistema, dígitos de ancho fijo); dentro de títulos en Merriweather conservan la fuente del título. `construir.py` aplica `.num` solo a las cifras de la ruta de navegación.
 - Textos: sin guiones de corte en todo el sitio. Misión y Visión: justificados en computador, alineados a la izquierda en teléfono.

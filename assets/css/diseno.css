@@ -1065,13 +1065,15 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* Sin justificar en toda la página (deja huecos como «en la fecha») */
 .mat :is(p, li, dd, .section__body, .step__text) { text-align: left; }
 .mat .section__body { max-width: 860px; font-size: 17px; line-height: 1.55; }
-/* Textos que Lukas pidió justificados (computador); en teléfono, a la izquierda */
+/* Textos que Lukas pidió justificados, también en teléfono, sin guiones de corte */
 .mat .section__body--justify { text-align: justify; -webkit-hyphens: none; hyphens: none; overflow-wrap: normal; word-break: normal; }
-.mat .container { gap: 24px; }
+.mat .container { gap: 20px; }
 
 /* Barra de anclas: queda fija bajo el encabezado al bajar */
 html:has(.subnav) { scroll-padding-top: 0; }
-.mat-section { scroll-margin-top: calc(var(--header-h) + var(--subnav-h)); }
+/* Al saltar a una sección se recortan 40 px de su relleno superior: entra título + contenido en 1536×683 */
+.mat { --land: 48px; }
+.mat-section { scroll-margin-top: calc(var(--header-h) + var(--subnav-h) - var(--land)); }
 .subnav {
   position: sticky; top: var(--header-h); z-index: 90;
   background: rgba(255, 255, 255, 0.9);
@@ -1081,9 +1083,8 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .subnav__inner {
   display: flex; align-items: center; gap: 6px;
   max-width: calc(var(--container) + 2 * var(--pad-x)); height: var(--subnav-h); margin: 0 auto; padding: 0 var(--pad-x);
-  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  overflow: hidden; touch-action: pan-y;
 }
-.subnav__inner::-webkit-scrollbar { display: none; }
 .subnav__link {
   flex: 0 0 auto; display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px;
   font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; color: var(--navy); text-decoration: none;
@@ -1129,7 +1130,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 }
 .cal-table table { width: 100%; border-collapse: collapse; }
 .cal-table th, .cal-table td {
-  padding: 16px 28px; text-align: left; vertical-align: middle; font-size: 16px;
+  padding: 10px 28px; text-align: left; vertical-align: middle; font-size: 16px;
   transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 .cal-table thead th {
@@ -1145,27 +1146,32 @@ html:has(.subnav) { scroll-padding-top: 0; }
 /* Valores: dos tarjetas de precio */
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .price-card {
-  display: flex; flex-direction: column; gap: 16px; padding: 32px;
+  display: flex; flex-direction: column; gap: 10px; padding: 22px 30px;
   background: #fff; border: 1px solid var(--line); border-radius: var(--card-r); box-shadow: var(--shadow-soft);
 }
 .price-card__level { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
 .price-card__amount {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
-  padding-bottom: 22px; border-bottom: 1px solid var(--line);
+  padding-bottom: 12px; border-bottom: 1px solid var(--line);
 }
-.price-card__value { font-size: clamp(40px, 3.6vw, 54px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
+.price-card__value { font-size: clamp(34px, 2.6vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
 .price-card__per { font-size: 16px; color: rgba(8, 13, 37, 0.7); }
-.price-card__list { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.price-card__list { display: flex; flex-direction: column; gap: 6px; margin: 0; }
 .price-card__list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
 .price-card__list dt { flex: 0 0 auto; font-weight: 700; font-size: 15px; }
 .price-card__list dd { margin: 0; font-size: 15px; color: rgba(8, 13, 37, 0.8); }
 .mat .price-card__list dd { text-align: right; }
-.price-card__list--tight dd { font-weight: 700; color: var(--navy); }
+/* Descuento por hermanos: tres columnas (1, 2 y 3 hijos), cada una con su monto debajo */
+.price-card__list--tight { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.price-card__list--tight > div { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 2px; }
+.price-card__list--tight dt { font-weight: 400; color: rgba(8, 13, 37, 0.75); }
+.price-card__list--tight dd { font-weight: 700; font-size: 17px; color: var(--navy); }
+.mat .price-card__list--tight dd { text-align: left; }
 .price-card__sub {
   font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1.3;
-  margin-top: 6px; padding-top: 20px; border-top: 1px solid var(--line);
+  margin: 2px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
 }
-.price-card__sub span { display: block; margin-top: 4px; font-family: var(--font-sans); font-size: 13px; color: rgba(8, 13, 37, 0.6); }
+.price-card__sub span { display: inline; margin-left: 8px; font-family: var(--font-sans); font-size: 13px; color: rgba(8, 13, 37, 0.6); }
 
 /* Qué llevar: lista con check */
 .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; padding: 0; list-style: none; }
@@ -1223,7 +1229,6 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .bank__all.is-copied .bank__all-done { opacity: 1; }
 .pay__side { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; font-size: 16.5px; line-height: 1.55; }
 .pay__side a { color: inherit; text-underline-offset: 3px; }
-.pay__contact { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; }
 
 /* Entrada más corta en esta página: sin quedar semitransparente mientras se lee */
 .js-motion .mat :is(.section__title, .section__body, .section__note, .steps > *, .dl-grid > *, .price-grid > *,
@@ -1241,13 +1246,14 @@ html:has(.subnav) { scroll-padding-top: 0; }
 }
 @media (max-width: 767px) {
   .mat { --subnav-h: 52px; }
-  .subnav__inner { gap: 2px; padding: 0 30px 0 12px; }
-  .subnav__link { height: 36px; padding: 0 14px; font-size: 14px; }
+  .mat { --land: 24px; }
+  .subnav__inner { justify-content: space-between; gap: 0; padding: 0 8px; }
+  .subnav__link { flex: 0 1 auto; min-width: 0; height: 34px; padding: 0 9px; font-size: 13px; letter-spacing: 0; }
   .mat .container { gap: 20px; }
   .mat .section__body { font-size: 16px; }
-  .mat .section__body--justify { text-align: left; }
   .price-grid { grid-template-columns: 1fr; gap: 16px; }
   .price-card { padding: 26px 22px; }
+  .price-card__sub span { display: block; margin: 4px 0 0; }
   .price-card__list:not(.price-card__list--tight) > div { flex-direction: column; gap: 2px; }
   .mat .price-card__list:not(.price-card__list--tight) dd { text-align: left; }
   .checklist { grid-template-columns: 1fr; gap: 10px; }
@@ -1262,32 +1268,15 @@ html:has(.subnav) { scroll-padding-top: 0; }
   .bank__row .copy-btn { grid-area: btn; }
   .dl-card { padding: 24px 22px 22px; }
 }
-/* Calendario en teléfono: cada día es una tarjeta, sin scroll horizontal */
+/* Calendario en teléfono: la misma tabla que en computador, más compacta */
 @media (max-width: 639px) {
-  .cal-table { border: 0; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
-  .cal-table table, .cal-table tbody { display: block; }
-  .cal-table thead {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-  }
-  .cal-table tbody { display: grid; gap: 10px; }
-  .cal-table tbody tr {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 16px 18px;
-    background: #fff; border: 1px solid var(--line); border-radius: 18px;
-    transition: background-color 0.3s ease-out, border-color 0.3s ease-out;
-  }
-  .cal-table tbody tr > *, .cal-table tbody tr:nth-child(even) > *, .cal-table tbody tr + tr > * {
-    padding: 0; border: 0; background: none; font-size: 16px;
-  }
-  .cal-table tbody th { grid-column: 1 / -1; font-size: 17px; }
-  .cal-table tbody td { display: block; }
-  .cal-table tbody td::before {
-    display: block; margin-bottom: 2px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(8, 13, 37, 0.55);
-  }
-  .cal-table tbody td:nth-of-type(1)::before { content: "Media y 7\B0\2013 8\B0"; }
-  .cal-table tbody td:nth-of-type(2)::before { content: "B\E1 sica"; }
-  .cal-table tbody tr:last-child td:nth-of-type(1)::before { content: none; }
-  .cal-table .cal-table__empty { display: none; }
+  .cal-table { border-radius: 16px; }
+  .cal-table th, .cal-table td { padding: 10px 8px; font-size: 14.5px; line-height: 1.3; }
+  .cal-table :is(th, td):first-child { padding-left: 14px; }
+  .cal-table :is(th, td):last-child { padding-right: 12px; }
+  .cal-table thead th { font-size: 10.5px; letter-spacing: 0.06em; vertical-align: bottom; }
+  .cal-table thead th:first-child { width: 31%; }
+  .cal-table tbody th { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cal-table th, .cal-table td, .cal-table tbody tr, .copy-btn svg, .copy-btn__tip { transition: none; }
@@ -1296,9 +1285,4 @@ html:has(.subnav) { scroll-padding-top: 0; }
   /* Botones del encabezado de Matrícula: uno bajo el otro, a lo ancho */
   .page-header__actions { flex-direction: column; }
   .hero__actions.page-header__actions .btn { flex: 0 0 auto; width: 100%; }
-  /* La barra de secciones se difumina a la derecha: indica que se puede deslizar */
-  .subnav__inner {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-  }
 }

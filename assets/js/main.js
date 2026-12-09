@@ -193,11 +193,6 @@
       if (current) {
         current.classList.add("is-active");
         current.setAttribute("aria-current", "true");
-        // En el teléfono la barra se desliza para que el enlace activo quede a la vista
-        var box = subnav.firstElementChild;
-        if (box.scrollWidth > box.clientWidth) {
-          box.scrollTo({ left: current.offsetLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
-        }
       }
     };
     window.addEventListener("scroll", function () {
