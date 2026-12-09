@@ -13,7 +13,6 @@
   --gold-soft: #e2a53a;
   --soft: #f4f6fa;
   --line: rgba(8, 13, 37, 0.14);
-  --aviso-h: 32px;
   --hdr-h: 76px;              /* alto del encabezado principal */
   --header-h: 77px;           /* valor inicial; main.js lo reemplaza por el alto real */
   --radius-2xl: 32px;
@@ -31,34 +30,25 @@ html { -webkit-hyphens: none; hyphens: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* =========================================================
-   Encabezado azul translúcido
+   Encabezado azul: translúcido sobre la portada y casi sólido al bajar.
+   Sin desenfoque (backdrop-filter): el desenfoque se recalculaba en cada
+   cuadro del scroll y era la principal causa de tirones.
    ========================================================= */
 .site-header {
-  background: rgba(12, 18, 44, 0.62);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(12, 18, 44, 0.7);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background-color 0.35s var(--ease);
+  transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out;
 }
-/* Al bajar: azul marino semitransparente con desenfoque y sombra suave,
-   para que el contenido de atrás no se lea a través del encabezado. */
-.site-header { transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }
 .site-header.is-scrolled,
 .site-header.is-solid {
-  background: rgba(9, 14, 34, 0.82);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
+  background: rgba(9, 14, 34, 0.96);
   box-shadow: 0 10px 30px -14px rgba(5, 8, 22, 0.55);
 }
 
-.announcement {
-  height: var(--aviso-h);
-  background: rgba(5, 8, 22, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.announcement__spacer, .announcement__close { width: 32px; height: 32px; }
-.announcement__link { font-size: 11.5px; }
-.announcement__link > span { color: rgba(255, 255, 255, 0.88); }
+
+
+
+
 
 .header-main {
   height: var(--hdr-h);
@@ -89,42 +79,31 @@ html { -webkit-hyphens: none; hyphens: none; }
 .nav__item.is-current { color: #fff; }
 
 .header-actions { gap: 10px; }
-.search-btn { border-radius: 999px; width: 40px; height: 40px; }
-.search-btn img { filter: brightness(0) invert(1); }
-.search-btn:hover, .search-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
 
-.access__btn {
-  width: auto; height: 40px; padding: 0 16px 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  font-size: 13.5px; letter-spacing: 0.04em;
-  transition: background-color 0.25s, border-color 0.25s;
-}
-.access__btn:hover, .access__btn[aria-expanded="true"] { background: var(--gold); border-color: var(--gold); }
+
+
+
+
+
 
 .menu-btn span { background: #fff; }
 .menu-btn { border-radius: 999px; }
 .menu-btn:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* Paneles desplegables: blancos, redondeados y con sombra amplia */
-.dropdown, .access__panel {
+.access__panel {
   top: calc(100% + (var(--hdr-h) - 40px) / 2 + 6px);
   border: 0; border-radius: 20px;
   filter: none; box-shadow: 0 24px 48px -16px rgba(5, 8, 22, 0.45), 0 0 0 1px rgba(8, 13, 37, 0.06);
 }
-.dropdown__trigger { border-radius: 12px; }
-.dropdown__item, .access__item { border-radius: 12px; }
+
+.access__item { border-radius: 12px; }
 .access__panel { width: auto; min-width: 290px; }
 .access__item { white-space: nowrap; padding-right: 20px; }
 
 /* Búsqueda abierta */
-.search-panel {
-  height: 200px;
-  background: rgba(9, 14, 34, 0.97);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.search-panel .search-bar { border: 0; background: #fff; border-radius: 999px; padding-left: 24px; }
+
+
 
 /* Botón destacado «Matrícula 2027» (dorado del sitio) */
 .cta-matricula {
@@ -190,10 +169,7 @@ html { -webkit-hyphens: none; hyphens: none; }
 }
 .mobile-menu__item.is-current { color: var(--gold-soft); }
 .mobile-menu__item.is-current > span { color: var(--gold-soft); }
-.mobile-menu__head {
-  margin: 28px 0 6px; font-size: 12px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft);
-}
+
 .mobile-menu__link {
   display: flex; align-items: center; gap: 12px; flex-shrink: 0;
   padding: 10px 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.88); text-decoration: none;
@@ -277,7 +253,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 .hero__media { position: absolute; inset: 0; overflow: hidden; display: block; }
 /* Anclada a la izquierda: si hay que recortar, se recorta el lado derecho y la zona oscura queda entera */
-.hero__img { object-position: left 62%; animation: hero-zoom 2.4s var(--ease) both; backface-visibility: hidden; }
+.hero__img { object-position: left 62%; animation: hero-zoom 1.4s var(--ease) both; backface-visibility: hidden; }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -303,7 +279,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .hero__actions .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
 
 /* Entrada de la portada (una sola vez) */
-.hero__content > * { animation: rise-in 0.9s var(--ease) both; }
+.hero__content > * { animation: rise-in 0.6s var(--ease) both; }
 .hero__content > :nth-child(1) { animation-delay: 0.15s; }
 .hero__content > :nth-child(2) { animation-delay: 0.25s; }
 .hero__content > :nth-child(3) { animation-delay: 0.35s; }
@@ -311,8 +287,8 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .hero__content > :nth-child(5) { animation-delay: 0.65s; }
 .hero__accent { animation-name: grow-x; transform-origin: left; }
 
-@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: none; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes hero-zoom { from { transform: scale(1.04); } to { transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* En computador las secciones suben sobre la portada, que queda quieta detrás */
@@ -329,7 +305,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .is-home .news-card__media { height: clamp(120px, 20vh, 210px); }
   .is-home .news-card--ext { gap: clamp(8px, 1.4vh, 14px); padding-bottom: clamp(14px, 2.4vh, 24px); }
   .is-home .news-card--ext .news-card__title { font-size: clamp(18px, 1.4vw, 22px); }
-  .is-home .panel--outline, .is-home .panel--map { min-height: clamp(190px, 30vh, 320px); }
+  
 
   /* Accesos rápidos: una pantalla exacta bajo el encabezado; los módulos llenan el resto */
   .is-home main > .section--modules {
@@ -356,14 +332,10 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .section--board .board-kid { height: 100%; width: auto; max-width: 30%; object-fit: contain; object-position: bottom; margin-bottom: 0; }
 
   /* Galería de Comunidad: una pantalla exacta bajo el encabezado */
-  main > .section--gallery {
-    height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
-    min-height: 560px; display: flex; flex-direction: column;
-    padding-top: clamp(24px, 5vh, 56px); padding-bottom: clamp(28px, 5vh, 56px);
-  }
-  .section--gallery > .container { flex: 1; min-height: 0; width: 100%; }
-  .section--gallery .gallery { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; }
-  .section--gallery .flip-tile { height: auto; min-height: 0; }
+  
+  
+  
+  
 
   /* El collage mide exactamente lo que queda bajo el encabezado */
   .section--collage {
@@ -534,7 +506,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .page-header__bg {
   position: absolute; inset: 0; z-index: -2;
   background-position: center; background-size: cover; background-repeat: no-repeat;
-  animation: hero-zoom 2.2s var(--ease) both;
+  animation: hero-zoom 1.4s var(--ease) both;
   backface-visibility: hidden;
 }
 .page-header::after {
@@ -544,7 +516,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
     linear-gradient(0deg, rgba(7, 11, 29, 0.6), rgba(7, 11, 29, 0) 60%);
 }
 .page-header__inner { gap: 14px; }
-.page-header__inner > * { animation: rise-in 0.8s var(--ease) both; }
+.page-header__inner > * { animation: rise-in 0.6s var(--ease) both; }
 .page-header__inner > :nth-child(2) { animation-delay: 0.1s; }
 .page-header__inner > :nth-child(3) { animation-delay: 0.2s; }
 .page-header__title { font-size: clamp(38px, 4vw, 56px); line-height: 1.1; }
@@ -578,21 +550,19 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   color: var(--gold); margin-bottom: 14px;
 }
 .eyebrow + .section__title::before { display: none; }
-.section__lead, .section__note { color: rgba(8, 13, 37, 0.78); }
+.section__lead { color: rgba(8, 13, 37, 0.78); }
 
 /* =========================================================
    Tarjetas: borde suave, sombra al pasar el mouse
    ========================================================= */
-.quick-card, .news-card, .doc-card, .event-card, .event-row, .panel--card, .panel--outline,
-.result-card, .form-card {
+.news-card,
+.doc-card,
+.form-card {
   border-color: var(--line);
   background: #fff;
 }
-.quick-card {
-  position: relative; overflow: hidden; height: 176px; padding: 26px 28px;
-  box-shadow: var(--shadow-soft);
-}
-.quick-card__label { font-size: 20px; }
+
+
 
 .news-card { padding: 0 0 24px; gap: 14px; box-shadow: var(--shadow-soft); }
 .news-card__img { height: 210px; border-radius: 0; object-fit: cover; transition: transform 0.6s var(--ease); }
@@ -602,7 +572,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .news-card { position: relative; }
 @media (hover: hover) {
   .news-card:hover .news-card__img { transform: scale(1.05); }
-  .quick-card:hover, .news-card:hover, .doc-card:hover, .result-card:hover, .event-card:hover {
+  .news-card:hover, .doc-card:hover {
     box-shadow: var(--shadow-lift);
   }
 }
@@ -612,24 +582,21 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .doc-card__file { border-radius: 10px; background: rgba(197, 125, 0, 0.08); font-weight: 700; }
 
 /* Paneles azules con degradado y brillo dorado */
-.panel--notice, .panel--admission, .panel--map, .metric--navy, .panel--error {
+.panel--notice, .panel--error {
   background: radial-gradient(120% 140% at 100% 0%, rgba(197, 125, 0, 0.22) 0%, rgba(197, 125, 0, 0) 42%),
               linear-gradient(135deg, var(--navy-2) 0%, var(--navy) 55%, var(--navy-deep) 100%);
   border: 0; box-shadow: var(--shadow-soft);
 }
 .panel { border-radius: var(--radius-2xl); padding: 40px; }
-.panel--admission .btn { background: var(--gold); margin-top: auto; }
-.panel--admission .btn:hover { background: #b06f00; box-shadow: none; }
-.panel--map .panel__maplink {
-  display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.5); text-decoration: none;
-}
-.panel--map .panel__maplink:hover { background: rgba(255, 255, 255, 0.1); }
 
-.metric { border-radius: var(--radius-2xl); }
-.metric:not(.metric--navy) { background: #fff; box-shadow: var(--shadow-soft); }
-.metric__value { font-size: 34px; }
-.metric__bars span { transform-origin: bottom; }
+
+
+
+
+
+
+
+
 
 /* =========================================================
    Collage de la comunidad (Inicio)
@@ -637,7 +604,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .section--collage { background: #fff; overflow: hidden; }
 .collage-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 64px; flex-wrap: wrap; }
 .collage-intro .section__title { max-width: 620px; }
-.collage-intro__side { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 360px; }
+
 .collage {
   display: grid; gap: 18px;
   grid-template-columns: repeat(12, 1fr);
@@ -647,8 +614,8 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
     "a a a a a a b b b d d e";
 }
 .collage__item { margin: 0; overflow: hidden; border-radius: var(--card-r); box-shadow: var(--shadow-soft); }
-.collage__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.collage__item:hover img { transform: scale(1.05); }
+.collage__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease); }
+.collage__item:hover img { transform: scale(1.04); }
 .collage__item--a { grid-area: a; }
 .collage__item--b { grid-area: b; }
 .collage__item--c { grid-area: c; }
@@ -658,22 +625,20 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* =========================================================
    Animaciones al aparecer en pantalla (se activan una vez y quedan quietas)
    ========================================================= */
-/* La lista de elementos es la misma que REVELAR en main.js */
-.js-motion :is(.section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title,
-  .grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *,
-  .contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img,
-  .filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single,
-  .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side,
+/* La lista de elementos es la misma que REVELAR en main.js.
+   Animación corta (0,5 s) y sin will-change: antes cada elemento reservaba
+   su propia capa en la tarjeta gráfica y la página se ponía lenta. */
+.js-motion :is(.section__title, .section__lead, .section__body, .eyebrow,
+  .grid > *, .modules > *, .steps > *, .mv-card, .panel, .board, .contact-grid > *, .search-bar--wide,
+  .level-hub__intro, .btn--block, .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side,
   .chips, .docs-grid > *, .docs-link, .contact-summary, .course-board) {
-  opacity: 0; transform: translate3d(0, 28px, 0);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
-  transition-delay: calc(var(--i, 0) * 80ms);
-  will-change: opacity, transform;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
 }
 .js-motion .is-visible { opacity: 1; transform: none; }
-.js-motion .is-done { will-change: auto; }
 
-.js-motion .section__title::before { transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease) 0.3s; }
+.js-motion .section__title::before { transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease) 0.15s; }
 .js-motion .section__title.is-visible::before { transform: scaleX(1); }
 
 /* Collage: una cortina azul se retira hacia arriba y la foto se asienta.
@@ -686,29 +651,27 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 .js-motion .collage__item::after {
   transform: scaleY(1);
-  transition: transform 0.9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 120ms);
-  will-change: transform;
+  transition: transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 .js-motion .collage__item img {
-  transform: scale(1.12);
-  transition: transform 1.2s var(--ease);
-  transition-delay: calc(var(--i, 0) * 120ms);
+  transform: scale(1.06);
+  transition: transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 .js-motion .collage.is-visible .collage__item::after { transform: scaleY(0); }
 .js-motion .collage.is-visible .collage__item img { transform: none; }
-.js-motion .collage.is-done .collage__item::after { will-change: auto; }
-.js-motion .collage.is-visible .collage__item:hover img { transform: scale(1.05); transition-delay: 0s; transition-duration: 0.8s; }
+.js-motion .collage.is-visible .collage__item:hover img { transform: scale(1.04); transition-delay: 0s; transition-duration: 0.45s; }
 
 /* Barras de las cifras: crecen desde abajo */
-.js-motion .metric__bars span { transform: scaleY(0); transition: transform 0.9s var(--ease); }
-.js-motion .metric__bars span:nth-child(2) { transition-delay: 0.12s; }
-.js-motion .metric__bars span:nth-child(3) { transition-delay: 0.24s; }
-.js-motion .metric.is-visible .metric__bars span { transform: none; }
+
+
+
+
 
 /* Diagrama: los conectores se dibujan */
-.js-motion .process__step + .process__step::before { transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + 0.3s); }
-.js-motion .process__step.is-visible + .process__step.is-visible::before { transform: none; }
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .collage__item::after { display: none; }
@@ -730,15 +693,15 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 /* =========================================================
    Galería de Comunidad, tablas y formularios
    ========================================================= */
-.flip-tile__inner, .flip-tile { border-radius: 24px; }
-.data-table { border-radius: 24px; box-shadow: var(--shadow-soft); border-color: var(--line); }
-.data-table tbody tr:nth-child(even) { background: #fafbfd; }
+
+
+
 .field__input, .select select { border-color: rgba(8, 13, 37, 0.28); transition: border-color 0.2s, box-shadow 0.2s; }
 .field__input:focus, .select select:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(197, 125, 0, 0.18); }
 .tab { border-radius: 999px; }
-.resource-block { background: #fff; border: 1px solid var(--line); border-radius: 24px; }
+
 .level-hub__intro { padding: 0; }
-.step, .soft-card, .info-box, .alert { border-radius: 22px; }
+.step { border-radius: 22px; }
 
 /* =========================================================
    Tablet y teléfono (misma regla que usa Lukas en javjos.cl)
@@ -746,12 +709,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
    ========================================================= */
 @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
   :root { --hdr-h: 64px; }
-  .site-header { background: rgba(9, 14, 34, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .site-header.is-scrolled, .site-header.is-solid {
-    background: rgba(9, 14, 34, 0.84);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
-  }
+  .site-header, .site-header.is-scrolled, .site-header.is-solid { background: rgba(9, 14, 34, 0.97); }
   .header-main { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
   /* La foto vertical tiene el cielo azul oscuro arriba: el texto va ahí.
      La portada llega hasta abajo de la pantalla, también detrás de la barra del
@@ -788,11 +746,11 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 
 @media (max-width: 767px) {
-  .announcement__spacer { display: none; }
+  
   /* El aviso en una sola línea: si no cabe, termina en «…» */
-  .announcement { padding: 0 4px 0 16px; }
-  .announcement__link > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .announcement__arrow { width: 28px; }
+  
+  
+  
   .brand__logo { width: 38px; height: 50px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
   .section--inner { padding-top: 48px; padding-bottom: 48px; }
@@ -804,9 +762,9 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .page-header__title { font-size: 34px; }
   .page-header__title::before { margin-bottom: 14px; }
   .collage { grid-template-rows: 200px 160px 160px; gap: 12px; }
-  .collage-intro__side { max-width: none; }
+  
   .news-card__img { height: 190px; }
-  .quick-card { height: 150px; }
+  
   .modules { gap: 12px; }
   .module { padding: 24px 14px; gap: 12px; border-radius: 22px; min-height: 132px; }
   .module__icon { width: 52px; height: 52px; border-radius: 16px; }
@@ -822,12 +780,12 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
   .board__title { font-size: 34px; }
   .board__text { font-size: 14.5px; }
   .news-card__media { height: 180px; }
-  .resource-block { padding: 22px 14px; }
-  .metric { min-width: 0; }
-  .metric__content { min-width: 0; }
-  .metric__value, .metric--navy .metric__value { font-size: 24px; }
-  .metric__bars, .metric--navy .metric__bars { width: 84px; height: 100px; }
-  .metric__bars span, .metric--navy .metric__bars span { width: 20px; }
+  
+  
+  
+  
+  
+  
 }
 
 /* =========================================================
@@ -846,15 +804,11 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 .link-more:hover > span[aria-hidden="true"] { transform: translateX(4px); }
 
 /* Contacto y ubicación: dos tarjetas iguales */
-.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-.contact-card {
-  display: flex; flex-direction: column; gap: 20px; min-width: 0;
-  padding: 36px; border-radius: var(--card-r); background: #fff; box-shadow: var(--shadow-soft);
-  color: var(--navy);
-}
-.contact-card__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
-.contact-card__text { margin-top: -10px; font-size: 16px; color: rgba(8, 13, 37, 0.75); }
-.contact-card__cta { margin-top: auto; align-self: flex-start; }
+
+
+
+
+
 .contact-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .contact-row { display: flex; align-items: center; gap: 16px; }
 .contact-row__icon {
@@ -864,7 +818,7 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 .contact-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .contact-row__label { font-size: 13px; letter-spacing: 0.02em; color: rgba(8, 13, 37, 0.6); }
-.contact-row__value, .contact-row a { font-size: 17px; color: var(--navy); overflow-wrap: anywhere; }
+.contact-row a { font-size: 17px; color: var(--navy); overflow-wrap: anywhere; }
 .contact-row a {
   align-self: flex-start; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -872,14 +826,10 @@ html { background-color: var(--navy-deep); }          /* lo que asoma al estirar
 }
 .contact-row a:hover { color: var(--gold); background-size: 100% 1px; }
 .contact-row:hover .contact-row__icon { background: var(--gold); color: #fff; }
-.contact-card__map { flex: 1 1 auto; min-height: 220px; border-radius: var(--card-r); overflow: hidden; background: var(--soft); }
-.contact-card__map iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; }
 
-@media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
-  .contact-cards { grid-template-columns: 1fr; }
-  .contact-card { padding: 28px; }
-  .contact-card__map { flex: none; height: 260px; min-height: 260px; }
-}
+
+
+
 
 /* =========================================================
    Banda azul del Inicio: Noticias → Vida escolar → Documentos.
@@ -1104,8 +1054,7 @@ html:has(.subnav) { scroll-padding-top: 0; }
 .mat-section { scroll-margin-top: calc(var(--header-h) + var(--subnav-h) - var(--land)); }
 .subnav {
   position: sticky; top: var(--header-h); z-index: 90;
-  background: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--line);
 }
 .subnav__inner {

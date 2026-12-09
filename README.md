@@ -45,35 +45,31 @@ python construir.py
 | El contenido de una página | `_fuente/paginas/<página>.html` |
 | Título, descripción para Google, ruta de navegación o encabezado azul | El bloque `<!-- ... -->` al inicio de cada archivo de `_fuente/paginas/` |
 | Colores, tipografías y medidas (base tomada de Figma) | `assets/css/styles.css` |
-| Rediseño: encabezado azul translúcido, portada a pantalla completa, collage, animaciones | `assets/css/diseno.css` (se carga después y manda) |
-| Foto de fondo del encabezado de una página | Línea `foto:` en el bloque de datos de la página |
-| Menús, pestañas, filtros, galería, formulario y buscador | `assets/js/main.js` |
+| Rediseño: encabezado azul, portada a pantalla completa, collage, animaciones | `assets/css/diseno.css` (va después y manda) |
+| Foto de fondo de los encabezados de página | `FOTO_ENCABEZADO` en `construir.py` |
+| Menús, pestañas, buscador de Documentos, collage, formulario | `assets/js/main.js` |
 
-Al construir también se actualiza el índice del buscador (`assets/js/indice-busqueda.js`).
+Al construir, `styles.css` + `diseno.css` se juntan y comprimen en `assets/css/sitio.css`, que es el único CSS que cargan las páginas. No editar `sitio.css` a mano.
 
 ## Páginas
 
 | Figma | Archivo | Funciones |
 |---|---|---|
-| P01 Inicio | index.html | Barra de admisión que se puede cerrar |
+| P01 Inicio | index.html | Portada, accesos, noticias que rotan de a 3 y pizarra de avisos |
 | P02 Conócenos | (eliminada: Historia) | — |
 | P03 Nuestro Proyecto | (eliminada; nuestro-proyecto.html redirige a Misión y visión) | — |
 | P04 Básica y Media | basica-y-media.html | Pestañas Básica / Media. Lista plegable: se toca el curso y aparecen Horario y Útiles escolares. Electivas 2027 en lista fija |
 | P05 Admisión | (eliminada; admision.html redirige a Matrícula) | — |
 | P06 Comunidad | comunidad.html | Banda azul: Noticias de educación (rotan de a 3) y collage de 6 fotos que se amplían al tocarlas |
-| P07 Noticias | noticias.html | Filtros por año y categoría |
-| P08 Detalle de noticia | noticia.html | — |
-| P09 Calendario escolar | calendario-escolar.html | — |
-| P10 Información útil | informacion-util.html | — |
+| P07–P10 Noticias, Detalle, Calendario, Información útil | (eliminadas el 09-12-2026) | — |
 | P11 Documentos | documentos.html | Buscador por texto + categorías (Matrícula 2027, Reglamentos 2026, Protocolos, Planes y programas) |
 | P12 Contacto | contacto.html | Formulario Web3Forms (envío sin salir de la página), datos y mapa |
-| P13 Resultados de búsqueda | busqueda.html | Buscador sobre todas las páginas |
+| P13 y P15 Búsqueda / Sin resultados | (eliminadas el 09-12-2026) | — |
 | P14 Página no encontrada | 404.html | Se muestra sola en Firebase, Netlify o Cloudflare Pages |
-| P15 Sin resultados | busqueda.html | Aparece cuando la búsqueda no encuentra nada |
 | P16 Misión y visión | mision-y-vision.html | — |
-| P17 Matrícula 2027 | matricula-2027.html | Rediseñada el 08-12-2026 (ver abajo). `matricula-2026.html` redirige aquí |
-| P18 Estudiantes · Reglamentos y Becas | estudiantes.html | — |
-| Estados del encabezado | todas | Desplegable Documentos, búsqueda abierta y menú del teléfono |
+| P17 Matrícula 2027 | matricula-2027.html | Rediseñada el 08-12-2026 (ver abajo) |
+| P18 Estudiantes · Reglamentos y Becas | (eliminada el 09-12-2026) | — |
+| Estados del encabezado | todas | Desplegable Documentos y menú del teléfono |
 
 ## Contenido pendiente (viene así desde Figma)
 
@@ -101,7 +97,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 ## Portada nueva (08-12-2026)
 
-- **Fotos:** `assets/img/hero-fachada.jpg` (horizontal, computador) y `assets/img/hero-fachada-vertical.jpg` (teléfono y tablet en vertical), editadas por Lukas. Las versiones sin comprimir quedan en `originales/`, que no se sube a GitHub.
+- **Fotos:** `assets/img/hero-fachada.webp` (horizontal, computador) y `assets/img/hero-fachada-vertical.webp` (teléfono y tablet en vertical), editadas por Lukas. Las versiones sin comprimir quedan en `originales/`, que no se sube a GitHub.
 - **Textos:** «Educación integral, cercana y con propósito» y «Enseñanza Básica y Media · Formación científico-humanista · Integración de estudiantes con NEE».
 - **Botón principal:** «Matrícula 2027», que lleva a `matricula-2027.html`.
 - **Alto (actualizado 08-12):** la portada ocupa la pantalla completa, con el texto centrado en alto y sin pasar del 40 % del ancho (la zona oscura de la foto). La foto queda anclada a la izquierda para no recortar esa zona.
@@ -127,7 +123,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 - Son noticias de otras fuentes que afectan a la educación. Se editan en `_fuente/noticias.json` (título, resumen, categoría, año, medio, enlace, foto e ícono) y se construye.
 - **Inicio:** muestra 3 y rotan solas cada 9 segundos, solo cuando la sección está a la vista y sin el mouse encima. También se puede cambiar de grupo con las rayitas de arriba a la derecha.
-- **noticias.html:** muestra todas, con filtros por año y categoría.
+- **Comunidad:** muestra las mismas noticias, también de a 3.
 - **Fotos:** se muestran enlazadas desde el medio (no se copian al sitio), con su nombre y un enlace a la nota original. Si una foto deja de cargar, aparece una ilustración en azul con un ícono. [PENDIENTE] Para uso definitivo, conviene confirmar con cada medio o usar fotos propias.
 - Los resúmenes son propios, basados en las notas que entregó Lukas.
 
@@ -140,14 +136,14 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 - Inicio más minimalista (desde la pizarra hasta Contacto): todo sobre fondo blanco continuo, mismo encabezado (línea dorada + título, sin bajadas), mismas tarjetas (radio `--card-r` 24 px, sin borde, sombra suave). «Vida escolar» pasó de fondo azul a blanco.
 - Banda azul (clase `section--blue`): Noticias, Vida escolar y Documentos comparten un degradado continuo de azul medio (#1b2759) a azul profundo, con tarjetas azul translúcido y acentos dorados. La pizarra (arriba) y Contacto (abajo) quedan en blanco.
 - Pie de página (en `_fuente/base.html`, todas las páginas): grilla de 4 columnas (marca + contacto | Institución | Comunidad | Ayuda), filas con ícono para dirección (Google Maps), teléfono y correo, «Matrícula» en Ayuda y línea fina antes del ©. Se quitaron «Privacidad» y «Accesibilidad» porque esas páginas no existen. El año lo pone main.js solo.
-- Pizarra vacía: lleva el isologo del colegio en color tiza (`assets/img/isologo-tiza.png`, hecho desde `logo-sme.png`: lo blanco queda en tiza y el azul transparente).
+- Pizarra vacía: lleva el isologo del colegio en color tiza (`assets/img/isologo-tiza.webp`, hecho desde `logo-sme.webp`: lo blanco queda en tiza y el azul transparente).
 - Encabezado: CONÓCENOS ya no despliega un menú; lleva directo a Misión y visión (igual en el menú del teléfono, el pie y el botón «Conoce el colegio»). La página de Historia (`conocenos.html`) se eliminó.
-- Misión y visión: sin encabezado de foto. A la izquierda, la foto de dos estudiantes (`assets/img/mision-vision.jpg`; original en `originales/`) como tarjeta 3D fija: inclinada, con placa azul y marco dorado detrás, sin movimiento con el scroll ni con el mouse. El isologo blanco va translúcido sobre la foto, abajo a la derecha. A la derecha, Misión y Visión en tarjetas azules con texto justificado que suben al bajar. En teléfono la foto queda fija arriba y las tarjetas pasan por encima.
+- Misión y visión: sin encabezado de foto. A la izquierda, la foto de dos estudiantes (`assets/img/mision-vision.webp`; original en `originales/`) como tarjeta 3D fija: inclinada, con placa azul y marco dorado detrás, sin movimiento con el scroll ni con el mouse. El isologo blanco va translúcido sobre la foto, abajo a la derecha. A la derecha, Misión y Visión en tarjetas azules con texto justificado que suben al bajar. En teléfono la foto queda fija arriba y las tarjetas pasan por encima.
 - En páginas sin foto de portada el encabezado es sólido desde el inicio.
 - Pizarra: sin el rótulo «Información del mes», solo la estrella (sin destellos), marco azul fino con filo dorado y sin bandeja de tizas.
 - Noticias: la tarjeta muestra «Categoría · Medio», título y resumen de 2 líneas (se quitó «Leer en…»).
 - Contacto y ubicación: filas con ícono (teléfono, correo, horario), botón «Contáctanos» dentro de la tarjeta y mapa de Google embebido. [PENDIENTE] Horario de secretaría: colegiosme.cl no lo publica (solo el de matrícula), quedó «[POR VALIDAR]». Sin WhatsApp porque el colegio no publica uno.
-- Documentos destacados del Inicio (09-12-2026): los 3 PDF de Matrícula 2027 en colegiosme.cl + «Ver todos los documentos →». Se editan en `_fuente/paginas/index.html`. Los PDF de `assets/docs/` ya no se enlazan.
+- Documentos destacados del Inicio (09-12-2026): los 3 PDF de Matrícula 2027 en colegiosme.cl + «Ver todos los documentos →». Se editan en `_fuente/paginas/index.html`. La carpeta `assets/docs/` se eliminó (sus PDF ya no se enlazaban).
 - Encabezado (08-12-2026): al bajar queda azul marino semitransparente con desenfoque de 12 px y sombra suave. Menú: Conócenos, Básica y Media y Comunidad (se quitaron «Nuestro proyecto» y «Admisión»; sus páginas se borraron y las direcciones antiguas redirigen). Sin lupa. Botón dorado «Matrícula 2027» → `matricula-2027.html`, con anillo claro cuando es la página actual. En el teléfono: ícono de teléfono (`tel:+56225382564`) y panel lateral que entra desde la derecha.
 - Documentos ▾ (antes «Accesos», 09-12-2026): Proyecto Educativo (PEI) 2026, Reglamento interno 2026 y Manual de convivencia 2026 (PDF en otra pestaña), Protocolos (documentos.html#protocolos) y «Ver todos los documentos →».
 - Matrícula 2027 (08-12-2026): página `matricula-2027.html` con datos de colegiosme.cl y de la Ficha de Inscripción y Contrato 2027 (verificados el 08-12-2026). `matricula-2026.html` y `admision.html` redirigen a ella. Contiene: botones en el encabezado (ficha en PDF y «Ver mi fecha»), barra de secciones fija bajo el encabezado, pasos, 3 descargas en PDF, calendario por curso, valores 2027 en dos tarjetas, «Qué llevar» y datos para transferencia con botones de copiar (el RUT se copia sin puntos: `65154806-3`).
@@ -163,10 +159,6 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 ## Decisiones de la programación
 
 - **Formulario de contacto:** no hay servidor. Al enviar, revisa los campos y abre el programa de correo de la persona con el mensaje listo para info@colegiosme.cl. [PROPUESTA] Más adelante se puede conectar a un servicio de formularios o a Firebase.
-- **Filtros de Noticias:** las opciones salen de los datos de cada tarjeta (`data-anio` y `data-categoria`). Hoy están vacíos, así que solo aparece «Filtrar por…». Al cargar noticias reales, completa esos datos y los filtros se llenan solos.
-- **Buscador:** busca en el texto de todas las páginas, sin servidor. La lupa del encabezado se quitó (08-12-2026); la página `busqueda.html` sigue funcionando, pero solo se llega desde la página 404.
-- **Galería:** las cuatro fotos giran en cascada cada 5 segundos, así nunca se repite una. Se detiene al pasar el mouse y no gira si la persona pidió reducir el movimiento.
-- **Barra de admisión:** se muestra en Inicio y en Admisión, como en Figma. En las demás páginas aparece cerrada.
 - **Rutas de navegación:** Figma dice «Inicio › Sección › …». Se usaron rutas reales, por ejemplo «Inicio › Admisión › Matrícula 2026».
 - **Menú completo:** se muestra desde 1101 px de ancho (Conócenos, Básica y Media, Comunidad, Documentos ▾, Contacto, botón «Matrícula 2027» e ícono de teléfono; entre 1101 y 1320 px se achican las separaciones, no la letra). Bajo eso: botón «Matrícula 2027», ícono de teléfono y menú de hamburguesa con panel lateral.
 - [INFERENCIA] Figma no define los efectos al pasar el mouse, la portada en tablet ni los colores de error y éxito del formulario. Se eligieron valores sobrios, coherentes con el diseño.
@@ -183,7 +175,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 ## Comunidad, Básica y Media, Contacto y menú (09-12-2026)
 
-- Aviso «Admisión abierta 2027» quitado del Inicio (se activa con `aviso: si` en los datos de una página, si algún día se quiere volver a mostrar).
+- Aviso «Admisión abierta 2027» quitado del Inicio (el código del aviso se eliminó en la depuración del 09-12-2026).
 - Menú del teléfono: solo «Documentos» lleva flecha (es el único que se despliega).
 - Contacto: en computador el formulario y el mapa caben en una pantalla; Nombre/Correo y Teléfono/Motivo van de a dos por fila.
 - Comunidad: fondo azul como el Inicio. Noticias de educación (las mismas de `_fuente/noticias.json`) y collage «Vida escolar» con 6 fotos; al tocar una se ve completa en su formato original, con flechas, deslizar con el dedo y Escape para cerrar. Se quitaron Noticias recientes y Próximas actividades.
@@ -191,7 +183,7 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 
 ## Ajustes 09-12-2026 (segunda ronda)
 
-- Portadas de todas las páginas internas: la foto del colegio (`hero-fachada.jpg`, valor `FOTO_ENCABEZADO` en `construir.py`). Ya no se usa `foto:` en las páginas.
+- Portadas de todas las páginas internas: la foto del colegio (`hero-fachada.webp`, valor `FOTO_ENCABEZADO` en `construir.py`). Ya no se usa `foto:` en las páginas.
 - Galería de Comunidad: sin zoom por doble toque en los botones y sin el recuadro oscuro del navegador al tocar; la foto se hunde levemente con un borde dorado antes de ampliarse.
 - Comunidad: el azul continúa detrás de las esquinas redondeadas de la portada y del pie (sin huecos blancos).
 - Conócenos: Misión y Visión justificadas también en teléfono.
@@ -200,5 +192,18 @@ Pedido por Lukas después de la primera versión fiel a Figma:
 ## Ajustes 09-12-2026 (tercera ronda)
 
 - Inicio, Accesos rápidos: «Conócenos» reemplaza a «Calendario escolar».
-- Pie de página: Institución (Conócenos, Básica y Media, Documentos) · Comunidad (Noticias de educación, Vida escolar) · Ayuda (Matrícula 2027, Contacto). Sin Calendario ni Información Útil. Las páginas `calendario-escolar.html`, `informacion-util.html`, `noticias.html` y `estudiantes.html` siguen existiendo pero ya no tienen enlaces desde el menú ni el pie.
+- Pie de página: Institución (Conócenos, Básica y Media, Documentos) · Comunidad (Noticias de educación, Vida escolar) · Ayuda (Matrícula 2027, Contacto). Sin Calendario ni Información Útil. Las páginas sin enlaces se eliminaron en la depuración (ver abajo).
 - Contacto: el cuadro «Mensaje» ya no se puede estirar; «Motivo» es una lista desplegable propia (clases `pick__…` en `diseno.css` y `main.js`) con teclado (flechas, Enter, Escape). El `<select>` original sigue oculto y es el que se envía.
+
+## Depuración y velocidad (09-12-2026)
+
+Pedido de Lukas: quitar todo lo que no se usa y que la página no se sienta lenta. El sitio se ve y funciona igual.
+
+- **Páginas eliminadas** (no tenían enlaces): busqueda, calendario-escolar, estudiantes, informacion-util, noticia, noticias y las redirecciones admision, matricula-2026 y nuestro-proyecto. También el índice del buscador (`indice-busqueda.js`), la carpeta `assets/docs/` y 11 imágenes que nadie usaba. La página 404 ahora enlaza a Documentos y Contacto.
+- **`construir.py`:** sin aviso de admisión, sin `foto:`, sin índice de búsqueda ni filtros de noticias. Las páginas se marcan como no indexables con `indexar: no`.
+- **CSS:** se borraron ~270 reglas de partes que ya no existen (barra de aviso, buscador, menús antiguos, galería giratoria, tarjetas y paneles viejos). Ahora se descarga un solo archivo comprimido (`sitio.css`).
+- **JavaScript:** fuera la barra de aviso, filtros, galería giratoria, buscador del sitio y contadores animados.
+- **Animaciones:** el encabezado ya no usa desenfoque de fondo (`backdrop-filter`), que se recalculaba en cada cuadro del scroll y era la principal causa de tirones; ahora es azul casi sólido al bajar. Las apariciones duran 0,5 s (antes 0,75–1,2 s) y recorren 16 px (antes 28 px); la portada hace su acercamiento en 1,4 s (antes 2,2–2,4 s); se quitó `will-change` de todos los elementos que aparecen (reservaba memoria gráfica para cada uno).
+- **Imágenes:** fotos y logos pasados a WebP con la misma resolución (1,55 MB → 1,0 MB). Ícono de pestaña propio y pequeño (`favicon.png`). Los originales de alta calidad quedan en `originales/` (fuera del repositorio) o en el historial de git.
+- **Fuentes:** Merriweather sin el eje óptico y Caveat solo en el grosor que se usa.
+

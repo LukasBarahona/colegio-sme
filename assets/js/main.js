@@ -4,14 +4,12 @@
 
   var root = document.documentElement;
   var header = document.getElementById("site-header");
-  var announcement = document.getElementById("announcement");
-  var closeAnnouncement = document.getElementById("announcement-close");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =======================================================
      Encabezado fijo
      ======================================================= */
-  // Alto real del encabezado (barra de admisión + menú + borde). Se usa para dejar
+  // Alto real del encabezado (menú + borde). Se usa para dejar
   // espacio arriba en la portada, en los encabezados de página y en el collage.
   // El encabezado no cambia de alto al bajar, así que basta con medirlo.
   function syncHeaderHeight() {
@@ -40,25 +38,10 @@
   measure();
   applyScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { measure(); onScroll(); });
+  window.addEventListener("resize", function () { syncHeaderHeight(); measure(); onScroll(); });
   window.addEventListener("load", function () { measure(); onScroll(); });
 
-  // Barra de admisión: se puede cerrar y queda cerrada durante la sesión
-  if (announcement) {
-    try {
-      if (sessionStorage.getItem("sme-aviso-cerrado") === "1") announcement.hidden = true;
-    } catch (e) { /* almacenamiento no disponible */ }
-
-    closeAnnouncement.addEventListener("click", function () {
-      announcement.hidden = true;
-      try { sessionStorage.setItem("sme-aviso-cerrado", "1"); } catch (e) {}
-      syncHeaderHeight();
-      measure();
-    });
-  }
-
   syncHeaderHeight();
-  measure();
 
   // Si se llega con un ancla (#horarios), el navegador baja antes de que el
   // encabezado esté medido: se vuelve a ubicar la sección con la medida real.
@@ -68,7 +51,7 @@
       // El bloque de destino aparece sin animación: así no está desplazado
       // cuando el navegador calcula a dónde bajar.
       anchorTarget.style.transition = "none";
-      anchorTarget.classList.add("is-visible", "is-done");
+      anchorTarget.classList.add("is-visible");
       void anchorTarget.offsetHeight;
       anchorTarget.style.transition = "";
       // Posición real del bloque (offsetTop no incluye el desplazamiento de la animación de aparición)
@@ -82,7 +65,6 @@
       window.addEventListener("load", function () { setTimeout(reAnchor, 60); }, { once: true });
     }
   }
-  window.addEventListener("resize", syncHeaderHeight);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   /* =======================================================
@@ -174,15 +156,6 @@
   window.matchMedia("(min-width: 1101px)").addEventListener("change", function (mq) {
     var menu = find("menu");
     if (mq.matches && menu && isOpen(menu)) setOpen(menu, false);
-  });
-
-  /* =======================================================
-     Enlaces que todavía no tienen destino
-     ======================================================= */
-  document.querySelectorAll("[data-pendiente]").forEach(function (el) {
-    el.addEventListener("click", function (ev) { ev.preventDefault(); });
-    el.title = el.getAttribute("data-pendiente");
-    el.setAttribute("aria-disabled", "true");
   });
 
   /* =======================================================
@@ -303,48 +276,6 @@
   });
 
   /* =======================================================
-     Filtros por año y categoría (Noticias y Documentos)
-     ======================================================= */
-  document.querySelectorAll("[data-filters]").forEach(function (box) {
-    var name = box.getAttribute("data-filters");
-    var list = document.querySelector('[data-filter-list="' + name + '"]');
-    var empty = document.querySelector('[data-filter-empty="' + name + '"]');
-    if (!list) return;
-    var items = Array.prototype.slice.call(list.children);
-    var selects = Array.prototype.slice.call(box.querySelectorAll("select[data-filter]"));
-
-    // Las opciones salen de los datos de cada tarjeta (data-anio, data-categoria)
-    selects.forEach(function (sel) {
-      var key = sel.getAttribute("data-filter");
-      var values = [];
-      items.forEach(function (it) {
-        var v = (it.getAttribute("data-" + key) || "").trim();
-        if (v && values.indexOf(v) === -1) values.push(v);
-      });
-      values.sort(function (a, b) { return key === "anio" ? b.localeCompare(a) : a.localeCompare(b, "es"); });
-      values.forEach(function (v) {
-        var opt = document.createElement("option");
-        opt.value = v; opt.textContent = v;
-        sel.appendChild(opt);
-      });
-      if (!values.length) sel.title = "Aún no hay publicaciones con este dato";
-    });
-
-    function apply() {
-      var shown = 0;
-      items.forEach(function (it) {
-        var ok = selects.every(function (sel) {
-          return !sel.value || (it.getAttribute("data-" + sel.getAttribute("data-filter")) || "") === sel.value;
-        });
-        it.hidden = !ok;
-        if (ok) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    }
-    selects.forEach(function (sel) { sel.addEventListener("change", apply); });
-  });
-
-  /* =======================================================
      Documentos: buscador por texto + categorías
      ======================================================= */
   var docsBox = document.querySelector("[data-docs]");
@@ -392,53 +323,6 @@
       });
     });
   }
-
-  /* =======================================================
-     Galería: las cuatro fotos giran en cascada y avanzan juntas
-     (así nunca se repite una foto en pantalla)
-     ======================================================= */
-  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
-    var tiles = Array.prototype.slice.call(gallery.querySelectorAll(".flip-tile"));
-    if (tiles.length < 2 || reduceMotion) return;
-    var slides = tiles.map(function (t) {
-      var img = t.querySelector("img");
-      return { src: img.getAttribute("src"), alt: img.getAttribute("alt"), label: t.querySelector("figcaption").textContent };
-    });
-    var state = tiles.map(function (t, i) { return i; });
-    var timer = null;
-
-    function round() {
-      tiles.forEach(function (t, i) { setTimeout(function () { flip(i); }, i * 160); });
-    }
-
-    function flip(i) {
-      var tile = tiles[i];
-      state[i] = (state[i] + 1) % slides.length;
-      var s = slides[state[i]];
-      tile.classList.add("is-flipping");
-      setTimeout(function () {
-        var img = tile.querySelector("img");
-        img.src = s.src; img.alt = s.alt;
-        tile.querySelector("figcaption").textContent = s.label;
-        tile.classList.remove("is-flipping");
-      }, 450);
-    }
-
-    function start() {
-      if (timer) return;
-      timer = setInterval(round, 5000);
-    }
-    function stop() { clearInterval(timer); timer = null; }
-
-    // Solo gira mientras la galería está a la vista y nadie la apunta con el mouse
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
-      }, { threshold: 0.3 }).observe(gallery);
-    } else { start(); }
-    gallery.addEventListener("mouseenter", stop);
-    gallery.addEventListener("mouseleave", start);
-  });
 
   /* =======================================================
      Formulario de contacto (Web3Forms)
@@ -525,80 +409,6 @@
   }
 
   /* =======================================================
-     Buscador del sitio (busqueda.html)
-     ======================================================= */
-  var searchList = document.querySelector("[data-search-list]");
-  if (searchList && window.SME_INDICE) {
-    var params = new URLSearchParams(location.search);
-    var q = (params.get("q") || "").trim();
-    var input = document.getElementById("q-pagina");
-    var resultsBox = document.querySelector("[data-search-results]");
-    var emptyBox = document.querySelector("[data-search-empty]");
-    var count = document.querySelector("[data-search-count]");
-    var title = document.querySelector("[data-search-title]");
-    var lead = document.querySelector("[data-search-lead]");
-    var heading = document.querySelector("[data-search-heading]");
-    if (input) input.value = q;
-
-    var norm = function (s) {
-      return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    };
-    var escapeHtml = function (s) {
-      return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
-    };
-
-    if (q) {
-      var terms = norm(q).split(/\s+/).filter(function (t) { return t.length > 1; });
-      var results = [];
-      window.SME_INDICE.forEach(function (page) {
-        var hayTitle = norm(page.titulo);
-        var hay = norm(page.titulo + " " + page.descripcion + " " + page.texto);
-        var score = 0;
-        var all = terms.every(function (t) {
-          var n = hay.split(t).length - 1;
-          if (!n) return false;
-          score += n + (hayTitle.indexOf(t) > -1 ? 10 : 0);
-          return true;
-        });
-        if (all && terms.length) results.push({ page: page, score: score });
-      });
-      results.sort(function (a, b) { return b.score - a.score; });
-
-      if (results.length) {
-        resultsBox.hidden = false;
-        count.textContent = results.length === 1 ? "1 resultado para «" + q + "»." : results.length + " resultados para «" + q + "».";
-        results.forEach(function (r) {
-          var p = r.page;
-          // Extracto alrededor de la primera coincidencia
-          var plain = p.texto;
-          var idx = norm(plain).indexOf(terms[0]);
-          var from = Math.max(0, idx - 80);
-          var excerpt = (from > 0 ? "…" : "") + plain.slice(from, from + 220) + (plain.length > from + 220 ? "…" : "");
-          var safe = escapeHtml(excerpt);
-          terms.forEach(function (t) {
-            var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
-            safe = safe.replace(re, "<mark>$1</mark>");
-          });
-          var a = document.createElement("a");
-          a.className = "result-card";
-          a.href = p.url;
-          a.innerHTML = '<span class="result-card__title">' + escapeHtml(p.titulo) + "</span>" +
-            '<span class="result-card__text">' + safe + "</span>";
-          searchList.appendChild(a);
-        });
-      } else {
-        emptyBox.hidden = false;
-        if (title) title.textContent = "Sin resultados";
-        if (lead) lead.textContent = "No encontramos coincidencias para «" + q + "».";
-        if (heading) heading.textContent = "Buscar nuevamente";
-        document.title = "Sin resultados · Colegio Santa Margarita de Escocia";
-      }
-    } else if (input) {
-      input.focus();
-    }
-  }
-
-  /* =======================================================
      Pizarra: pizarra limpia si no hay avisos
      ======================================================= */
   document.querySelectorAll("[data-board]").forEach(function (board) {
@@ -638,7 +448,7 @@
         items.forEach(function (it, n) {
           var on = Math.floor(n / size) === g;
           it.hidden = !on;
-          if (on) it.classList.add("is-visible", "is-done");
+          if (on) it.classList.add("is-visible");
         });
         dots.forEach(function (d, n) { d.setAttribute("aria-current", String(n === g)); });
         current = g;
@@ -685,36 +495,22 @@
      Cada elemento aparece una sola vez y luego queda quieto.
      La lista es la misma que en diseno.css.
      ======================================================= */
-  var REVELAR = ".section__title, .section__lead, .section__note, .section__body, .eyebrow, .subsection__title, " +
-    ".grid > *, .modules > *, .doc-list > *, .event-list > *, .steps > *, .soft-grid > *, .result-list > *, .gallery > *, " +
-    ".contact-grid > *, .contact-cards > *, .mv-card, .panel, .board, .resource-block, .process__step, .data-table, .alert, .info-box, .mv__block, .mv__img, " +
-    ".filters, .level-hub__intro, .cta, .collage-intro__side, .search-bar--wide, .btn--block, .article-img, .doc-card--single, " +
-    ".dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side, " +
+  var REVELAR = ".section__title, .section__lead, .section__body, .eyebrow, " +
+    ".grid > *, .modules > *, .steps > *, .mv-card, .panel, .board, .contact-grid > *, .search-bar--wide, " +
+    ".level-hub__intro, .btn--block, .dl-grid > *, .price-grid > *, .checklist > *, .cal-table, .bank, .pay__side, " +
     ".chips, .docs-grid > *, .docs-link, .contact-summary, .course-board";
-
-  function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    if (isNaN(target)) return;
-    var start = null, dur = 1400;
-    function step(t) {
-      if (start === null) start = t;
-      var p = Math.min(1, (t - start) / dur);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    el.textContent = "0";
-    requestAnimationFrame(step);
-  }
 
   if (root.classList.contains("js-motion")) {
     window.SME_MOTION = true;
     var items = Array.prototype.slice.call(document.querySelectorAll(REVELAR))
       .filter(function (el) { return !el.closest(".site-header, .page-header, .hero, .footer"); });
 
-    // Retraso escalonado entre hermanos (máximo 6 pasos)
+    // Retraso escalonado entre hermanos (máximo 4 pasos)
+    var prev = null, paso = 0;
     items.forEach(function (el) {
-      var sibs = Array.prototype.filter.call(el.parentNode.children, function (s) { return items.indexOf(s) > -1; });
-      el.style.setProperty("--i", Math.min(sibs.indexOf(el), 6));
+      paso = prev && prev.parentNode === el.parentNode ? paso + 1 : 0;
+      if (paso) el.style.setProperty("--i", Math.min(paso, 4));
+      prev = el;
     });
 
     // Collage: cada foto con su propio retraso para que se descubran en cascada
@@ -725,12 +521,7 @@
 
     var targets = items.concat(collages);
 
-    function show(el) {
-      el.classList.add("is-visible");
-      el.querySelectorAll("[data-count]").forEach(countUp);
-      // Terminada la animación se libera la capa reservada en la tarjeta gráfica
-      setTimeout(function () { el.classList.add("is-done"); }, 2200);
-    }
+    function show(el) { el.classList.add("is-visible"); }
 
     // Lo que ya está a la vista al cargar aparece de inmediato (con su escalonado)
     var vh = window.innerHeight;

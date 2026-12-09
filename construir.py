@@ -11,18 +11,19 @@ Uso (desde esta carpeta):
       titulo: Conócenos
       descripcion: Texto para Google (1 o 2 frases).
       menu: conocenos            (conocenos | basica | comunidad | documentos | contacto | matricula)
-      aviso: si                  (muestra la barra de Admisión 2027)
       migas: Inicio=index.html > Conócenos
       h1: Conócenos
       bajada: Historia, identidad institucional, equipo e infraestructura.
-      foto: assets/img/comunidad-escolar.jpg   (foto de fondo del encabezado; opcional)
       acciones: Descargar ficha=https://…/ficha.pdf > Ver mi fecha=#calendario
                                  (botones bajo la bajada; el primero va dorado; opcional)
-      buscar: no                 (no incluir esta página en el buscador)
+      indexar: no                (Google no la muestra; solo la 404)
+      base: raiz                 (solo la 404: rutas desde la raíz del sitio)
 
+- Los estilos se editan en assets/css/styles.css (base) y assets/css/diseno.css
+  (diseño actual, va después). Al construir se juntan y comprimen en
+  assets/css/sitio.css, que es el único que cargan las páginas.
 - El resultado son archivos .html normales en esta carpeta. No editar esos
   archivos a mano: los cambios se pierden la próxima vez que se construye.
-- También genera assets/js/indice-busqueda.js para el buscador del sitio.
 """
 
 import hashlib
@@ -48,17 +49,6 @@ RUTA_PUBLICA = "/colegio-sme/"
 # entrega web3forms.com al registrar el correo del colegio; luego correr construir.py.
 # Mientras diga WEB3FORMS_ACCESS_KEY, el formulario no envía y muestra el aviso de error.
 WEB3FORMS_ACCESS_KEY = "WEB3FORMS_ACCESS_KEY"
-
-AVISO = """    <div class="announcement" id="announcement">
-      <span class="announcement__spacer" aria-hidden="true"></span>
-      <a class="announcement__link" href="matricula-2027.html">
-        <span>Admisión <span class="num">2027</span> abierta · Revisa fechas y Requisitos</span>
-        <img class="announcement__arrow" src="assets/img/link-indicator.svg" width="48" height="7" alt="">
-      </a>
-      <button class="announcement__close" type="button" id="announcement-close" aria-label="Cerrar aviso de admisión">X</button>
-    </div>
-"""
-
 
 def leer(ruta):
     with io.open(ruta, encoding="utf-8") as f:
@@ -108,7 +98,8 @@ def migas(texto):
     )
 
 
-FOTO_ENCABEZADO = "assets/img/hero-fachada.jpg"
+# Foto de fondo del encabezado de todas las páginas internas (la fachada del colegio)
+FOTO_ENCABEZADO = "assets/img/hero-fachada.webp"
 
 
 def botones(texto):
@@ -128,13 +119,13 @@ def botones(texto):
             + "\n          ".join(items) + "\n        </div>\n")
 
 
-def encabezado(h1, bajada, rutas, foto, acciones=""):
+def encabezado(h1, bajada, rutas, acciones=""):
     """Encabezado de las páginas internas: foto de fondo, ruta de navegación, título y botones."""
     if not h1:
         return ""
     return (
         '    <section class="page-header">\n'
-        f'      <div class="page-header__bg" style="background-image: url(\'{foto or FOTO_ENCABEZADO}\')" aria-hidden="true"></div>\n'
+        f'      <div class="page-header__bg" style="background-image: url(\'{FOTO_ENCABEZADO}\')" aria-hidden="true"></div>\n'
         '      <div class="page-header__inner">\n'
         f"{rutas}"
         f'        <h1 class="page-header__title">{h1}</h1>\n'
@@ -145,18 +136,11 @@ def encabezado(h1, bajada, rutas, foto, acciones=""):
     )
 
 
-def texto_plano(contenido):
-    sin_scripts = re.sub(r"<(script|style)\b.*?</\1>", " ", contenido, flags=re.S)
-    sin_comentarios = re.sub(r"<!--.*?-->", " ", sin_scripts, flags=re.S)
-    plano = html.unescape(re.sub(r"<[^>]+>", " ", sin_comentarios))
-    return re.sub(r"\s+", " ", plano).strip()
-
-
 # ---------- Noticias de educación (_fuente/noticias.json) ----------
 # Cada noticia: titulo, resumen, categoria, anio, fuente, enlace, imagen (puede ir
 # vacía) e icono (seguridad | tecnologia | colegio | superior | matricula | calendario).
 # La foto se muestra enlazada desde el medio, con su nombre y un enlace a la nota.
-# En el Inicio se ven de a 3 y rotan; en noticias.html se ven todas.
+# En el Inicio y en Comunidad se ven de a 3 y rotan.
 ICONOS_NOTICIA = {
     "seguridad": '<path d="M12 3c2.5 3 5 5.2 5 9a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-5 .2 1.8 1 3 2.3 3.4C11 8.6 11.3 5.6 12 3Z"/>',
     "tecnologia": '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M9 9.5h2m2 0h2M9 12.5h6"/>',
@@ -185,7 +169,7 @@ def tarjetas_noticias(visibles=None):
                 f'referrerpolicy="no-referrer" data-news-img>') if item.get("imagen") else ""
         filas.append(
             f'          <a class="news-card news-card--ext" href="{e["enlace"]}" target="_blank" rel="noopener" '
-            f'data-anio="{e["anio"]}" data-categoria="{e["categoria"]}"{oculta}>\n'
+            f'{oculta}>\n'
             f'            <span class="news-card__media">{arte}{foto}</span>\n'
             f'            <span class="news-card__date">{e["categoria"]} · {e["fuente"]}</span>\n'
             f'            <span class="news-card__title">{e["titulo"]}<span class="sr-only"> (se abre en otra pestaña)</span></span>\n'
@@ -195,10 +179,28 @@ def tarjetas_noticias(visibles=None):
     return "\n".join(filas)
 
 
-INDICE = os.path.join(RAIZ, "assets", "js", "indice-busqueda.js")
 # Archivos que llevan una huella (?v=...) para que el navegador baje la versión
 # nueva apenas cambian, en vez de usar una copia vieja guardada en caché.
-CON_HUELLA = ["assets/css/styles.css", "assets/css/diseno.css", "assets/js/main.js", "assets/js/indice-busqueda.js"]
+CON_HUELLA = ["assets/css/sitio.css", "assets/js/main.js"]
+ESTILOS = ["assets/css/styles.css", "assets/css/diseno.css"]
+SITIO_CSS = "assets/css/sitio.css"
+
+
+def comprimir_css(css):
+    """Quita comentarios y espacios sobrantes (sin cambiar ninguna regla)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = css.replace(";}", "}")
+    return css.strip() + "\n"
+
+
+def juntar_estilos():
+    css = "\n".join(leer(os.path.join(RAIZ, ruta)) for ruta in ESTILOS)
+    escribir(os.path.join(RAIZ, SITIO_CSS),
+             "/* Generado por construir.py desde styles.css + diseno.css: no editar a mano. */\n"
+             + comprimir_css(css))
+
 
 
 def huella(ruta_relativa):
@@ -208,32 +210,20 @@ def huella(ruta_relativa):
 
 def construir():
     base = leer(os.path.join(FUENTE, "base.html"))
+    noticias = tarjetas_noticias(visibles=3)
     paginas = []
-    indice = []
     hechas = []
 
-    # 1) Leer todas las páginas y armar el índice del buscador
+    # 1) Leer todas las páginas
     for archivo in sorted(os.listdir(PAGINAS)):
         if not archivo.endswith(".html"):
             continue
         datos, contenido = separar(leer(os.path.join(PAGINAS, archivo)))
-        contenido = contenido.replace("{{noticias:inicio}}", tarjetas_noticias(visibles=3))
-        contenido = contenido.replace("{{noticias:todas}}", tarjetas_noticias())
+        if "{{noticias}}" in contenido:
+            contenido = contenido.replace("{{noticias}}", noticias)
         paginas.append((archivo, datos, contenido))
-        if datos.get("buscar") != "no":
-            plano = texto_plano(datos.get("h1", "") + " " + datos.get("bajada", "") + " " + contenido)
-            indice.append({
-                "titulo": datos.get("titulo", NOMBRE),
-                "url": archivo,
-                "descripcion": datos.get("descripcion", ""),
-                "texto": plano,
-            })
 
-    escribir(
-        INDICE,
-        "/* Generado por construir.py: no editar a mano. */\n"
-        "window.SME_INDICE = " + json.dumps(indice, ensure_ascii=False, indent=1) + ";\n",
-    )
+    juntar_estilos()
     huellas = {ruta: huella(ruta) for ruta in CON_HUELLA}
 
     # 2) Escribir cada página con la plantilla común
@@ -247,16 +237,11 @@ def construir():
             "{{titulo_completo}}": html.escape(titulo_completo, quote=False),
             "{{descripcion}}": html.escape(datos.get("descripcion", ""), quote=True),
             "{{base}}": f'  <base href="{RUTA_PUBLICA}">\n' if datos.get("base") == "raiz" else "",
-            "{{robots}}": '  <meta name="robots" content="noindex">\n' if datos.get("buscar") == "no" else "",
-            "{{aviso}}": AVISO if datos.get("aviso") == "si" else "",
-            "{{migas}}": "",
+            "{{robots}}": '  <meta name="robots" content="noindex">\n' if datos.get("indexar") == "no" else "",
             "{{encabezado_pagina}}": encabezado(datos.get("h1", ""), datos.get("bajada", ""),
-                                                migas(datos.get("migas", "")), datos.get("foto", ""),
-                                                datos.get("acciones", "")),
+                                                migas(datos.get("migas", "")), datos.get("acciones", "")),
             "{{clase_body}}": "is-home" if es_inicio else "is-inner",
             "{{contenido}}": contenido.rstrip("\n").replace("{{web3forms_key}}", WEB3FORMS_ACCESS_KEY),
-            "{{scripts}}": '  <script src="assets/js/indice-busqueda.js" defer></script>\n'
-            if datos.get("indice") == "si" else "",
         }
         for clave, valor in reemplazos.items():
             pagina = pagina.replace(clave, valor)
